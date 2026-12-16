@@ -146,7 +146,7 @@ const objects = [
           <p class="an-room-hint" aria-hidden="true">◀ Deslizá para recorrer el cuarto ▶</p>
           <div class="an-room-scroll">
           <div class="an-room">
-            <img class="an-room-img" src={withBase('/pixel/room.webp')} srcset={`${withBase('/pixel/room-800.webp')} 800w, ${withBase('/pixel/room.webp')} 1672w`} sizes="(min-width: 1024px) 820px, 780px" alt="Mi cuarto en pixel art: escritorio con monitores, estantes con figuras, pósters, plantas y gatos durmiendo" width="1672" height="941" />
+            <img class="an-room-img" src={withBase('/pixel/room.webp')} srcset={`${withBase('/pixel/room-800.webp')} 800w, ${withBase('/pixel/room.webp')} 1672w`} sizes="(min-width: 1024px) 820px, 780px" alt="Mi cuarto en pixel art: escritorio con monitores, estantes con figuras, pósters, plantas y gatos durmiendo" width="1672" height="941" fetchpriority="high" />
             <div class="an-night-layer" aria-hidden="true"></div>
             {objects.map(o => (
               <button type="button" class:list={['an-spot', { 'is-game': o.game }]} style={`left:${o.x}%;top:${o.y}%`} data-an-object={o.id} aria-label={o.label}>

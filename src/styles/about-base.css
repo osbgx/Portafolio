@@ -3,6 +3,13 @@
    Es lo único que se conservó del stylesheet del about original.
    ══════════════════════════════════════════════════════════════ */
 
+/* Fuentes pixel alojadas en el sitio (licencia OFL, subconjunto latino). */
+@font-face { font-family: 'Silkscreen'; src: url('/fonts/silkscreen-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Silkscreen'; src: url('/fonts/silkscreen-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'DotGothic16'; src: url('/fonts/dotgothic16.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Handjet'; src: url('/fonts/handjet.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Press Start 2P'; src: url('/fonts/press-start-2p.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+
 :root {
   --bg: #110c07;
   --bg-2: #1a120b;
@@ -27,9 +34,7 @@
   --radius: 18px;
   --display: "Handjet", system-ui, sans-serif;
   --pixel: "Silkscreen", ui-monospace, monospace;
-  --tiny: "Tiny5", ui-monospace, monospace;
   --body: "DotGothic16", ui-monospace, monospace;
-  --card-body: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 body {

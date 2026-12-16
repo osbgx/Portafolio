@@ -100,7 +100,8 @@ export const footerThemes: Record<string, FooterTheme> = {
     logo: 'text-[#d4a030]',
     hover: 'hover:text-[#d4a030]',
     border: 'border-[#2a1a0a]',
-    font: 'font-pixel text-[9px]',
+    // py-1: con letra de 9px los enlaces quedaban por debajo del área táctil mínima (24px).
+    font: 'font-pixel text-[9px] py-1',
   },
   default: {
     logo: 'text-hero',

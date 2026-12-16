@@ -1,13 +1,15 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { withBase } from '../utils/paths';
 const { title, description, noindex = false } = Astro.props;
+// Fuentes propias (OFL, en public/fonts): precargadas para que el texto no salte al llegar la fuente.
+const preloadFonts = ['silkscreen-400', 'dotgothic16', 'handjet', 'press-start-2p'];
 ---
 
 <BaseLayout title={title} description={description} theme="about" noindex={noindex}>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Handjet:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Tiny5&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/rpg-awesome@0.2.0/css/rpg-awesome.min.css">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Handjet:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet"></noscript>
+  {preloadFonts.map((f) => <link rel="preload" href={withBase(`/fonts/${f}.woff2`)} as="font" type="font/woff2" crossorigin />)}
+  <!-- Íconos de la hoja de personaje: solo se ven al abrirla, así que no bloquean el primer render. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/rpg-awesome@0.2.0/css/rpg-awesome.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/rpg-awesome@0.2.0/css/rpg-awesome.min.css"></noscript>
   <slot />
 </BaseLayout>
