@@ -13,7 +13,7 @@ src/components/
 │   ├── StackSection.astro, StackGrid.astro, StackItem.astro
 │   ├── ProjectCard.astro, CardGlow.astro, Tag.astro
 │   ├── TechIcon.astro, ImageCarousel.astro
-│   ├── Pagination.astro, EmptyState.astro
+│   ├── EmptyState.astro
 │   └── FormInput.astro, FormTextarea.astro
 ├── data/         → DataCard, DataMetric
 ├── consulting/   → ConsultingCard, FAQSection, InlineCTA

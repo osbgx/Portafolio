@@ -1,0 +1,189 @@
+---
+/**
+ * Página "Sobre mí": el cuarto pixel art es el mapa, cada objeto cuenta algo
+ * de mí o abre un minijuego, y el visitante sube de nivel.
+ */
+import AboutLayout from '../layouts/AboutLayout.astro';
+import '../styles/about-base.css';
+import '../styles/about-nuevo.css';
+import { withBase } from '../utils/paths';
+import { devLoreEntries } from '../data/about-dev-lore';
+import { memoryLogs } from '../data/about-memory';
+import { rescueIntro, rescueFieldNotes, rescueCareRoute, rescueShinyMoment, rescueHardPart, rescueSupportCopy } from '../data/about-rescue';
+import quests from '../data/about-quests.json';
+import { createQuestMeta } from '../data/about-quest-meta';
+import { stats, equipment, statusEffects } from '../data/about-hero';
+import bosses from '../data/about-bosses.json';
+
+const frame = (name: string) => withBase(`/pixel/frames/${name}.webp`);
+
+// Memotest: una frase por obra (sale del Dev Lore).
+const MEMO_SOURCES: [string, string][] = [
+  ['zelda', 'Zelda'], ['starwars', 'Star Wars'], ['lotr', 'The Lord of the Rings'], ['got', 'Game of Thrones'],
+  ['matrix', 'The Matrix'], ['persona', 'Persona'], ['minecraft', 'Minecraft'], ['jurassic', 'Jurassic Park'],
+];
+const memo = MEMO_SOURCES.map(([id, source]) => {
+  const e = devLoreEntries.find(d => d.source === source);
+  return e ? { id, source, quote: e.quote, description: e.description, lore: devLoreEntries.indexOf(e) } : null;
+}).filter(Boolean);
+
+
+const rescueFacts = [
+  'Hoy hay 17 gatos en la guild. El tamaño recomendado fue superado hace rato.',
+  'Más de 100 animales ayudados: rescatados, alimentados, trasladados o llevados al veterinario.',
+  '2 perros en la casa: unidades de caos leal, siempre online.',
+  '2 zarigüeyas registradas. Encuentros raros, pero inolvidables.',
+  'Siempre hay algún caso médico activo: comida, medicación, veterinaria y cola de castraciones.',
+  ...rescueIntro,
+];
+
+const data = {
+  memo,
+  rescueFacts,
+  rescue: {
+    // Fichas de la Rescue Dex (traducidas del Rescue Log original).
+    dex: [
+      { id: 'cat', name: 'Gato', rate: 'Aparición: altísima', status: 'Compatible con autorrescate', notes: 'Aparece, evalúa la base y decide quedarse.' },
+      { id: 'dog', name: 'Perro', rate: 'Aparición: común', status: 'Unidad de caos leal', notes: 'Ocupa espacio, da cariño y desbloquea gastos inesperados.' },
+      { id: 'possum', name: 'Zarigüeya', rate: 'Aparición: rara', status: 'Registrada en el save file', notes: 'No es el símbolo principal, pero los encuentros raros se recuerdan.' },
+      { id: 'bird', name: 'Pájaro', rate: 'Aparición: poco común', status: 'Encuentro frágil', notes: 'Requiere cuidado, calma y cero movimientos bruscos.' },
+    ],
+    notes: rescueFieldNotes.map(n => ({ id: n.id, title: n.title, text: [...n.text] })),
+    careRoute: [...rescueCareRoute],
+    shiny: rescueShinyMoment.text,
+    hardPart: [...rescueHardPart],
+    support: [...rescueSupportCopy],
+  },
+  quests: createQuestMeta(quests).map(q => ({ id: q.id, title: q.quest, sub: q.sub, text: q.text, arc: q.arc, type: q.type, reward: q.reward, statGain: q.statGain, status: q.status, mood: q.mood })),
+  sheet: { stats, equipment, status: statusEffects },
+  bosses: bosses.map(b => ({ name: b.name, desc: b.desc, status: b.status, rank: b.rank, domain: b.domain, reward: b.reward })),
+  lore: devLoreEntries.map(d => ({ quote: d.quote, source: d.source, category: d.category, description: d.description })),
+  memories: memoryLogs.map(m => ({
+    title: m.title, tag: m.tag, subtitle: m.subtitle, summary: m.summary, text: m.text, reward: m.reward,
+    fragments: ('fragments' in m ? m.fragments : []).map(f => ({ label: f.label, text: f.text })),
+    image: m.image.replace('/pixel/checkpoint', '/pixel/memories/checkpoint'),
+  })),
+  frames: {
+    base: frame('base'), blink1: frame('blink_01'), blink2: frame('blink_02'), blink3: frame('blink_03'),
+    happy: frame('happy_01'), wink: frame('wink_01'), kawaii: frame('kawaii_01'), detective: frame('detective_01'),
+    determined: frame('determined_01'), eureka: frame('eureka_01'),
+  },
+  contactUrl: withBase('/contacto'),
+  aboutUrl: withBase('/sobre-mi'),
+  projectsUrl: withBase('/proyectos'),
+};
+
+const objects = [
+  { id: 'monitor', x: 40, y: 36, label: 'Monitor · Bug Hunt', game: true },
+  { id: 'catbed', x: 45, y: 80, label: 'Cama de los gatos · Rescue Run', game: true },
+  { id: 'shelf', x: 82, y: 33, label: 'Estante de figuras · Memotest', game: true },
+  { id: 'gameboy', x: 52, y: 51, label: 'Consola portátil · Arcade', game: true },
+  { id: 'coffee', x: 58, y: 60, label: 'Taza de café · Hora de comer', game: true },
+  { id: 'keyboard', x: 36, y: 58, label: 'Teclado · Gato en el teclado', game: true },
+  { id: 'rugcat', x: 83, y: 87, label: 'Gato en la alfombra · Triaje veterinario', game: true },
+  { id: 'crt', x: 61, y: 43, label: 'Monitor CRT' },
+  { id: 'cat', x: 9, y: 66, label: 'Gato dormido' },
+  { id: 'laptop', x: 13, y: 49, label: 'Notebook' },
+  { id: 'poster', x: 9, y: 17, label: 'Póster de Vader · Boss Battle', game: true },
+  { id: 'miku', x: 86, y: 64, label: 'Figura con coletas · Ritmo', game: true },
+  { id: 'library', x: 7, y: 88, label: 'Biblioteca · ¿De dónde es la frase?', game: true },
+  { id: 'book', x: 29, y: 66, label: 'Libro abierto · Aventuras de texto', game: true },
+  { id: 'rubik', x: 15, y: 68, label: 'Cubo Rubik · Data Pipeline', game: true },
+  { id: 'pixelposters', x: 19, y: 12, label: 'Pósters pixel · Pixel Forge', game: true },
+  { id: 'chair', x: 71, y: 50, label: 'Silla gamer · Hoja de personaje' },
+  { id: 'tower', x: 29, y: 84, label: 'PC de trabajo' },
+];
+---
+
+<AboutLayout title="Sobre mí" description="Conocé a Osmar Bogarín, ingeniero de datos y desarrollador web, explorando su cuarto en pixel art: historias, minijuegos y gatos rescatados.">
+  <div class="an" data-an>
+    <div class="an-shell">
+      <!-- Panel del jugador -->
+      <aside class="an-player" aria-label="Tu progreso">
+        <div class="an-companion">
+          <button type="button" class="an-avatar" data-an-avatar aria-label="Avatar de Osmar: tocalo">
+            <img data-an-avatar-img src={data.frames.base} alt="Osmar en pixel art con sus gatos, un pájaro y una zarigüeya" width="336" height="336" fetchpriority="high" />
+          </button>
+          <p class="an-bubble" data-an-bubble aria-live="polite">Bienvenido a mi cuarto.</p>
+        </div>
+
+        <section class="an-hud">
+          <div class="an-hud-row"><span class="an-hud-level" data-an-level>Nivel 1 · Desconocido</span><span class="an-hud-xp" data-an-xp>0 XP</span></div>
+          <div class="an-xpbar" data-an-xpbar role="progressbar" aria-label="Progreso al próximo nivel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-an-xpfill></span></div>
+          <p class="an-hud-next" data-an-next></p>
+
+          <h2 class="an-hud-title">Misiones <span data-an-missions-count>0/8</span></h2>
+          <ul class="an-missions" data-an-missions></ul>
+
+          <div class="an-hud-actions">
+            <button type="button" class="an-btn an-btn-primary" data-an-arcade-open>🕹 Arcade</button>
+            <button type="button" class="an-btn" data-an-journal-open>📖 Diario</button>
+            <button type="button" class="an-btn an-btn-secret" data-an-secret hidden>★ Final secreto</button>
+          </div>
+          <a class="an-hud-cta" href={data.contactUrl} data-an-track="contact_hud">¿Tenés una quest en mente? Escribime</a>
+          <button type="button" class="an-link-btn" data-an-reset>Reiniciar progreso</button>
+        </section>
+      </aside>
+
+      <!-- Cuarto -->
+      <div class="an-main" id="about-content">
+        <header class="an-intro">
+          <p class="an-kicker">SAVE FILE #001 · MODO EXPLORACIÓN</p>
+          <h1>Este es mi cuarto</h1>
+          <p>Soy Osmar. Acá no hay CV: hay gatos, referencias frikis y algunos bugs. Tocá los objetos para conocer algo de mí, jugá los minijuegos y explorá todo para desbloquear el final secreto. Todo lo que descubras queda guardado en el Diario.</p>
+          <details class="an-tldr" data-an-tldr>
+            <summary>¿Sin tiempo para jugar? Leé la versión corta</summary>
+            <div>
+              <p>Soy Osmar Bogarín, ingeniero de datos, consultor y desarrollador web desde Paraguay. Trabajo con integraciones de datos, reportes, automatizaciones y sitios web para clientes reales.</p>
+              <p>Empecé frente a un CRT que hacía “tac”, con un emulador de Nintendo 64, Minecraft y mis primeros juegos en GameMaker. Ahí descubrí que entender cómo funcionan las cosas por dentro era más divertido que solo usarlas, y esa curiosidad terminó convertida en trabajo.</p>
+              <p>Fuera del trabajo: más de 100 animales ayudados (hoy hay 17 gatos en casa), anime, videojuegos y OST de fondo mientras programo.</p>
+              <p class="an-tldr-links"><a href={data.projectsUrl} data-an-track="tldr_projects">Ver proyectos</a><a href={data.contactUrl} data-an-track="tldr_contact">Contactar</a></p>
+            </div>
+          </details>
+        </header>
+
+        <div class="an-room-wrap">
+          <p class="an-room-hint" aria-hidden="true">◀ Deslizá para recorrer el cuarto ▶</p>
+          <div class="an-room-scroll">
+          <div class="an-room">
+            <img class="an-room-img" src={withBase('/pixel/room.webp')} srcset={`${withBase('/pixel/room-800.webp')} 800w, ${withBase('/pixel/room.webp')} 1672w`} sizes="(min-width: 1024px) 820px, 780px" alt="Mi cuarto en pixel art: escritorio con monitores, estantes con figuras, pósters, plantas y gatos durmiendo" width="1672" height="941" />
+            <div class="an-night-layer" aria-hidden="true"></div>
+            {objects.map(o => (
+              <button type="button" class:list={['an-spot', { 'is-game': o.game }]} style={`left:${o.x}%;top:${o.y}%`} data-an-object={o.id} aria-label={o.label}>
+                {o.game ? <img data-an-icon={o.id} alt="" width="33" height="15" /> : <span class="an-spot-dot" aria-hidden="true">!</span>}
+                <span class="an-spot-label">{o.label}</span>
+              </button>
+            ))}
+          </div>
+          </div>
+          <div class="an-room-bar">
+            <span>Objetos descubiertos: <strong data-an-found>0/5</strong></span>
+            <span class="an-room-bar-actions">
+              <button type="button" class="an-btn" data-an-night hidden aria-pressed="false">🌙 Modo noche</button>
+              <button type="button" class="an-btn" data-an-mute aria-pressed="false">🔊 Sonido</button>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="an-retro-layer" aria-hidden="true"></div>
+    <dialog class="an-dialog" data-an-dialog aria-labelledby="an-dialog-title">
+      <div class="an-dialog-head">
+        <h2 id="an-dialog-title" data-an-dialog-title></h2>
+        <p class="an-dialog-hud" data-an-dialog-hud aria-live="polite"></p>
+        <button type="button" class="an-dialog-close" data-an-dialog-close aria-label="Cerrar">✕</button>
+      </div>
+      <div class="an-dialog-body" data-an-dialog-body></div>
+    </dialog>
+
+    <div class="an-toasts" data-an-toasts aria-live="polite"></div>
+  </div>
+</AboutLayout>
+
+<script id="an-data" type="application/json" set:html={JSON.stringify(data)}></script>
+
+<script>
+  import '../scripts/about-nuevo/main';
+</script>

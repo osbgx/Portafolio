@@ -1,0 +1,510 @@
+---
+import { Icon } from 'astro-icon/components';
+import { areas, questionGroups, answerScale, industries, sizes, systemCounts, goals, timings, diagnosisNotes } from '../../data/autodiagnostico';
+
+const WEB3FORMS_ACCESS_KEY = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY;
+const steps = ['Tu empresa', ...questionGroups.map((g) => g.title), 'Prioridad', 'Resultado'];
+const totalQuestions = questionGroups.reduce((n, g) => n + g.questions.length, 0);
+const firstStepGroups = [
+  { name: 'industry', title: '¿En qué rubro está tu empresa?', options: industries, cols: 'sm:grid-cols-2' },
+  { name: 'size', title: '¿Cuántas personas trabajan?', options: sizes, cols: 'sm:grid-cols-2' },
+  { name: 'systems', title: '¿Cuántos sistemas usan en el día a día?', options: systemCounts, cols: 'sm:grid-cols-2' },
+];
+const R = 52;
+const CIRC = 2 * Math.PI * R;
+---
+
+<section id="autodiagnostico" class="relative py-24 md:py-32 bg-obsidian overflow-hidden scroll-mt-20">
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-hero/20 to-transparent"></div>
+  <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-hero/[0.02] to-transparent pointer-events-none"></div>
+  <div class="container-section">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl md:text-4xl font-bold text-white">Autodiagnóstico</h2>
+      <p class="text-white/60 mt-3 leading-relaxed">
+        Respondé unas preguntas sobre cómo trabaja tu empresa y mirá en qué áreas se puede ganar más. Lleva unos 3 minutos y tus respuestas no se envían a ningún lado hasta que vos lo decidas.
+      </p>
+    </div>
+
+    <form class="diag scroll-mt-24 mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8 lg:gap-12 items-start" data-diag novalidate>
+      <div class="min-w-0" data-mv>
+        <ol class="flex flex-wrap gap-x-5 gap-y-2 mb-8" aria-label="Pasos">
+          {steps.map((label, i) => (
+            <li>
+              <button type="button" class="diag-step inline-flex items-center gap-2 py-1.5 text-sm" data-step-link={i} aria-current={i === 0 ? 'step' : undefined} disabled={i !== 0}>
+                <span class="diag-step-num">{i + 1}</span>
+                <span class={i === 0 ? '' : 'hidden sm:inline'} data-step-label>{label}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <!-- 1. Tu empresa -->
+        <fieldset class="diag-panel" data-step="0">
+          <legend class="diag-legend" tabindex="-1">Contame de tu empresa</legend>
+          <p class="mt-2 text-sm text-white/60">Sirve para ubicar las respuestas. Si alguna no aplica, podés seguir igual.</p>
+          {firstStepGroups.map((group) => (
+            <div class="mt-6" role="radiogroup" aria-label={group.title}>
+              <p class="text-sm font-semibold text-white/80 mb-3">{group.title}</p>
+              <div class={`grid grid-cols-1 ${group.cols} gap-2.5`}>
+                {group.options.map((o) => (
+                  <label class="diag-option">
+                    <input type="radio" name={group.name} value={o.id} class="peer sr-only" />
+                    <span class="diag-chip">{o.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
+        </fieldset>
+
+        <!-- 2 a 4. Preguntas -->
+        {questionGroups.map((group, gi) => (
+          <fieldset class="diag-panel" data-step={gi + 1} hidden>
+            <legend class="diag-legend" tabindex="-1">{group.title}</legend>
+            <p class="mt-2 text-sm text-white/60">¿Esto pasa en tu empresa? Si no sabés, dejala sin responder.</p>
+            <div class="mt-4">
+              {group.questions.map((q) => (
+                <fieldset class="diag-question" data-question={q.id}>
+                  <legend class="sr-only">{q.text}</legend>
+                  <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+                    <div class="min-w-0 flex-1" aria-hidden="true">
+                      <p class="font-semibold text-white leading-snug">{q.text}</p>
+                      <p class="mt-1 text-sm text-white/55">{q.hint}</p>
+                    </div>
+                    <div class="diag-scale shrink-0">
+                      {answerScale.map((a) => (
+                        <label class="diag-scale-option">
+                          <input type="radio" name={`q-${q.id}`} value={a.value} class="sr-only" />
+                          <span data-level={a.value}>{a.label}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                </fieldset>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+
+        <!-- 5. Prioridad -->
+        <fieldset class="diag-panel" data-step={questionGroups.length + 1} hidden>
+          <legend class="diag-legend" tabindex="-1">¿Qué es lo que más te importa?</legend>
+          <div class="mt-6" role="radiogroup" aria-label="Lo que más te importa resolver">
+            <p class="text-sm font-semibold text-white/80 mb-3">Si pudieras resolver una sola cosa</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {goals.map((o) => (
+                <label class="diag-option">
+                  <input type="radio" name="goal" value={o.id} class="peer sr-only" />
+                  <span class="diag-chip">{o.label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <div class="mt-6" role="radiogroup" aria-label="Para cuándo">
+            <p class="text-sm font-semibold text-white/80 mb-3">¿Para cuándo?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {timings.map((o) => (
+                <label class="diag-option">
+                  <input type="radio" name="timing" value={o.id} class="peer sr-only" />
+                  <span class="diag-chip">{o.label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 6. Resultado -->
+        <fieldset class="diag-panel" data-step={questionGroups.length + 2} hidden>
+          <legend class="diag-legend" tabindex="-1">Tu resultado</legend>
+
+          <div class="mt-6 border-l-2 border-hero pl-5 py-1">
+            <p class="text-sm text-white/60">Margen de mejora</p>
+            <p class="mt-1 text-5xl font-bold text-hero tracking-tight"><span data-result-margin>0</span> %</p>
+            <p class="mt-2 text-white/80 font-semibold" data-result-margin-label></p>
+            <p class="mt-1 text-sm text-white/55">Cuanto más alto, más se puede ganar ordenando sistemas y procesos.</p>
+          </div>
+
+          <h3 class="mt-10 text-xl font-semibold text-white" data-result-top-title>Por dónde empezaría</h3>
+          <p class="mt-2 text-white/60 hidden" data-result-empty>Según tus respuestas, no hay un área que pese mucho más que las otras. Si igual hay algo que te preocupa, contámelo y lo vemos.</p>
+          <ol class="mt-4" data-result-top></ol>
+
+          <div class="mt-8 hidden" data-result-frequent-box>
+            <h3 class="text-lg font-semibold text-white">Lo que respondiste que pasa seguido</h3>
+            <ul class="mt-3 space-y-2 text-white/70" data-result-frequent></ul>
+          </div>
+
+          <ul class="mt-8 space-y-1.5 text-sm text-white/55 border-t border-white/10 pt-5">
+            {diagnosisNotes.map((note) => <li>{note}</li>)}
+          </ul>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="diag-name" class="block text-sm font-semibold text-white/80 mb-2">Tu nombre <span class="font-normal text-white/50">(opcional)</span></label>
+              <input id="diag-name" name="name" type="text" autocomplete="name" class="diag-input" />
+            </div>
+            <div>
+              <label for="diag-company" class="block text-sm font-semibold text-white/80 mb-2">Empresa <span class="font-normal text-white/50">(opcional)</span></label>
+              <input id="diag-company" name="company" type="text" autocomplete="organization" class="diag-input" />
+            </div>
+          </div>
+          <p class="mt-2 text-sm text-white/50">Aparecen en el PDF. Solo me llegan si tocás «Quiero que me contactes».</p>
+
+          <div class="mt-6 flex flex-col sm:flex-row flex-wrap gap-3">
+            <button type="button" class="inline-flex items-center justify-center gap-2 bg-hero text-carbon font-semibold px-6 py-3 rounded-xl hover:bg-hero/90 hover:shadow-lg hover:shadow-hero/20 transition" data-diag-pdf data-umami-event="consulting_diag_pdf">
+              <Icon name="heroicons:arrow-down-tray" size={18} /> Descargar resumen (PDF)
+            </button>
+            <a href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border border-white/15 text-white px-6 py-3 rounded-xl hover:border-hero/50 hover:text-hero transition" data-diag-whatsapp data-umami-event="consulting_diag_whatsapp">
+              <Icon name="simple-icons:whatsapp" size={18} /> Enviar por WhatsApp
+            </a>
+            <button type="button" class="inline-flex items-center justify-center gap-2 text-white/60 px-4 py-3 rounded-xl hover:text-white transition" data-diag-reset>
+              <Icon name="heroicons:arrow-path" size={18} /> Empezar de nuevo
+            </button>
+          </div>
+
+          {WEB3FORMS_ACCESS_KEY && (
+            <div class="mt-8 border-t border-white/10 pt-6" data-diag-contact data-access-key={WEB3FORMS_ACCESS_KEY}>
+              <p class="font-semibold text-white">¿Preferís que te escriba yo?</p>
+              <p class="mt-1 text-sm text-white/60">Dejame tu WhatsApp o tu correo. Te escribo con ideas para tu caso y, si te interesa, preparamos una cotización.</p>
+              <div class="mt-4 flex flex-col sm:flex-row gap-3">
+                <label for="diag-contact" class="sr-only">Tu WhatsApp o correo</label>
+                <input id="diag-contact" type="text" autocomplete="email" placeholder="Tu WhatsApp o correo" class="diag-input sm:flex-1" aria-describedby="diag-contact-status" />
+                <button type="button" class="inline-flex items-center justify-center gap-2 bg-white text-carbon font-semibold px-6 py-3 rounded-xl hover:bg-white/90 transition disabled:opacity-70 disabled:cursor-wait" data-diag-send>
+                  <Icon name="heroicons:envelope" size={18} /> Quiero que me contactes
+                </button>
+              </div>
+              <p id="diag-contact-status" class="mt-3 text-sm" role="status" data-diag-contact-status></p>
+            </div>
+          )}
+        </fieldset>
+
+        <div class="lg:hidden mt-8 border-y border-white/10 py-4" data-diag-mobile>
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-sm text-white/60">Margen de mejora</p>
+            <p class="text-lg font-bold text-hero"><span data-summary-margin>0</span> %</p>
+          </div>
+          <p class="mt-1 text-sm text-white/75" data-summary-top>Respondé para ver qué pesa más.</p>
+        </div>
+        <div class="mt-4 lg:mt-8 flex items-center justify-between gap-4" data-diag-nav>
+          <button type="button" class="inline-flex items-center gap-2 border border-white/15 text-white/75 px-5 py-3 rounded-xl hover:border-white/40 hover:text-white transition" data-diag-prev hidden>
+            <Icon name="heroicons:arrow-left" size={16} /> Atrás
+          </button>
+          <span class="hidden sm:block text-sm text-white/50" data-diag-progress aria-live="polite"></span>
+          <button type="button" class="ml-auto inline-flex items-center gap-2 bg-hero text-carbon font-semibold px-6 py-3 rounded-xl hover:bg-hero/90 hover:shadow-lg hover:shadow-hero/20 transition" data-diag-next>
+            <span data-diag-next-label>Siguiente</span> <Icon name="heroicons:arrow-right" size={16} />
+          </button>
+        </div>
+      </div>
+
+      <!-- Mapa en vivo -->
+      <aside data-mv style="--i:2" class="hidden lg:block sticky top-24 rounded-2xl border border-white/10 bg-carbon overflow-hidden" aria-label="Resumen en vivo del autodiagnóstico">
+        <div class="px-5 py-3 border-b border-white/10 bg-white/[0.02] flex items-center justify-between">
+          <p class="text-sm font-semibold text-white">Mapa de tu operación</p>
+          <p class="font-mono text-xs text-white/50"><span data-summary-answered>0</span>/{totalQuestions}</p>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-5">
+            <svg class="diag-ring shrink-0" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r={R} class="diag-ring-track" />
+              <circle cx="60" cy="60" r={R} class="diag-ring-fill" stroke-dasharray={CIRC} stroke-dashoffset={CIRC} data-ring data-circ={CIRC} />
+              <text x="60" y="58" text-anchor="middle" class="diag-ring-value" data-ring-value>0</text>
+              <text x="60" y="76" text-anchor="middle" class="diag-ring-unit">% mejora</text>
+            </svg>
+            <p class="text-sm text-white/70 leading-relaxed" data-summary-label aria-live="polite">Respondé algunas preguntas</p>
+          </div>
+          <ul class="mt-6 space-y-3" data-summary-bars>
+            {areas.map((a) => (
+              <li data-area={a.id}>
+                <div class="flex items-center justify-between gap-3 text-xs">
+                  <span class="text-white/70 truncate" data-area-label>{a.label}</span>
+                  <span class="font-mono text-white/50" data-area-value>0 %</span>
+                </div>
+                <div class="diag-bar mt-1.5"><span data-area-bar></span></div>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-5 pt-4 border-t border-white/10 text-xs text-white/50">Es una orientación, no un diagnóstico. Lo vemos en detalle cuando me contés tu caso.</p>
+        </div>
+      </aside>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { diagnose, defaultDiagnosis, diagnosisMessage, diagnosisNumber, type DiagnosisState } from '../../utils/diagnostico';
+  import { buildDiagnosisPdf } from '../../utils/diagnostico-pdf';
+  import { questions } from '../../data/autodiagnostico';
+  import { contactInfo } from '../../data/social';
+  import { withBase } from '../../utils/paths';
+
+  function initDiag() {
+    const form = document.querySelector<HTMLFormElement>('[data-diag]');
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = 'true';
+
+    const panels = Array.from(form.querySelectorAll<HTMLFieldSetElement>('.diag-panel'));
+    const links = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-step-link]'));
+    const prev = form.querySelector<HTMLButtonElement>('[data-diag-prev]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-diag-next]')!;
+    const nextLabel = form.querySelector<HTMLElement>('[data-diag-next-label]')!;
+    const progress = form.querySelector<HTMLElement>('[data-diag-progress]')!;
+    const last = panels.length - 1;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let step = 0;
+    let reached = 0;
+    let lastMessage = '';
+    const track = (event: string, data?: Record<string, string | number>) => (window as any).umami?.track(event, data);
+
+    // Las respuestas (no el nombre ni el contacto) se guardan en este navegador para retomar después.
+    const STORAGE_KEY = 'osbgx-autodiagnostico-v1';
+    let restoring = true;
+
+    const read = (): DiagnosisState => {
+      const fd = new FormData(form);
+      const s = defaultDiagnosis();
+      s.industry = String(fd.get('industry') ?? '');
+      s.size = String(fd.get('size') ?? '');
+      s.systems = String(fd.get('systems') ?? '');
+      s.goal = String(fd.get('goal') ?? '');
+      s.timing = String(fd.get('timing') ?? '');
+      s.name = String(fd.get('name') ?? '');
+      s.company = String(fd.get('company') ?? '');
+      for (const q of questions) {
+        const v = fd.get(`q-${q.id}`);
+        if (v !== null) s.answers[q.id] = Number(v);
+      }
+      return s;
+    };
+
+    const setRadio = (name: string, value: unknown) => {
+      const input = form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${String(value)}"]`);
+      if (input) input.checked = true;
+    };
+
+    const save = () => {
+      if (restoring) return;
+      const s = read();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          industry: s.industry, size: s.size, systems: s.systems, answers: s.answers, goal: s.goal, timing: s.timing, step, reached,
+        }));
+      } catch { /* almacenamiento no disponible */ }
+    };
+
+    // Anillo y número animados
+    const ring = form.querySelector<SVGCircleElement>('[data-ring]')!;
+    const circ = Number(ring.dataset.circ);
+    const ringValue = form.querySelector<SVGTextElement>('[data-ring-value]')!;
+    let shownMargin = 0;
+    let frame = 0;
+    const animateMargin = (target: number) => {
+      ring.style.strokeDashoffset = String(circ * (1 - target / 100));
+      const from = shownMargin;
+      shownMargin = target;
+      cancelAnimationFrame(frame);
+      if (reduce || from === target) { ringValue.textContent = String(target); return; }
+      const start = performance.now();
+      const tick = (t: number) => {
+        const k = Math.min(1, (t - start) / 600);
+        ringValue.textContent = String(Math.round(from + (target - from) * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    const el = <T extends Element = HTMLElement>(sel: string) => form.querySelector<T>(sel)!;
+    const make = (tag: string, className: string, text?: string) => {
+      const node = document.createElement(tag);
+      node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+
+    const render = () => {
+      const state = read();
+      const d = diagnose(state);
+      const topIds = d.top.map((t) => t.area.id);
+
+      animateMargin(d.margin);
+      el('[data-summary-label]').textContent = d.marginLabel;
+      el('[data-summary-answered]').textContent = String(d.answered);
+      for (const s of d.scores) {
+        const row = el(`[data-area="${s.area.id}"]`);
+        row.classList.toggle('is-top', topIds.includes(s.area.id));
+        row.querySelector<HTMLElement>('[data-area-bar]')!.style.width = `${s.score}%`;
+        row.querySelector<HTMLElement>('[data-area-value]')!.textContent = `${s.score} %`;
+      }
+      el('[data-summary-margin]').textContent = String(d.margin);
+      el('[data-summary-top]').textContent = d.top.length ? `Lo que más pesa: ${d.top[0].area.label.toLowerCase()}.` : 'Respondé para ver qué pesa más.';
+      progress.textContent = d.answered ? `${d.answered} de ${questions.length} respondidas` : '';
+
+      // Marca de color en cada pregunta respondida
+      for (const q of questions) {
+        const box = form.querySelector<HTMLElement>(`[data-question="${q.id}"]`);
+        if (box) box.dataset.answer = state.answers[q.id] === undefined ? '' : String(state.answers[q.id]);
+      }
+
+      // Resultado
+      el('[data-result-margin]').textContent = String(d.margin);
+      el('[data-result-margin-label]').textContent = d.marginLabel;
+      el('[data-result-empty]').classList.toggle('hidden', d.top.length > 0);
+      el('[data-result-top]').replaceChildren(...d.top.map((t, i) => {
+        const li = make('li', 'diag-result-card');
+        const head = make('div', 'flex items-start justify-between gap-4');
+        const title = make('p', 'text-lg font-semibold text-white', `${i + 1}. ${t.area.label}`);
+        const pct = make('span', 'font-mono text-sm text-hero shrink-0 mt-1', `${t.score} %`);
+        head.append(title, pct);
+        const bar = make('div', 'diag-bar mt-3');
+        const fill = make('span', '');
+        fill.style.width = `${t.score}%`;
+        bar.append(fill);
+        const summary = make('p', 'mt-3 text-white/65 leading-relaxed', t.area.summary);
+        const list = make('ul', 'mt-3 space-y-1.5');
+        for (const a of t.area.actions) list.append(make('li', 'diag-action text-white/85', a));
+        li.append(head, bar, summary, list);
+        if (t.area.example) {
+          const a = make('a', 'mt-4 inline-flex items-center gap-1.5 text-sm text-hero hover:text-white transition-colors', `Así lo resolví: ${t.area.example.label}`) as HTMLAnchorElement;
+          a.href = withBase(`/proyectos/${t.area.example.id}`);
+          a.dataset.umamiEvent = 'consulting_diag_example';
+          li.append(a);
+        }
+        return li;
+      }));
+      el('[data-result-frequent-box]').classList.toggle('hidden', !d.frequent.length);
+      el('[data-result-frequent]').replaceChildren(...d.frequent.map((f) => make('li', 'diag-action', f.replace(/^¿|\?$/g, ''))));
+
+      lastMessage = diagnosisMessage(d, state);
+      el<HTMLAnchorElement>('[data-diag-whatsapp]').href = `https://wa.me/${contactInfo.whatsapp}?text=${encodeURIComponent(lastMessage)}`;
+      save();
+    };
+
+    const go = (to: number, focus = true) => {
+      step = Math.max(0, Math.min(last, to));
+      reached = Math.max(reached, step);
+      panels.forEach((p, i) => (p.hidden = i !== step));
+      links.forEach((l, i) => {
+        l.disabled = i > reached;
+        if (i === step) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current');
+        l.querySelector('[data-step-label]')!.classList.toggle('hidden', i !== step);
+        l.querySelector('[data-step-label]')!.classList.toggle('sm:inline', i !== step);
+      });
+      prev.hidden = step === 0;
+      next.hidden = step === last;
+      progress.hidden = step === last;
+      el('[data-diag-mobile]').hidden = step === last;
+      nextLabel.textContent = step === last - 1 ? 'Ver mi resultado' : 'Siguiente';
+      save();
+      if (focus) {
+        track('consulting_diag_step', { step: step + 1 });
+        if (step === last) track('consulting_diag_result', { margin: diagnose(read()).margin });
+        if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        panels[step].querySelector<HTMLElement>('.diag-legend')?.focus({ preventScroll: true });
+      }
+    };
+
+    form.addEventListener('change', render);
+    form.addEventListener('input', (e) => { if ((e.target as HTMLInputElement).type === 'text') render(); });
+    form.addEventListener('submit', (e) => e.preventDefault());
+    next.addEventListener('click', () => go(step + 1));
+    prev.addEventListener('click', () => go(step - 1));
+    links.forEach((l, i) => l.addEventListener('click', () => go(i)));
+
+    // Un clic en la opción ya elegida de una pregunta la deja sin responder.
+    form.querySelectorAll<HTMLInputElement>('.diag-scale input').forEach((input) => {
+      let wasChecked = false;
+      const label = input.closest('label')!;
+      label.addEventListener('pointerdown', () => { wasChecked = input.checked; });
+      label.addEventListener('click', (e) => {
+        if (wasChecked && e.detail > 0) {
+          e.preventDefault();
+          input.checked = false;
+          wasChecked = false;
+          render();
+        }
+      });
+    });
+
+    el('[data-diag-pdf]').addEventListener('click', () => {
+      const state = read();
+      const blob = buildDiagnosisPdf(diagnose(state), state, { whatsapp: contactInfo.whatsapp, site: 'osbgx.dev' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `autodiagnostico-${diagnosisNumber().toLowerCase()}.pdf`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    });
+
+    el('[data-diag-reset]').addEventListener('click', () => {
+      form.reset();
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* nada */ }
+      track('consulting_diag_reset');
+      reached = 0;
+      render();
+      go(0);
+    });
+
+    let saved: any = null;
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null'); } catch { saved = null; }
+    if (saved && typeof saved === 'object') {
+      for (const name of ['industry', 'size', 'systems', 'goal', 'timing']) if (saved[name]) setRadio(name, saved[name]);
+      for (const [id, v] of Object.entries(saved.answers ?? {})) setRadio(`q-${id}`, v);
+      render();
+      reached = Math.min(last, Number(saved.reached) || 0);
+      go(Math.min(reached, Number(saved.step) || 0), false);
+    } else {
+      render();
+      go(0, false);
+    }
+    restoring = false;
+
+    const contactBox = form.querySelector<HTMLElement>('[data-diag-contact]');
+    if (contactBox) {
+      const input = contactBox.querySelector<HTMLInputElement>('#diag-contact')!;
+      const button = contactBox.querySelector<HTMLButtonElement>('[data-diag-send]')!;
+      const status = contactBox.querySelector<HTMLElement>('[data-diag-contact-status]')!;
+      const show = (msg: string, ok: boolean) => { status.textContent = msg; status.className = `mt-3 text-sm ${ok ? 'text-emerald-300' : 'text-red-300'}`; };
+      button.addEventListener('click', async () => {
+        const contact = input.value.trim();
+        if (contact.replace(/\D/g, '').length < 6 && !/^\S+@\S+\.\S+$/.test(contact)) {
+          show('Escribí un número de WhatsApp o un correo para que pueda contactarte.', false);
+          input.focus();
+          return;
+        }
+        const state = read();
+        const d = diagnose(state);
+        const body = new FormData();
+        body.append('access_key', contactBox.dataset.accessKey ?? '');
+        body.append('subject', `Autodiagnóstico: ${d.top[0]?.area.label ?? 'sin área principal'} (${d.margin} % de mejora)`);
+        body.append('from_name', 'Autodiagnóstico osbgx.dev');
+        body.append('name', state.name.trim() || 'Sin nombre');
+        if (contact.includes('@')) body.append('email', contact);
+        body.append('contacto', contact);
+        body.append('empresa', state.company.trim() || '-');
+        body.append('message', lastMessage);
+        body.append('botcheck', '');
+        button.disabled = true;
+        show('Enviando...', true);
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            show('Listo, me llegó tu autodiagnóstico. Te escribo pronto.', true);
+            track('consulting_diag_contact_success');
+          } else {
+            show('No se pudo enviar. Probá de nuevo o mandalo por WhatsApp.', false);
+            track('consulting_diag_contact_error', { reason: 'api' });
+          }
+        } catch {
+          show('Hubo un problema de conexión. Probá de nuevo o mandalo por WhatsApp.', false);
+          track('consulting_diag_contact_error', { reason: 'network' });
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
+  }
+
+  document.addEventListener('astro:page-load', initDiag);
+</script>

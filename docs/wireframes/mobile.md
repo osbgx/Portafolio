@@ -1,4 +1,4 @@
-# Wireframe: Desarrollo Móvil (`/mobile`)
+# Wireframe: Desarrollo Móvil (`/movil`)
 
 **Layout:** `MobileLayout` · **Tema:** `mobile` · **Fuente:** Sora · **Acento:** purple + teal
 

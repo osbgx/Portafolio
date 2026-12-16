@@ -10,10 +10,10 @@ Imágenes en proyectos, blog, hero, OG social y sprites pixel de About.
 
 | Tipo | Ubicación | Notas |
 |---|---|---|
-| Estáticas generales | `public/` | `me.webp`, `og-image.webp`, `favicon.svg` |
+| Estáticas generales | `public/` | `me.webp`, `og-image.jpg`, `favicon.svg` |
 | Sprites About | `public/pixel/` | PNG pixel art, tilesets `tiny16-*` |
 | Referencias en Markdown | Rutas `/…` en frontmatter | Sin `@astrojs/image` en build actual |
-| OG image | Generada en build | `scripts/generate-og-image.mjs` → `public/og-image.webp` |
+| OG image | Estática, 1200×630 | `public/og-image.jpg` |
 
 - Formato preferido: **WebP** para fotos
 - Lazy loading: `loading="lazy"` donde aplica en componentes

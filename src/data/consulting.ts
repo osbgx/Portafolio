@@ -13,33 +13,37 @@ export interface ApproachStep {
 export interface AutomationItem {
   title: string;
   desc: string;
+  /** La misma idea en términos técnicos, sin nombrar herramientas puntuales. */
+  tech: string;
   icon: string;
 }
 
 export const approachSteps: readonly ApproachStep[] = [
-  { step: '01', icon: 'heroicons:clipboard-document-list', title: 'Diagnóstico Claro', desc: 'Analizo tu operación, tus herramientas y tus dolores reales. Sin suposiciones: primero entiendo, después propongo.' },
-  { step: '02', icon: 'heroicons:puzzle-piece', title: 'Soluciones Prácticas', desc: 'Diseño salidas concretas que se implementan sin rodeos. Nada teórico, todo aplicable desde la primera semana.' },
-  { step: '03', icon: 'heroicons:rocket-launch', title: 'Implementación Eficiente', desc: 'Ejecución por etapas, entregas parciales y documentación clara. Acompaño hasta que todo funcione por sí solo.' },
+  { step: '01', icon: 'heroicons:clipboard-document-list', title: 'Entiendo el problema', desc: 'Me contás qué se traba, cómo trabajan hoy y qué herramientas usan. Primero entiendo, después propongo.' },
+  { step: '02', icon: 'heroicons:puzzle-piece', title: 'Propongo soluciones', desc: 'Te paso opciones concretas y aplicables, con lo que implica cada una. Si te interesa, preparo la cotización.' },
+  { step: '03', icon: 'heroicons:rocket-launch', title: 'Implemento por etapas', desc: 'Entregas parciales y documentación clara. Acompaño hasta que todo funcione sin depender de mí.' },
 ];
 
 export const automationItems: readonly AutomationItem[] = [
-  { title: 'Flujos de Trabajo', desc: 'Automatizo procesos manuales con herramientas como n8n, Make y scripts a medida. Conexiones sin fricción entre plataformas.', icon: 'heroicons:arrows-right-left' },
-  { title: 'Tareas Repetitivas', desc: 'Bots, schedulers y automatizaciones que liberan horas de tu equipo cada semana. Lo rutinario lo resuelve la máquina.', icon: 'heroicons:clock' },
-  { title: 'Pipelines de Datos', desc: 'ETL, transformaciones y sincronización automática entre sistemas. Datos consistentes sin intervención manual.', icon: 'heroicons:circle-stack' },
-  { title: 'Monitoreo y Alertas', desc: 'Detección temprana de fallos, dashboards en tiempo real y notificaciones inteligentes. Tu operación bajo control.', icon: 'heroicons:bell' },
+  { title: 'Flujos de trabajo', desc: 'Los pasos que hoy se hacen a mano entre un sistema y otro pasan a hacerse solos.', tech: 'Automatizaciones entre plataformas y scripts a medida', icon: 'heroicons:arrows-right-left' },
+  { title: 'Tareas repetitivas', desc: 'Lo que el equipo repite todos los días lo hace el sistema, y ese tiempo vuelve a lo importante.', tech: 'Bots y tareas programadas', icon: 'heroicons:clock' },
+  { title: 'Datos sincronizados', desc: 'La información pasa de un sistema a otro sin copiar y pegar, y los números coinciden en todas las áreas.', tech: 'ETL y sincronización entre bases de datos', icon: 'heroicons:circle-stack' },
+  { title: 'Monitoreo y alertas', desc: 'Te enterás de un problema antes de que lo note un cliente.', tech: 'Tableros, alertas y monitoreo de servicios', icon: 'heroicons:bell' },
 ];
 
 export const faqs: readonly FAQ[] = [
-  { q: '¿Cuánto tiempo toma una consultoría típica?', a: 'Depende del alcance. Un diagnóstico inicial toma 1-2 semanas. Integraciones menores, 4-6 semanas. Proyectos completos de sistemas, 2-3 meses o más.' },
-  { q: '¿Trabajas de forma remota o necesitas estar presente?', a: 'El 90% del trabajo lo realizo de forma remota. Para implementaciones críticas o kickoffs, puedo trasladarme.' },
+  { q: '¿Cuánto cuesta una consultoría?', a: 'Depende del tamaño de la empresa, de la responsabilidad del trabajo y del alcance: no es lo mismo una ferretería de barrio que un centro médico. Se cobra por servicio o por hora, y siempre te paso la cotización antes de empezar.' },
+  { q: '¿Cómo empezamos?', a: 'Me contás qué se traba en tu operación y qué querés lograr. Te propongo soluciones y, si te interesa, preparo una cotización con alcance, entregables y plazos. Si hace falta un diagnóstico en profundidad, lo cotizo como una etapa aparte, porque suele requerir estar en tu empresa.' },
+  { q: '¿Cuánto tiempo toma una consultoría típica?', a: 'Depende del alcance. Un diagnóstico toma 1 a 2 semanas, una integración chica 4 a 6 semanas, y un proyecto completo de sistemas 2 a 3 meses o más.' },
+  { q: '¿Trabajás de forma remota o necesitás estar presente?', a: 'La mayor parte del trabajo lo hago de forma remota. Para diagnósticos, puestas en marcha o implementaciones críticas, voy a tu empresa.' },
   { q: '¿Qué pasa después de que termina la consultoría?', a: 'Entrego documentación completa y 30 días de soporte posterior para resolver cualquier duda.' },
-  { q: '¿Puedes trabajar con sistemas legacy?', a: 'Sí. Tengo experiencia con arquitecturas legacy, integraciones con sistemas heredados y migraciones controladas. Pero por supuesto todo depende del caso.' },
-  { q: '¿Cómo se define el alcance del proyecto?', a: 'Inicio con un diagnóstico gratuito de 2-3 días para entender el problema. Luego propongo un alcance claro con entregables, timeline y costos transparentes.' },
+  { q: '¿Podés trabajar con sistemas antiguos?', a: 'Sí. Tengo experiencia con sistemas heredados, integraciones con ellos y migraciones controladas. Todo depende del caso.' },
 ];
 
 export interface ImplSystem {
   title: string;
   desc: string;
+  tech: string;
   icon: string;
 }
 
@@ -47,17 +51,27 @@ export interface ResultMetric {
   value: string;
   label: string;
   icon: string;
+  /** Proyectos que muestran este resultado. */
+  examples: { label: string; id: string }[];
 }
 
 export const implSystems: readonly ImplSystem[] = [
-  { title: 'Infraestructura', desc: 'Servidores, cloud y redes. Diseño arquitecturas modulares que crecen sin rehacer lo que ya funciona.', icon: 'heroicons:server-stack' },
-  { title: 'Plataformas', desc: 'ERP, CRM, ticketing. Evaluación, selección e implementación de plataformas open source listas para producción.', icon: 'heroicons:building-library' },
-  { title: 'Integraciones', desc: 'APIs, webhooks, middleware. Conecto sistemas que no fueron diseñados para hablar entre sí.', icon: 'heroicons:cpu-chip' },
-  { title: 'Herramientas de Equipo', desc: 'Colaboración, documentación, dev tools. Stack tecnológico coherente que tu equipo adopta sin resistencia.', icon: 'heroicons:users' },
+  { title: 'Infraestructura', desc: 'Servidores y redes ordenados para crecer sin rehacer lo que ya funciona.', tech: 'Servidores, nube y redes', icon: 'heroicons:server-stack' },
+  { title: 'Sistemas de gestión', desc: 'Elijo e implemento el sistema de gestión, de clientes o de soporte que mejor se adapta a tu empresa.', tech: 'ERP, CRM y mesa de ayuda', icon: 'heroicons:building-library' },
+  { title: 'Integraciones', desc: 'Hago que los sistemas que ya usás se pasen información entre sí.', tech: 'APIs, webhooks y middleware', icon: 'heroicons:cpu-chip' },
+  { title: 'Herramientas para el equipo', desc: 'Herramientas para documentar y colaborar que el equipo realmente usa.', tech: 'Documentación, colaboración y herramientas internas', icon: 'heroicons:users' },
 ];
 
 export const results: readonly ResultMetric[] = [
-  { value: '40%', label: 'menos tiempo de procesamiento en operaciones críticas', icon: 'heroicons:chart-bar' },
-  { value: '100%', label: 'integración estable entre sistemas que no se comunicaban', icon: 'heroicons:arrow-path-rounded-square' },
-  { value: '+20h', label: 'semanales recuperadas con automatización de tareas repetitivas', icon: 'heroicons:clock' },
+  { value: '40%', label: 'menos tiempo de procesamiento en operaciones críticas', icon: 'heroicons:chart-bar', examples: [
+    { label: 'Reportes que pasaron de horas a segundos', id: 'hpetersen-optimizacion-performance-ssrs' },
+    { label: 'Modernización del reporting', id: 'hpetersen-modernizacion-reporting-financiero-operativo' },
+  ] },
+  { value: '100%', label: 'integración estable entre sistemas que no se comunicaban', icon: 'heroicons:arrow-path-rounded-square', examples: [
+    { label: 'Base central para integrar sistemas', id: 'hpetersen-datawarehouse-interno-integraciones-corporativas' },
+    { label: 'Integración con el fabricante', id: 'hpetersen-ecosistema-caterpillar-arquitectura-integraciones-data' },
+  ] },
+  { value: '+20h', label: 'semanales recuperadas con automatización de tareas repetitivas', icon: 'heroicons:clock', examples: [
+    { label: 'Reportes contables automatizados', id: 'hpetersen-reporting-contable-financiero' },
+  ] },
 ];

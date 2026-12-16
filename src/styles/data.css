@@ -220,7 +220,7 @@
 }
 .data-card:hover .data-card-title { color: #3FAF6C; }
 .data-card-desc {
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.58);
   font-size: 0.85rem;
   line-height: 1.7;
   font-family: 'JetBrains Mono', monospace;
@@ -400,3 +400,25 @@
   0%, 100% { opacity: 0.3; }
   50% { opacity: 1; }
 }
+
+/* === MOVIMIENTO (utils/motion.ts) === */
+/* Cursor del tipeo en las etiquetas "// 01 — ..." */
+.mv-caret { display: inline-block; width: .55em; height: 1em; margin-left: 2px; vertical-align: -0.15em; background: #3FAF6C; animation: blink 1s step-end infinite; }
+
+/* El flujo de la línea del proceso corre solo mientras se ve. */
+.mv-js .pipeline-flow { animation-play-state: paused; }
+.mv-js .pipeline-track.mv-running .pipeline-flow { animation-play-state: running; }
+
+/* Barrido verde que cruza el botón final cada tanto */
+.mv-scan::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.45) 50%, transparent 60%); transform: translateX(-100%); pointer-events: none; }
+@keyframes mvScan { 0%, 65% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+.mv-scan.mv-running::after { animation: mvScan 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-bar, .hc-line, .cursor-blink, .flow-dot, .flow-line-h, .flow-line-v, .pipeline-flow, .mv-caret, .mv-scan::after { animation: none !important; }
+  .flow-dot { opacity: .4; }
+}
+
+/* Línea técnica bajo cada beneficio */
+.data-card-tech { margin-top: .75rem; padding-top: .75rem; border-top: 1px dashed rgba(63,175,108,.2); font-family: 'JetBrains Mono', monospace; font-size: .75rem; line-height: 1.5; color: rgba(63,175,108,.85); }
+.data-card-tech::before { content: '$ '; color: rgba(255,255,255,.35); }

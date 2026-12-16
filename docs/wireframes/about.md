@@ -1,11 +1,11 @@
-# Wireframe: Sobre mí (`/about`)
+# Wireframe: Sobre mí (`/sobre-mi`)
 
 **Layout:** `AboutLayout` · **Tema:** `about` · **Fuente:** Press Start 2P · **Fondos:** `brown-*`
 
 ## Objetivo
 Identidad retro RPG: personalidad, historia y escena interactiva sin minijuego Canvas.
 
-## Estructura (9 bloques en `about.astro`)
+## Estructura (9 bloques en `sobre-mi.astro`)
 
 ### 1. Hero — Title screen
 - Pantalla de título estilo JRPG

@@ -84,15 +84,15 @@ Los estilos por tema viven en `src/data/themes.ts` (`headerThemes`, `footerTheme
 |---|---|---|
 | `/` | HomeLayout | Incluye `StackSection` (stack tecnológico) |
 | `/data` | DataLayout | Hero terminal con typing effect |
-| `/consulting` | ConsultingLayout | FAQ accordion, testimonios |
+| `/consultoria` | ConsultingLayout | FAQ accordion, testimonios |
 | `/web` | WebLayout | Mockup de editor |
-| `/mobile` | MobileLayout | Mockup de teléfono |
-| `/about` | AboutLayout | RPG UI + escena interactiva (HTML/CSS/JS) |
-| `/blog`, `/blog/page/N` | BlogLayout | 6 posts por página |
+| `/movil` | MobileLayout | Mockup de teléfono |
+| `/sobre-mi` | AboutLayout | RPG UI + escena interactiva (HTML/CSS/JS) |
+| `/blog` | BlogLayout | Buscador y paginación en el navegador, 6 posts por página (`?q=`, `?page=`) |
 | `/blog/:slug` | PostLayout | Markdown renderizado |
-| `/projects`, `/projects/page/N` | ProjectsLayout | 9 proyectos por página |
-| `/projects/:slug` | PostLayout | Detalle desde Content Collection |
-| `/contact` | ContactLayout | Web3Forms |
+| `/proyectos`, `/proyectos/page/N` | ProjectsLayout | 9 proyectos por página |
+| `/proyectos/:slug` | PostLayout | Detalle desde Content Collection |
+| `/contacto` | ContactLayout | Web3Forms |
 | `/rss.xml` | — | Feed generado en `src/pages/rss.xml.js` |
 
 ## Sistema de temas
@@ -103,10 +103,10 @@ Cada página pasa `theme` al layout. Eso controla header, footer y color del doc
 |---|---|---|
 | `home` | `#D4AF37` | Home, blog, proyectos, contacto |
 | `data` | `#3FAF6C` | `/data` |
-| `consulting` | `#D4AF37` | `/consulting` |
+| `consulting` | `#D4AF37` | `/consultoria` |
 | `web` | `#3FAF6C` | `/web` |
-| `mobile` | `#3FAF6C` | `/mobile` |
-| `about` | `#00D4FF` | `/about` |
+| `mobile` | `#3FAF6C` | `/movil` |
+| `about` | `#00D4FF` | `/sobre-mi` |
 | `default` | `#3FAF6C` | Fallback |
 
 ## Componentes globales relevantes
@@ -121,7 +121,7 @@ Cada página pasa `theme` al layout. Eso controla header, footer y color del doc
 | `ProjectCard`, `CardGlow`, `Tag` | Tarjetas y badges |
 | `TechIcon` | Wrapper de astro-icon |
 | `ImageCarousel` | Carrusel en detalle de proyecto |
-| `Pagination`, `EmptyState` | Listados |
+| `EmptyState` | Listados |
 | `FormInput`, `FormTextarea` | Formulario de contacto |
 
 ## Content Collections
@@ -133,7 +133,7 @@ Definidas en `src/content/config.ts`:
 
 ## Escena interactiva (About)
 
-Implementada en `src/pages/about.astro` (sección mini-mapa):
+Implementada en `src/pages/sobre-mi.astro` (sección mini-mapa):
 
 - HTML + CSS + JavaScript vanilla (sin Canvas, sin Astro islands)
 - Sprites en `/public/pixel/`
@@ -147,7 +147,7 @@ Ver [runbook de la escena](runbooks/minigame.md).
 - Scroll reveal con `[data-reveal]` + `reveal.ts`
 - View Transitions con overlay de carga
 - Sitemap automático y RSS
-- OG image generada en build (`scripts/generate-og-image.mjs` → `public/og-image.webp`)
+- OG image estática en `public/og-image.jpg` (1200×630)
 - Accesibilidad: skip link, ARIA, `prefers-reduced-motion`, focus visible
 - Analytics: Umami global en `BaseLayout` con tracking code público hardcodeado
 

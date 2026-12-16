@@ -1,0 +1,119 @@
+---
+// Filas del stack por categoría, sin cajas ni carrusel. Todas las tecnologías visibles;
+// el nivel aparece al pasar el mouse o al tocar (y siempre para lectores de pantalla).
+// variant="data" usa el lenguaje visual de /data (terminal, verde, esquinas rectas).
+import TechIcon from './TechIcon.astro';
+import { techStack, type TechCategory } from '../../data/tech-icons';
+
+interface Props {
+  categories?: TechCategory[];
+  variant?: 'default' | 'data';
+}
+
+const {
+  categories = ['Lenguajes', 'Frameworks', 'Testing', 'Data & Bases de Datos', 'Herramientas', 'DevOps & Cloud'],
+  variant = 'default',
+} = Astro.props;
+const levelLabel = (level: number) =>
+  level === 0 ? 'Aprendiendo' : level <= 30 ? 'Básico' : level <= 60 ? 'Intermedio' : level <= 80 ? 'Avanzado' : 'Experto';
+---
+
+<div class="stack-list" data-variant={variant} data-mv-stagger>
+  {categories.map((cat) => {
+    const items = techStack.filter((t) => t.category === cat);
+    if (!items.length) return null;
+    return (
+      <div class="stack-list-row">
+        <h3 class="stack-list-cat">{variant === 'data' ? <><span aria-hidden="true">// </span>{cat.toLowerCase()}</> : cat}</h3>
+        <ul class="stack-list-items">
+          {items.map((t) => (
+            <li class="stack-list-item" tabindex="0">
+              <TechIcon name={t.name} icon={t.icon} size={18} />
+              <span>{t.name}</span>
+              <span class="sr-only">, nivel {levelLabel(t.level).toLowerCase()}</span>
+              <span class="stack-list-level" aria-hidden="true">{variant === 'data' ? `[${levelLabel(t.level).toLowerCase()}]` : levelLabel(t.level)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .stack-list-row {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .stack-list-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+  .stack-list-cat {
+    color: rgba(255, 255, 255, 0.55);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.9;
+  }
+  .stack-list-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+  }
+  .stack-list-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.9rem;
+    line-height: 1.9;
+    cursor: default;
+    outline: none;
+    transition: color 150ms ease;
+  }
+  .stack-list-item:hover,
+  .stack-list-item:focus-visible { color: #fff; }
+  .stack-list-item:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+  .stack-list-level {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 2px);
+    transform: translate(-50%, 4px);
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.35rem;
+    background: #f59e0b;
+    color: #0d0d0d;
+    font-size: 0.68rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease, transform 150ms ease;
+    z-index: 5;
+  }
+  /* :focus (no solo :focus-visible) para que al tocar en el celular también aparezca. */
+  .stack-list-item:hover .stack-list-level,
+  .stack-list-item:focus .stack-list-level { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (min-width: 768px) {
+    .stack-list-row { grid-template-columns: 9rem 1fr; gap: 2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stack-list-level { transition: none; }
+  }
+
+  /* Variante /data: terminal, verde hylian, esquinas rectas. */
+  .stack-list[data-variant="data"] .stack-list-row { border-top-style: dashed; border-top-color: rgba(63, 175, 108, 0.2); }
+  .stack-list[data-variant="data"] .stack-list-row:last-child { border-bottom-style: dashed; border-bottom-color: rgba(63, 175, 108, 0.2); }
+  .stack-list[data-variant="data"] .stack-list-cat { color: rgba(63, 175, 108, 0.85); }
+  .stack-list[data-variant="data"] .stack-list-cat span { color: rgba(255, 255, 255, 0.35); }
+  .stack-list[data-variant="data"] .stack-list-item { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+  .stack-list[data-variant="data"] .stack-list-item:hover,
+  .stack-list[data-variant="data"] .stack-list-item:focus-visible { color: #3FAF6C; }
+  .stack-list[data-variant="data"] .stack-list-level { background: #3FAF6C; border-radius: 0; font-family: 'JetBrains Mono', monospace; }
+
+  @media (min-width: 768px) {
+    .stack-list[data-variant="data"] .stack-list-row { grid-template-columns: 14rem 1fr; }
+  }
+</style>

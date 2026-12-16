@@ -57,7 +57,7 @@ Guías operativas para tareas habituales:
 | [Contenido](runbooks/content.md) | Blog y proyectos (Markdown) |
 | [Deploy](runbooks/deploy-github-pages.md) | GitHub Pages + Actions |
 | [Formulario de contacto](runbooks/contact-form.md) | Web3Forms y variables de entorno |
-| [Escena About](runbooks/minigame.md) | Mini-mapa interactivo en `/about` |
+| [Escena About](runbooks/minigame.md) | Mini-mapa interactivo en `/sobre-mi` |
 
 ## Wireframes
 
@@ -68,11 +68,11 @@ Especificaciones de UI por página o sección en [`wireframes/`](wireframes/).
 | Home | `/` | [home.md](wireframes/home.md) |
 | Stack (sección en Home) | `/` | [stack.md](wireframes/stack.md) |
 | Data | `/data` | [data.md](wireframes/data.md) |
-| Consultoría | `/consulting` | [consulting.md](wireframes/consulting.md) |
+| Consultoría | `/consultoria` | [consulting.md](wireframes/consulting.md) |
 | Web | `/web` | [web.md](wireframes/web.md) |
-| Móvil | `/mobile` | [mobile.md](wireframes/mobile.md) |
-| Sobre mí | `/about` | [about.md](wireframes/about.md) |
+| Móvil | `/movil` | [mobile.md](wireframes/mobile.md) |
+| Sobre mí | `/sobre-mi` | [about.md](wireframes/about.md) |
 | Blog | `/blog` | [blog.md](wireframes/blog.md) |
 | Post | `/blog/:slug` | [post.md](wireframes/post.md) |
-| Proyectos | `/projects` | [projects.md](wireframes/projects.md) |
-| Contacto | `/contact` | [contact.md](wireframes/contact.md) |
+| Proyectos | `/proyectos` | [projects.md](wireframes/projects.md) |
+| Contacto | `/contacto` | [contact.md](wireframes/contact.md) |

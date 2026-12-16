@@ -89,7 +89,7 @@ El ritmo vertical debe sentirse **ordenado, profesional y respirable**.
 - Microinteracciones: `lg`–`xl`  
 
 ### Sobre mí
-- Secciones retro: `py-24 md:py-28` (patrón en `about.astro`)  
+- Secciones retro: `py-24 md:py-28` (patrón en `sobre-mi.astro`)  
 - Pixelart: `lg`–`xl` entre ítems  
 - Mini-mapa / escena: bloque final antes del CTA  
 - Sin timeline vertical en About actual (historia en sección Origen)  

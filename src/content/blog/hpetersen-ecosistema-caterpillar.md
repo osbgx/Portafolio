@@ -1,16 +1,16 @@
 ---
-title: "Case Study: Ecosistema Caterpillar"
+title: "Ecosistema Caterpillar"
 description: "Un análisis profundo del diseño, implementación y evolución del ecosistema de datos e integraciones corporativas entre H. Petersen y Caterpillar, incluyendo decisiones técnicas, desafíos, aprendizajes y el impacto estratégico logrado."
 date: 2026-04-01
 kind: "case-study"
 relatedProject: "hpetersen-ecosistema-caterpillar-arquitectura-integraciones-data"
-tags: ["Case Study", "Integraciones", "Data Governance", "Data Warehouse", "Arquitectura de Datos", "Caterpillar", "SQL Server", "XML", "Calidad de Datos"]
+tags: ["Integraciones", "Data Governance", "Data Warehouse", "Arquitectura de Datos", "Caterpillar", "SQL Server", "XML", "Calidad de Datos"]
 ---
 
-# Introducción
+## Introducción
 Este estudio de caso analiza el proyecto más complejo y estratégico que lideré en H. Petersen: la creación del **ecosistema de datos e integraciones corporativas con Caterpillar**, incluyendo arquitectura, data warehouse, mapeos, gobernanza, calidad de datos y adopción de herramientas corporativas.
 
-A diferencia de la ficha técnica del proyecto (ubicada en /projects), este documento profundiza en:
+A diferencia de la ficha técnica del proyecto (ubicada en /proyectos), este documento profundiza en:
 
 - el **contexto real del problema**,  
 - las **limitaciones**,  
@@ -22,7 +22,7 @@ A diferencia de la ficha técnica del proyecto (ubicada en /projects), este docu
 
 ---
 
-# Contexto: un ecosistema fragmentado
+## Contexto: un ecosistema fragmentado
 Cuando asumí el proyecto, la organización enfrentaba un problema estructural:  
 **los datos no estaban preparados para integrarse al ecosistema corporativo de Caterpillar**.
 
@@ -41,7 +41,7 @@ Pero la brecha era enorme.
 
 ---
 
-# El desafío
+## El desafío
 El reto no era solo técnico. Era **organizacional, operativo y estratégico**.
 
 Había que:
@@ -58,10 +58,10 @@ Además, el proyecto debía ejecutarse con recursos limitados y bajo presión de
 
 ---
 
-# Enfoque y estrategia
+## Enfoque y estrategia
 Mi enfoque se basó en tres pilares:
 
-## 1. **Arquitectura primero**
+### 1. **Arquitectura primero**
 Antes de mover un solo dato, definí:
 
 - entidades principales,  
@@ -74,7 +74,7 @@ Antes de mover un solo dato, definí:
 
 Esto permitió evitar el caos típico de “parchar” integraciones sin base sólida.
 
-## 2. **Data Warehouse como núcleo**
+### 2. **Data Warehouse como núcleo**
 Diseñé un **data warehouse interno** dedicado exclusivamente a integraciones corporativas.
 
 Esto resolvió tres problemas críticos:
@@ -83,7 +83,7 @@ Esto resolvió tres problemas críticos:
 - reducción de joins complejos del ERP,  
 - estabilidad para procesos de exportación.
 
-## 3. **Gobernanza y calidad como cultura**
+### 3. **Gobernanza y calidad como cultura**
 Implementé:
 
 - reglas de validación,  
@@ -97,7 +97,7 @@ Esto permitió que el sistema fuera sostenible, no solo funcional.
 
 ---
 
-# Decisiones técnicas clave
+## Decisiones técnicas clave
 Estas fueron algunas de las decisiones más importantes y por qué las tomé:
 
 ### ✔ **Tablas unificadas por entidad**
@@ -137,9 +137,9 @@ El formato corporativo exigía XML con estructura rígida.
 
 ---
 
-# Desafíos reales y cómo los resolví
+## Desafíos reales y cómo los resolví
 
-## 1. Datos históricos inconsistentes
+### 1. Datos históricos inconsistentes
 Había errores acumulados por años:  
 dominios incorrectos, fechas inválidas, códigos obsoletos, errores mal corregidos, etc...
 
@@ -151,7 +151,7 @@ dominios incorrectos, fechas inválidas, códigos obsoletos, errores mal corregi
 
 ---
 
-## 2. Mapeos corporativos cambiantes
+### 2. Mapeos corporativos cambiantes
 Caterpillar actualizaba reglas y estructuras.
 
 **Solución:**  
@@ -161,7 +161,7 @@ Caterpillar actualizaba reglas y estructuras.
 
 ---
 
-## 3. Performance del ERP
+### 3. Performance del ERP
 Las consultas originales eran lentas e inestables.
 
 **Solución:**  
@@ -171,7 +171,7 @@ Las consultas originales eran lentas e inestables.
 
 ---
 
-## 4. Falta de trazabilidad
+### 4. Falta de trazabilidad
 No había forma de saber qué se enviaba, cuándo y por qué fallaba.
 
 **Solución:**  
@@ -182,7 +182,7 @@ No había forma de saber qué se enviaba, cuándo y por qué fallaba.
 
 ---
 
-# Impacto estratégico
+## Impacto estratégico
 El proyecto no solo resolvió problemas técnicos.  
 Transformó la operación del dealer.
 
@@ -196,7 +196,7 @@ Transformó la operación del dealer.
 
 ---
 
-# Habilitación de analítica avanzada
+## Habilitación de analítica avanzada
 Gracias a la calidad y consistencia lograda, el dealer pudo activar:
 
 - modelos de predicción de fallas,  
@@ -210,13 +210,13 @@ Esto solo es posible cuando los datos cumplen estándares globales.
 
 ---
 
-# Reconocimientos
+## Reconocimientos
 - **VIP Platinum** por parte de Caterpillar.  
 - Dealer ascendido a categoría **Bronze** en el programa de excelencia digital.
 
 ---
 
-# Aprendizajes clave
+## Aprendizajes clave
 - La arquitectura correcta evita miles de problemas futuros.  
 - La calidad de datos es un proceso, no un evento.  
 - La comunicación con stakeholders es tan importante como el código.  
@@ -225,14 +225,14 @@ Esto solo es posible cuando los datos cumplen estándares globales.
 
 ---
 
-# Qué haría distinto hoy
+## Qué haría distinto hoy
 - Diseñaría un catálogo de datos formal.
 - Implementaría un pipeline automatizado de validación previa.  
 - Integraría pruebas automatizadas para mapeos críticos.  
 
 ---
 
-# Conclusión
+## Conclusión
 Este proyecto fue una transformación profunda del ecosistema de datos de H. Petersen.  
 No solo resolvió problemas técnicos: **habilitó capacidades estratégicas**, alineó al dealer con estándares globales y permitió la adopción de herramientas corporativas avanzadas.
 

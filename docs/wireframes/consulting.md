@@ -1,4 +1,4 @@
-# Wireframe: Consultoría (`/consulting`)
+# Wireframe: Consultoría (`/consultoria`)
 
 **Layout:** `ConsultingLayout` · **Tema:** `consulting` · **Fuente:** IBM Plex Sans · **Acento:** `hero`
 

@@ -21,10 +21,10 @@
   --color-brown-base: #0d0806;
   --color-dark-surface: #0f0f16;
   --color-web-bg: #080a0c;
-  --font-inter: 'Inter', 'system-ui', 'sans-serif';
-  --font-jetbrains-mono: 'JetBrains Mono', 'monospace';
-  --font-ibm-plex-sans: 'IBM Plex Sans', 'system-ui', 'sans-serif';
-  --font-sora: 'Sora', 'system-ui', 'sans-serif';
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --font-ibm-plex-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-sora: 'Sora', system-ui, sans-serif;
   --text-display: 3rem;
   --text-display--line-height: 1.1;
   --text-display--font-weight: 700;
@@ -60,8 +60,15 @@ body {
   @apply bg-carbon text-white font-inter antialiased;
 }
 
+:root { --focus-ring: #FBBF24; }
+body[data-theme="data"] { --focus-ring: #3FAF6C; }
+body[data-theme="consulting"] { --focus-ring: #D4AF37; }
+body[data-theme="web"] { --focus-ring: #22D3EE; }
+body[data-theme="mobile"] { --focus-ring: #B38FEB; }
+body[data-theme="about"] { --focus-ring: #D4A030; }
+
 :focus-visible {
-  outline: 2px solid #3FAF6C;
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -165,6 +172,9 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
 
 /* === CARD GLOW UTILITIES === */
 .card-glow-amber:hover {
@@ -243,10 +253,6 @@ body {
   33% { transform: translate(30px, -20px) scale(1.1); opacity: 0.7; }
   66% { transform: translate(-20px, 15px) scale(0.9); opacity: 0.4; }
 }
-@keyframes availablePulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 175, 108, 0.5); }
-  50% { box-shadow: 0 0 0 6px rgba(63, 175, 108, 0); }
-}
 @keyframes particleDrift {
   0%, 100% { opacity: 0; transform: scale(0); }
   15% { opacity: 0.4; transform: scale(1); }
@@ -276,4 +282,69 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Código en línea dentro de .prose: sin las comillas invertidas que agrega el plugin */
+.prose :where(code):not(:where(pre *))::before,
+.prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+
+/* Enlace que cubre toda la tarjeta (los enlaces secundarios llevan position: relative y z-index) */
+.stretched-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.stretched-link:focus-visible { outline: none; }
+.stretched-link:focus-visible::after { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 1rem; }
+
+/* === MOVIMIENTO (utils/motion.ts) === */
+/* Entrada: los elementos se ocultan solo si el script de la página corrió (clase mv-js). */
+.mv-js [data-mv] { opacity: 0; transform: translateY(26px); }
+.mv-js [data-mv].mv-in {
+  opacity: 1; transform: none;
+  transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.mv-js [data-mv-title] { opacity: 0; transform: translateY(.45em); clip-path: inset(0 0 100% 0); }
+.mv-js [data-mv-title].mv-in {
+  opacity: 1; transform: none; clip-path: inset(-20% -5% -25% -5%);
+  transition: opacity .5s ease, transform .8s cubic-bezier(.2,.7,.2,1), clip-path .8s cubic-bezier(.2,.7,.2,1);
+}
+
+/* Hero: aparece por partes al cargar */
+@keyframes mvUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes mvRise { from { opacity: 0; transform: translateY(.35em); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(-20% -5% -25% -5%); } }
+.mv-js .mv-hero-item { animation: mvUp .75s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0) * 70ms); }
+.mv-js .mv-hero-title { animation: mvRise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0) * 70ms); }
+
+/* Una línea que se dibuja de arriba hacia abajo (por ejemplo, una línea de tiempo). */
+.mv-js [data-mv-grow] { transform: scaleY(0); transform-origin: top; }
+.mv-js [data-mv-grow].mv-in { transform: scaleY(1); transition: transform 1.4s cubic-bezier(.4,0,.2,1); }
+.mv-js [data-mv-grow="x"] { transform: scaleX(0); transform-origin: left; }
+.mv-js [data-mv-grow="x"].mv-in { transform: scaleX(1); }
+[data-mv-count] { font-variant-numeric: tabular-nums; }
+/* Sube sin desvanecerse: para la imagen principal de una página, que debe contar como cargada enseguida. */
+@keyframes mvSlide { from { transform: translateY(28px); } to { transform: none; } }
+.mv-js .mv-hero-slide { animation: mvSlide .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0) * 70ms); }
+@media (prefers-reduced-motion: reduce) {
+  .mv-js [data-mv-grow] { transform: none !important; transition: none !important; }
+  .mv-js [data-mv], .mv-js [data-mv-title] { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+  .mv-js .mv-hero-item, .mv-js .mv-hero-title, .mv-js .mv-hero-slide { animation: none !important; }
+}
+
+/* Motivos del formulario de contacto (pages/contacto.astro) */
+.contact-reason { cursor: pointer; }
+.contact-reason span { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.02); color: rgba(255,255,255,.75); font-size: .9rem; transition: border-color .2s, background .2s, color .2s; }
+.contact-reason:hover span { border-color: rgba(255,255,255,.3); color: #fff; }
+.contact-reason input:checked + span { border-color: rgba(245,158,11,.7); background: rgba(245,158,11,.12); color: #fff; box-shadow: 0 0 0 1px rgba(245,158,11,.35); }
+.contact-reason input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+/* Tags enlazados al filtro de /proyectos (components/global/TagLinks.astro) */
+.tag-link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
+.tag-link:hover, .tag-link:focus-visible { color: #fff; text-decoration-color: currentColor; }
+
+/* Rendimiento: las secciones fuera de pantalla no se dibujan hasta acercarse (mismo contenido).
+   contain-intrinsic-size "auto" recuerda la altura real una vez vista, para que el scroll no salte. */
+/* /sobre-mi queda afuera: sus secciones tienen animaciones y efectos propios. */
+body:not([data-theme="about"]) #main-content > section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
 }

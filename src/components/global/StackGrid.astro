@@ -13,7 +13,7 @@ interface Props {
 const { items, category, accent = 'hylian', index = 0, square = false } = Astro.props;
 const catItems = items.filter((i) => i.category === category);
 if (catItems.length === 0) return;
-const headingClass = accent === 'purple' ? 'text-purple-light/60' : accent === 'amber' ? 'text-amber-400/60' : 'text-hylian/60';
+const headingClass = accent === 'purple' ? 'text-purple-light/90' : accent === 'amber' ? 'text-amber-400/90' : 'text-hylian/90';
 ---
 
 <div class="stack-row" style={`--delay: ${index * 0.15}s`}>
@@ -24,7 +24,7 @@ const headingClass = accent === 'purple' ? 'text-purple-light/60' : accent === '
     </button>
 
     <div class="flex-1 overflow-x-auto scrollbar-hide" data-stack-scroll tabindex="0" role="region" aria-label={`Tecnologías: ${category}`}>
-      <div class="flex gap-3 w-max px-5 py-9">
+      <div class="flex gap-3 w-max py-2 md:px-5 md:py-9">
         {catItems.map((item) => (
           <StackItem name={item.name} icon={item.icon} level={item.level} accent={accent} square={square} />
         ))}
@@ -38,7 +38,8 @@ const headingClass = accent === 'purple' ? 'text-purple-light/60' : accent === '
 </div>
 
 <style>
-  .stack-row {
+  /* En las páginas con utils/motion.ts las filas entran al verse (data-mv-stagger en el contenedor). */
+  :global(html:not(.mv-js)) .stack-row {
     opacity: 0;
     animation: stackFadeIn 0.5s ease-out var(--delay, 0s) forwards;
   }
@@ -57,7 +58,6 @@ const headingClass = accent === 'purple' ? 'text-purple-light/60' : accent === '
   .stack-arrow {
     width: 2rem;
     height: 2rem;
-    display: flex;
     align-items: center;
     justify-content: center;
     color: rgba(255,255,255,0.25);

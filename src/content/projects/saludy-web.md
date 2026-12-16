@@ -1,68 +1,43 @@
 ---
-title: "Diseño y desarrollo frontend del sitio web"
+title: "Rediseño y desarrollo del sitio web"
 client: "Saludy"
-description: "Diseño y desarrollo frontend del sitio institucional de Saludy, implementado como una landing moderna con secciones informativas, páginas internas y estructura adaptable, utilizando HTML, CSS, JavaScript, Bootstrap y Sass."
+description: "Rediseño completo del sitio de Saludy, medicina prepaga paraguaya: nueva portada, planes, guía médica, red de pagos y cotización por correo, migrado de Bootstrap a Astro y Tailwind CSS con publicación automática en cPanel."
 category: "Desarrollo Web"
 type: "freelance"
-date: 2024-01-01
-tags: ["Frontend", "HTML", "CSS", "JavaScript", "Bootstrap", "Sass", "Landing Page"]
+date: 2026-12-06
+tags: ["Astro", "Tailwind", "PHP", "GitHub Actions", "SEO", "Frontend", "TypeScript", "JavaScript", "HTML5", "CSS3"]
 pages: ["web"]
 featuredIn: ["web"]
 featured: false
+url: "https://saludy.com.py"
 images:
   - label: "Página principal"
-    color: "#3FAF6C"
+    color: "#0B4DB8"
     src: "/projects/saludy-web-home.webp"
 ---
 
 ## Resumen
-Desarrollé el frontend completo del sitio web **[saludy.com.py](https://saludy.com.py)**, una plataforma institucional orientada a servicios de salud y medicina prepaga. El proyecto consistió en construir una landing moderna y varias páginas internas utilizando una plantilla base de Bootstrap, adaptada y personalizada mediante HTML, CSS, JavaScript y Sass.
+Rediseñé y volví a desarrollar el sitio de **[saludy.com.py](https://saludy.com.py)**, una empresa de medicina prepaga paraguaya. La primera versión, de 2024, era una plantilla de Bootstrap adaptada. En 2026 la reemplacé por un sitio nuevo en Astro, con otra portada, páginas internas rediseñadas y formularios propios.
 
-El objetivo fue entregar un sitio claro, accesible y visualmente consistente, con una estructura modular que permitiera futuras expansiones y rediseños.
+El objetivo fue comunicar confianza y alcance nacional, con un tono formal y claro, y llevar a las personas a pedir asesoramiento o una cotización.
 
 ## Alcance del proyecto
-El trabajo se centró exclusivamente en el **diseño y desarrollo frontend**, sin backend ni integraciones complejas. Las principales entregas incluyeron:
-
-- Landing page principal.
-- Página de contacto.
-- Página de prestadores.
-- Página de planes y servicios.
-- Secciones informativas adicionales según requerimientos del cliente.
-- Navegación responsive y optimizada.
-- SEO básico (metadatos, estructura semántica, performance inicial).
-
-## Tecnologías utilizadas
-El desarrollo se realizó utilizando:
-
-- **HTML5** para la estructura del sitio.
-- **CSS3 y Sass** para estilos personalizados y mantenibles.
-- **JavaScript** para interactividad ligera.
-- **Bootstrap** como base de diseño responsive.
-- Adaptación de una plantilla existente, optimizada y reorganizada según las necesidades del cliente.
-
-## Diseño y experiencia de usuario
-El enfoque estuvo orientado a:
-
-- Claridad visual.
-- Jerarquía de información.
-- Navegación simple y directa.
-- Adaptabilidad a dispositivos móviles.
-- Uso de componentes reutilizables para mantener consistencia.
-
-Se trabajó sobre una plantilla Bootstrap, pero se realizaron personalizaciones profundas en estilos, estructura y componentes para ajustarla a la identidad visual de Saludy.
-
-## Resultado
-El sitio final entregado fue:
-
-- Ligero, rápido y responsive.
-- Fácil de navegar para usuarios de todas las edades.
-- Visualmente consistente con la marca.
-- Preparado para futuras mejoras o rediseños (incluyendo una posible migración a Astro).
-
-El proyecto cumplió con los requerimientos del cliente y dejó una base sólida para evoluciones posteriores.
+- Portada nueva con presentación de planes y llamados a pedir asesoramiento.
+- Páginas de planes, guía médica, prestadores, red de pagos, nosotros, preguntas frecuentes y contacto.
+- Formulario de cotización que envía la solicitud por correo desde el hosting (PHP con SMTP).
+- Blog y páginas legales: privacidad y términos.
+- Datos de la empresa centralizados en un solo archivo.
+- SEO técnico: sitemap, `robots.txt`, `llms.txt` y metadatos por página.
+- Publicación automática en cPanel por FTPS desde GitHub Actions, con `.htaccess` para URLs limpias.
 
 ## Tecnologías
-- HTML5  
-- CSS3 / Sass  
-- JavaScript  
-- Bootstrap  
+- Astro
+- Tailwind CSS
+- Lucide
+- PHP (formularios y correo)
+- GitHub Actions
+
+## Resultado
+- Sitio rápido y responsive, sin la carga de la plantilla anterior.
+- Un widget de chat diferido que no afecta la carga inicial.
+- Una base que el cliente puede seguir ampliando sin depender de una plantilla.

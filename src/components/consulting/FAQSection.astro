@@ -5,9 +5,9 @@ const faqId = `faq-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
 <div class="mt-16 max-w-3xl mx-auto">
-  <div class="divide-y divide-white/5 rounded-2xl border border-white/5 bg-white/[0.01]" id={faqId}>
+  <div class="divide-y divide-white/5 rounded-2xl border border-white/5 bg-white/[0.01]" id={faqId} data-mv-stagger>
     {faqs.map((faq, i) => (
-      <div class="faq-item relative overflow-hidden" data-faq={faqId} style={`animation-delay:${i * 0.1}s`}>
+      <div class="faq-item relative overflow-hidden" data-faq={faqId}>
         <button
           class="faq-trigger w-full flex items-center justify-between text-left gap-4 group relative z-10 px-6 md:px-8 py-5"
           aria-expanded="false"
@@ -34,11 +34,6 @@ const faqId = `faq-${Math.random().toString(36).slice(2, 9)}`;
 </div>
 
 <style>
-  .faq-item {
-    opacity: 0;
-    transform: translateY(12px);
-    animation: cardFadeIn 0.5s ease-out forwards;
-  }
 
   .faq-item:first-child {
     border-radius: 1rem 1rem 0 0;

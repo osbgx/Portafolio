@@ -1,0 +1,384 @@
+---
+import ConsultingLayout from '../layouts/ConsultingLayout.astro';
+import SectionTitle from '../components/global/SectionTitle.astro';
+import FAQSection from '../components/consulting/FAQSection.astro';
+import InlineCTA from '../components/consulting/InlineCTA.astro';
+import Autodiagnostico from '../components/consulting/Autodiagnostico.astro';
+import ProjectCard from '../components/global/ProjectCard.astro';
+import { Icon } from 'astro-icon/components';
+import { getCollection } from 'astro:content';
+import { approachSteps, automationItems, implSystems, results } from '../data/consulting';
+import '../styles/consulting.css';
+import { withBase } from '../utils/paths';
+
+type ProjectData = {
+  title: string;
+  description: string;
+  category: string;
+  date: Date;
+  tags?: string[];
+  pages?: Array<'data' | 'consultoria' | 'web' | 'movil'>;
+  featuredIn?: Array<'index' | 'data' | 'consultoria' | 'web' | 'movil'>;
+  featured?: boolean;
+  hidden?: boolean;
+  client?: string;
+  type?: 'empleado' | 'freelance' | 'hobby';
+  images?: Array<{ label: string; color: string; src?: string }>;
+  id: string;
+};
+
+const allProjects = (await getCollection('projects')).map((p: { data: ProjectData; id: string }) => ({ ...p.data, id: p.id }));
+const consultingProjects = allProjects
+  .filter((p: ProjectData) => !p.hidden)
+  .filter((p: ProjectData) => (p.pages ?? []).includes('consultoria'))
+  .sort((a: ProjectData, b: ProjectData) => new Date(b.date).getTime() - new Date(a.date).getTime());
+const mainConsultingProject = consultingProjects[0];
+const secondaryConsultingProjects = allProjects
+  .filter((p: ProjectData) => !p.hidden)
+  .filter((p: ProjectData) => (p.featuredIn ?? []).includes('consultoria'))
+  .filter((p: ProjectData) => p.id !== mainConsultingProject?.id)
+  .sort((a: ProjectData, b: ProjectData) => new Date(b.date).getTime() - new Date(a.date).getTime());
+import TagLinks from '../components/global/TagLinks.astro';
+import { thumbSrcset, FEATURED_SIZES } from '../utils/images';
+---
+
+<ConsultingLayout title="Consultoría" description="Consultoría en integración de sistemas, procesos y documentación técnica para empresas en Paraguay.">
+  <script is:inline data-astro-rerun>document.documentElement.classList.add('mv-js');</script>
+  <section data-mv-hero class="hero-consulting relative min-h-[90vh] bg-carbon pt-28 md:pt-32 pb-24 md:pb-28 overflow-hidden">
+    <div class="absolute inset-0 hex-pattern pointer-events-none" style={`--hex-pattern-url: url('${withBase('/hex-pattern.svg')}')`}></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-hero/[0.03] via-carbon to-hero/[0.02] pointer-events-none"></div>
+    <div class="blur-circle blur-circle-1 absolute top-40 -right-20 w-96 h-96 bg-hero/[0.04] rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="blur-circle blur-circle-2 absolute -bottom-20 -left-20 w-80 h-80 bg-hero/[0.02] rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-hero/20 to-transparent"></div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <span class="scroll-text">SCROLL</span>
+      <Icon name="heroicons:chevron-double-down" size={12} class="text-hero/50" />
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 md:px-8 w-full">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 lg:gap-12">
+        <div class="max-w-xl min-w-0">
+          <h1 class="text-4xl md:text-4xl lg:text-[2.6rem] xl:text-5xl font-bold text-white tracking-tight [&>span]:mb-1.5">
+            <span class="block mv-hero-slide" style="--d:0">Sistemas que <span class="text-hero">funcionan</span></span>
+            <span class="block mv-hero-slide" style="--d:1">Equipos que <span class="text-hero">avanzan</span></span>
+            <span class="block mv-hero-slide" style="--d:2">Negocios que <span class="text-hero">crecen</span></span>
+          </h1>
+          <p class="text-xl md:text-lg text-white/50 mt-6 max-w-xl leading-relaxed mv-hero-item" style="--d:4">
+            Diagnóstico, integración y optimización de sistemas, infraestructura y procesos.
+          </p>
+          <div class="flex flex-wrap gap-4 mt-10 md:mt-10 mv-hero-item" style="--d:5">
+            <a href="#servicios" class="inline-flex items-center gap-2 bg-hero text-carbon font-semibold px-8 py-4 md:px-7 md:py-3 rounded-xl text-base md:text-sm hover:bg-hero/90 transition hover:shadow-lg hover:shadow-hero/20" data-umami-event="consulting_hero_services_cta">
+              Ver servicios
+              <Icon name="heroicons:chevron-down" size={18} class="text-white" />
+            </a>
+            <a href="#autodiagnostico" class="inline-flex items-center gap-2 border border-white/15 text-white/60 px-8 py-4 md:px-7 md:py-3 rounded-xl text-base md:text-sm hover:border-hero/40 hover:text-hero transition" data-umami-event="consulting_hero_diag_cta">
+              Hacé el autodiagnóstico
+            </a>
+          </div>
+        </div>
+        <div class="hidden lg:flex items-center justify-center self-end mv-hero-item" style="--d:3">
+          <div class="relative">
+            <div class="glow-ring glow-ring-1"></div>
+            <div class="glow-ring glow-ring-2"></div>
+            <div class="glow-ring glow-ring-3"></div>
+            <div class="icon-cluster">
+              <div class="icon-wrapper icon-wrapper-1">
+                <div class="glow-halo"></div>
+                <Icon name="heroicons:light-bulb" size={36} class="text-hero" />
+              </div>
+              <div class="icon-wrapper icon-wrapper-2">
+                <div class="glow-halo"></div>
+                <Icon name="heroicons:puzzle-piece" size={36} class="text-hero" />
+              </div>
+              <div class="icon-wrapper icon-wrapper-3">
+                <div class="glow-halo"></div>
+                <Icon name="heroicons:check-circle" size={36} class="text-hero" />
+              </div>
+            </div>
+            <div class="icon-labels">
+              <span class="text-xs text-white/50">Optimizo</span>
+              <span class="text-xs text-white/50">Integro</span>
+              <span class="text-xs text-white/50">Resuelvo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" class="py-24 md:py-32 bg-obsidian relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-hero/20 to-transparent"></div>
+    <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-hero/[0.02] to-transparent pointer-events-none"></div>
+    <div class="container-section">
+      <SectionTitle title="Qué ofrezco" description="Cuatro áreas en las que puedo ayudar a tu operación." />
+      <dl class="mt-16 border-t border-white/10" data-mv-stagger>
+        {[
+          { title: 'Integración de sistemas', icon: 'heroicons:arrows-right-left', description: 'Hago que los sistemas de tu empresa se hablen entre sí, para que nadie cargue lo mismo dos veces.', tech: 'ERP, CRM, APIs y automatizaciones' },
+          { title: 'Optimización de procesos', icon: 'heroicons:wrench-screwdriver', description: 'Encuentro dónde se traba el trabajo y rediseño el proceso para que tenga menos pasos y menos errores.', tech: 'Mapeo de flujos y detección de cuellos de botella' },
+          { title: 'Documentación técnica', icon: 'heroicons:document-text', description: 'Dejo por escrito cómo funcionan tus sistemas, para que el conocimiento no dependa de una sola persona.', tech: 'Arquitectura, diagramas de infraestructura y manuales operativos' },
+          { title: 'Soporte técnico avanzado', icon: 'heroicons:cog-6-tooth', description: 'Cuando algo falla, lo diagnostico y lo resuelvo, y propongo mejoras para que no vuelva a pasar.', tech: 'Diagnóstico remoto, recuperación ante fallos y mejora continua' },
+        ].map((item) => (
+          <div class="ledger-row group grid grid-cols-1 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] gap-3 md:gap-12 py-8 border-b border-white/10">
+            <dt class="flex items-center gap-4">
+              <Icon name={item.icon} size={22} class="text-hero shrink-0" />
+              <span class="text-xl font-semibold text-white group-hover:text-hero transition-colors">{item.title}</span>
+            </dt>
+            <dd class="md:pt-0.5 md:max-w-2xl">
+              <p class="text-white/75 leading-relaxed">{item.description}</p>
+              <p class="font-mono text-xs text-white/55 mt-2"><span class="sr-only">En términos técnicos: </span>{item.tech}</p>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <InlineCTA />
+    </div>
+  </section>
+
+  <section class="py-24 md:py-32 bg-carbon relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-hero/20 to-transparent"></div>
+    <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-hero/[0.02] to-transparent pointer-events-none"></div>
+    <div class="container-section">
+      <SectionTitle title="Cómo trabajo" description="Tres etapas para pasar del problema a la solución." />
+
+      <ol class="relative grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 mt-16" data-mv-stagger>
+        <div data-mv-grow="x" class="hidden md:block absolute top-5 left-0 right-0 h-px bg-gradient-to-r from-hero/50 via-hero/25 to-transparent" aria-hidden="true"></div>
+        {approachSteps.map((item) => (
+          <li class="relative pl-14 md:pl-0">
+            <div class="md:hidden absolute left-5 top-10 bottom-[-2.5rem] w-px bg-hero/20" aria-hidden="true"></div>
+            <span class="absolute md:relative left-0 top-0 flex items-center justify-center w-10 h-10 rounded-full bg-carbon border border-hero/50 text-sm font-bold text-hero">{item.step}</span>
+            <h3 class="flex items-center gap-2.5 text-lg font-semibold text-white md:mt-7 mb-3">
+              <Icon name={item.icon} size={20} class="text-hero/80 shrink-0" />
+              {item.title}
+            </h3>
+            <p class="text-white/55 text-sm leading-relaxed max-w-sm">{item.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Autodiagnostico />
+
+  <section id="proyectos" class="py-24 md:py-32 bg-obsidian relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-hero/20 to-transparent"></div>
+    <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-hero/[0.02] to-transparent pointer-events-none"></div>
+    <div class="container-section">
+      <SectionTitle title="Proyectos de consultoría" description="Casos donde conecté sistemas, procesos y equipos para resolver problemas reales." />
+      {mainConsultingProject && (
+        <div class="mt-16 space-y-6">
+          <article data-mv class="featured-card group block p-8 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-hero/20 transition relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-hero/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col md:flex-row gap-8 items-start">
+              <div class="w-full md:w-1/2 aspect-video rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center overflow-hidden">
+                {mainConsultingProject.images?.[0] ? (
+                  mainConsultingProject.images[0].src ? (
+                    <img src={withBase(mainConsultingProject.images[0].src)} srcset={thumbSrcset(mainConsultingProject.images[0].src)} sizes={FEATURED_SIZES} alt={mainConsultingProject.images[0].label} width="1672" height="940" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+                  ) : (
+                    <div class="text-center">
+                      <div class="w-14 h-14 mx-auto rounded-xl flex items-center justify-center" style={`background: ${mainConsultingProject.images[0].color}15; border: 1px solid ${mainConsultingProject.images[0].color}20`}>
+                        <Icon name="heroicons:photo" class="w-7 h-7" style={`color: ${mainConsultingProject.images[0].color}`} />
+                      </div>
+                      <p class="text-xs text-white/50 mt-2 font-medium">{mainConsultingProject.images[0].label}</p>
+                    </div>
+                  )
+                ) : (
+                  <Icon name="heroicons:photo" class="w-10 h-10 text-white/10" />
+                )}
+              </div>
+              <div class="w-full md:w-1/2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-hero/10 border border-hero/20 text-xs text-hero mb-4">
+                  <span class="w-1.5 h-1.5 rounded-full bg-hero"></span>
+                  Proyecto destacado
+                </div>
+                <span class="text-xs font-semibold tracking-widest text-hero uppercase">{mainConsultingProject.category}</span>
+                {mainConsultingProject.client && <p class="text-xs text-white/55 mt-1">{mainConsultingProject.client}</p>}
+                <h3 class="text-2xl font-bold text-white group-hover:text-hero transition-colors mt-2 mb-3"><a href={withBase(`/proyectos/${mainConsultingProject.id}`)} class="stretched-link" data-umami-event="consulting_latest_project_click" data-umami-event-project={mainConsultingProject.id}>{mainConsultingProject.title}</a></h3>
+                <p class="text-desc">{mainConsultingProject.description}</p>
+                <TagLinks tags={mainConsultingProject.tags ?? []} max={5} class="mt-5" from="featured" />
+                <div class="flex items-center gap-2 mt-6 text-sm text-hero group-hover:gap-3 transition-all">
+                  <span>Ver proyecto</span>
+                  <Icon name="heroicons:arrow-right" class="w-4 h-4" />
+                </div>
+              </div>
+            </div>
+          </article>
+          {secondaryConsultingProjects.length > 0 && (
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-mv-stagger>
+              {secondaryConsultingProjects.map((p: ProjectData) => (
+                <ProjectCard project={p} accent="amber" />
+              ))}
+            </div>
+          )}
+          {consultingProjects.length > 1 + secondaryConsultingProjects.length && (
+            <div class="text-center mt-10">
+              <a href={withBase('/proyectos')} class="inline-flex items-center gap-2 border border-white/15 text-white/60 px-7 py-3 rounded-xl text-sm hover:border-hero/40 hover:text-hero transition" data-umami-event="consulting_view_more_projects">
+                Ver más proyectos
+              </a>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="py-24 md:py-32 bg-obsidian relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-hero/20 to-transparent"></div>
+    <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-hero/[0.02] to-transparent pointer-events-none"></div>
+    <div class="container-section">
+      <SectionTitle title="Automatización de procesos" description="Automatizo cuando el ahorro justifica el costo." />
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-12 lg:gap-16 mt-16 items-start">
+        <div>
+          <div data-mv class="border-l-2 border-hero/60 pl-6 md:pl-8 py-1">
+            <Icon name="heroicons:light-bulb" size={26} class="text-hero mb-4" />
+            <h3 class="text-2xl font-semibold text-white mb-4">No reinventar la rueda</h3>
+            <p class="text-white/60 leading-relaxed">Si ya existe una herramienta probada que resuelve el problema, la uso y la adapto. Desarrollo a medida solo donde el negocio lo necesita. Así cuesta menos y hay menos riesgo.</p>
+            <ul class="mt-6 space-y-2 text-sm text-hero/80">
+            <li class="flex items-center gap-2"><Icon name="heroicons:check-circle" size={14} class="text-hero/70" />Herramientas probadas primero</li>
+            <li class="flex items-center gap-2"><Icon name="heroicons:check-circle" size={14} class="text-hero/70" />Desarrollo a medida solo donde suma</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <dl class="border-t border-white/10" data-mv-stagger>
+            {automationItems.map((item) => (
+              <div class="group grid grid-cols-1 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] gap-2 sm:gap-8 py-6 border-b border-white/10">
+                <dt class="flex items-center gap-3 text-white font-semibold group-hover:text-hero transition-colors">
+                  <Icon name={item.icon} size={20} class="text-hero shrink-0" />
+                  {item.title}
+                </dt>
+                <dd>
+                  <p class="text-sm text-white/75 leading-relaxed">{item.desc}</p>
+                  <p class="font-mono text-xs text-white/55 mt-2"><span class="sr-only">En términos técnicos: </span>{item.tech}</p>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-32 bg-carbon relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-hero/20 to-transparent"></div>
+    <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-hero/[0.02] to-transparent pointer-events-none"></div>
+    <div class="container-section">
+      <SectionTitle title="Implementación de sistemas" description="Elijo, adapto e implemento las herramientas que acompañan el crecimiento de tu negocio." />
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-12 lg:gap-16 mt-16 items-start">
+        <div class="order-2 lg:order-1">
+          <dl class="border-t border-white/10" data-mv-stagger>
+            {implSystems.map((item) => (
+              <div class="group grid grid-cols-1 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] gap-2 sm:gap-8 py-6 border-b border-white/10">
+                <dt class="flex items-center gap-3 text-white font-semibold group-hover:text-hero transition-colors">
+                  <Icon name={item.icon} size={20} class="text-hero shrink-0" />
+                  {item.title}
+                </dt>
+                <dd>
+                  <p class="text-sm text-white/75 leading-relaxed">{item.desc}</p>
+                  <p class="font-mono text-xs text-white/55 mt-2"><span class="sr-only">En términos técnicos: </span>{item.tech}</p>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="order-1 lg:order-2">
+          <div data-mv class="border-l-2 border-hero/60 pl-6 md:pl-8 py-1">
+            <Icon name="heroicons:wrench-screwdriver" size={26} class="text-hero mb-4" />
+            <h3 class="text-2xl font-semibold text-white mb-4">Que tu equipo lo pueda sostener</h3>
+            <p class="text-white/60 leading-relaxed">Implemento soluciones que tu equipo entiende y puede mantener, con documentación clara, para que no dependas de mí una vez que todo funciona.</p>
+            <ul class="mt-6 space-y-2 text-sm text-hero/80">
+            <li class="flex items-center gap-2"><Icon name="heroicons:check-circle" size={14} class="text-hero/70" />Documentación de cada sistema</li>
+            <li class="flex items-center gap-2"><Icon name="heroicons:check-circle" size={14} class="text-hero/70" />Cambios que no complican el mantenimiento</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultados" class="py-24 md:py-32 bg-obsidian relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-hero/20 to-transparent"></div>
+    <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-hero/[0.02] to-transparent pointer-events-none"></div>
+    <div class="container-section">
+      <SectionTitle title="Resultados" description="Promedios de los proyectos de consultoría que hice." />
+      <dl class="grid grid-cols-1 md:grid-cols-3 mt-16 border-y border-hero/25 divide-y md:divide-y-0 md:divide-x divide-white/10" data-mv-stagger>
+        {results.map((m) => (
+          <div class="py-10 md:py-12 md:px-10 first:md:pl-0 last:md:pr-0">
+            <dt class="sr-only">{m.label}</dt>
+            <dd>
+              <p class="text-6xl md:text-7xl font-bold text-hero tracking-tight stat-value" data-mv-count>{m.value}</p>
+              <p class="flex items-start gap-2 text-white/60 leading-relaxed mt-4 max-w-xs">
+                <Icon name={m.icon} size={18} class="text-hero/70 shrink-0 mt-0.5" />
+                <span>{m.label}, en promedio</span>
+              </p>
+              <p class="mt-5 text-xs font-semibold text-white/55">¿Querés ver ejemplos?</p>
+              <ul class="mt-2 space-y-1.5">
+                {m.examples.map((ex) => (
+                  <li>
+                    <a href={withBase(`/proyectos/${ex.id}`)} class="inline-flex items-center gap-1.5 text-sm text-hero hover:text-white transition-colors" data-umami-event="consulting_result_example" data-umami-event-project={ex.id}>
+                      {ex.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-32 bg-carbon relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-hero/20 to-transparent"></div>
+    <div class="container-section">
+      <SectionTitle title="Industrias" description="Sectores en los que ya trabajé." />
+      <ul class="flex flex-wrap justify-center mt-14 border-y border-white/10" data-mv-stagger>
+        {[
+          { name: 'Salud', icon: 'heroicons:heart' },
+          { name: 'Banca', icon: 'heroicons:currency-dollar' },
+          { name: 'Maquinaria pesada', icon: 'heroicons:cog' },
+          { name: 'Energía', icon: 'heroicons:bolt' },
+          { name: 'Servicios contables', icon: 'heroicons:briefcase' },
+        ].map((ind) => (
+          <li class="flex items-center gap-3 px-6 md:px-9 py-6 text-white/85 font-semibold border-white/10 [&:not(:last-child)]:sm:border-r">
+            <Icon name={ind.icon} size={20} class="text-hero" />
+            {ind.name}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-24 md:py-32 bg-carbon">
+    <div class="max-w-7xl mx-auto px-6 md:px-8">
+      <SectionTitle title="Preguntas frecuentes" description="Lo que suelen preguntar antes de escribirme." />
+      <FAQSection />
+    </div>
+  </section>
+
+  <section class="relative py-28 md:py-36 bg-obsidian border-t border-white/5 overflow-hidden">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-hero/5 blur-3xl"></div>
+    </div>
+    <div class="relative z-10 max-w-3xl mx-auto px-6 md:px-8 text-center">
+      <div>
+        <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-[1.1]">¿Necesitás ordenar tus sistemas?</h2>
+      </div>
+      <div data-mv style="--i:1">
+        <p class="text-lg text-white/50 max-w-xl mx-auto leading-relaxed mb-10">
+          Contame qué sistemas usan, dónde se traba el trabajo y qué querés lograr. Te propongo soluciones y, si te interesa, te paso una cotización.
+        </p>
+      </div>
+      <div data-mv style="--i:2">
+        <a data-mv-loop href={withBase('/contacto?motivo=consultoria')} class="mv-shine group inline-flex items-center gap-2 bg-hero text-carbon font-semibold px-8 py-4 rounded-xl hover:bg-hero/90 transition hover:shadow-xl hover:shadow-hero/20 hover:scale-105 active:scale-100" aria-label="Contactar para consultoría" data-umami-event="consulting_final_contact_cta">
+          Contactarme
+        </a>
+      </div>
+    </div>
+  </section>
+</ConsultingLayout>
+
+<script>
+  import { initMotion } from '../utils/motion';
+  document.addEventListener('astro:page-load', initMotion);
+</script>

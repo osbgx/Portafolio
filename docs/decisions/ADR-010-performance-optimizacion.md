@@ -12,9 +12,9 @@ Estrategia basada en:
 - **Astro SSG** — HTML estático por defecto, JS solo donde aporta (reveal, transiciones, escena About)
 - **Tailwind** — CSS utility, purge en build
 - **Sin librerías de animación** — CSS + `IntersectionObserver` (ver ADR-006)
-- **Build:** `compressHTML`, `inlineStylesheets: 'always'`
+- **Build:** `compressHTML`, `inlineStylesheets: 'auto'` (el CSS compartido de Tailwind va en un archivo cacheable; antes se repetía ~200 KB en cada HTML)
 - **Fuentes:** Google Fonts con `display=optional`, preload selectivo en `BaseLayout`
-- **Imágenes:** assets en `public/`; OG generada en build con `scripts/generate-og-image.mjs`
+- **Imágenes:** assets en `public/`; OG estática en `public/og-image.jpg`
 - **Iconos:** SVG inline vía Iconify (astro-icon), sin spritesheet pesado
 
 ## Justificación

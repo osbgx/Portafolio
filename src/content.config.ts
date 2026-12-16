@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { TAGS } from './data/tags';
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
@@ -10,11 +11,13 @@ const projects = defineCollection({
     category: z.string(),
     type: z.enum(['empleado', 'freelance', 'hobby']).optional(),
     date: z.date(),
-    tags: z.array(z.string()).default([]),
+    // Tags del catálogo único (src/data/tags.ts), el mismo que usa la experiencia.
+    tags: z.array(z.enum(TAGS)).default([]),
     pages: z.array(z.string()).optional(),
     featuredIn: z.array(z.string()).optional(),
     featured: z.boolean().default(false),
     hidden: z.boolean().default(false),
+    url: z.string().url().optional(),
     images: z.array(z.object({
       label: z.string(),
       color: z.string(),

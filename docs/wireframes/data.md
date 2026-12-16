@@ -19,7 +19,7 @@ Comunicar especialización en ingeniería de datos: pipelines, calidad, stack y 
 - Copy: `src/data/data-page.ts`
 
 ### 3. Proyectos data (`#proyectos`)
-- Casos o enlaces a `/projects`
+- Casos o enlaces a `/proyectos`
 - Cards con glow hylian
 
 ### 4. Stack de datos

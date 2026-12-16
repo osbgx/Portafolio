@@ -1,16 +1,16 @@
 ---
-title: "Case Study: Modernización del Reporting Financiero y Operativo en H. Petersen"
+title: "Modernización del Reporting Financiero y Operativo en H. Petersen"
 description: "Cómo reconstruí desde cero el ecosistema de reporting financiero y operativo de H. Petersen, creando más de 300 reportes, automatizando procesos críticos, eliminando errores históricos y transformando la cultura de datos de la organización."
 date: 2026-04-01
 kind: "case-study"
 relatedProject: "hpetersen-modernizacion-reporting-financiero-operativo"
-tags: ["Case Study", "SQL Server", "SSRS", "ETL", "Reporting", "Optimización", "Data Governance", "Automatización"]
+tags: ["SQL Server", "SSRS", "ETL", "Reporting", "Optimización", "Data Governance", "Automatización"]
 ---
 
-# Introducción
+## Introducción
 Este estudio de caso analiza uno de los proyectos más profundos y transformadores que lideré en H. Petersen: la **modernización completa del sistema de reporting financiero y operativo**, un ecosistema que durante años había sido inconsistente, manual, lento y poco confiable.
 
-A diferencia de la ficha técnica del proyecto (ubicada en /projects), este documento se enfoca en:
+A diferencia de la ficha técnica del proyecto (ubicada en /proyectos), este documento se enfoca en:
 
 - el **contexto real del problema**,  
 - las **limitaciones**,  
@@ -22,7 +22,7 @@ A diferencia de la ficha técnica del proyecto (ubicada en /projects), este docu
 
 ---
 
-# Contexto: un ecosistema roto
+## Contexto: un ecosistema roto
 Cuando tomé el proyecto, la situación era crítica:
 
 - Los reportes se generaban manualmente en Excel.  
@@ -37,7 +37,7 @@ La empresa necesitaba un sistema de reporting **serio, confiable y automatizado*
 
 ---
 
-# El desafío
+## El desafío
 El reto no era solo técnico. Era cultural, operativo y estratégico.
 
 Había que:
@@ -53,10 +53,10 @@ Además, debía trabajar prácticamente solo, con apoyo funcional puntual de cad
 
 ---
 
-# Enfoque y estrategia
+## Enfoque y estrategia
 Mi estrategia se basó en cuatro pilares:
 
-## 1. **Arquitectura primero**
+### 1. **Arquitectura primero**
 Después de crear un par de reportes de urgencia apenas ingresé a la empresa, comprendí que necesitaba una arquitectura sólida, por lo que definí:
 
 - estructuras estándar,  
@@ -68,7 +68,7 @@ Después de crear un par de reportes de urgencia apenas ingresé a la empresa, c
 
 Esto evitó que el sistema se convirtiera en una colección de reportes aislados.
 
-## 2. **Automatización como principio**
+### 2. **Automatización como principio**
 Todo lo que podía automatizarse, se automatizó:
 
 - cargas diarias,  
@@ -80,12 +80,12 @@ Todo lo que podía automatizarse, se automatizó:
 
 El objetivo era eliminar procesos manuales y errores humanos.
 
-## 3. **Optimización extrema**
+### 3. **Optimización extrema**
 Reescribí consultas que tardaban horas o días, llevándolas a **menos de 2 segundos** o en el peor de los casos a un par de minutos cuando el volumen de datos era muy alto.
 
 Esto cambió por completo la experiencia de los usuarios.
 
-## 4. **Gobernanza y calidad**
+### 4. **Gobernanza y calidad**
 Implementé:
 
 - validaciones,  
@@ -98,7 +98,7 @@ El sistema debía ser sostenible, no solo funcional.
 
 ---
 
-# Decisiones técnicas clave
+## Decisiones técnicas clave
 
 ### ✔ **SSRS como plataforma principal**
 Elegí SSRS por:
@@ -131,9 +131,9 @@ Cada reporte se construyó como un bloque independiente, pero basado en estructu
 
 ---
 
-# Desafíos reales y cómo los resolví
+## Desafíos reales y cómo los resolví
 
-## 1. Reportes heredados imposibles de mantener
+### 1. Reportes heredados imposibles de mantener
 Muchos reportes tenían:
 
 - lógica duplicada o redundante,  
@@ -146,7 +146,7 @@ Reescritura completa, desde cero.
 
 ---
 
-## 2. Datos inconsistentes entre áreas
+### 2. Datos inconsistentes entre áreas
 Cada departamento tenía “su versión” de los números.
 
 **Solución:**  
@@ -157,7 +157,7 @@ Cada departamento tenía “su versión” de los números.
 
 ---
 
-## 3. Consultas extremadamente lentas
+### 3. Consultas extremadamente lentas
 Algunas tardaban **12 horas, 24 horas o más**.
 
 **Solución:**  
@@ -169,7 +169,7 @@ Algunas tardaban **12 horas, 24 horas o más**.
 
 ---
 
-## 4. Procesos manuales que consumían cientos de horas
+### 4. Procesos manuales que consumían cientos de horas
 Excel era el centro del universo.
 
 **Solución:**  
@@ -177,7 +177,7 @@ Automatización total.
 
 ---
 
-# Impacto organizacional
+## Impacto organizacional
 El cambio fue profundo:
 
 ### ✔ La empresa vio sus números reales por primera vez en años  
@@ -193,7 +193,7 @@ Este proyecto no solo mejoró reportes.
 
 ---
 
-# Aprendizajes clave
+## Aprendizajes clave
 - La arquitectura correcta evita años de problemas.  
 - La calidad de datos es un proceso continuo.  
 - La comunicación con stakeholders es tan importante como el código.  
@@ -204,7 +204,7 @@ Este proyecto no solo mejoró reportes.
 
 ---
 
-# Qué haría distinto hoy
+## Qué haría distinto hoy
 - Analizaría más a fondo los procesos existentes antes de iniciar el proyecto.
 - Documentaría todos los procesos antes de comenzar la implementación.
 - Modelaría la arquitectura de datos desde el principio.
@@ -214,7 +214,7 @@ Este proyecto no solo mejoró reportes.
 
 ---
 
-# Conclusión
+## Conclusión
 Este proyecto fue una transformación completa del ecosistema de reporting de H. Petersen.  
 No solo resolvió problemas técnicos: **creó una cultura de datos**, eliminó errores históricos y habilitó decisiones basadas en información real.
 

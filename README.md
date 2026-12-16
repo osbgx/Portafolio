@@ -61,17 +61,17 @@ Portfolio profesional de **Osmar Sebastián Bogarín Gonzalez** — Data Enginee
 |---|---|
 | `/` | Home — hero, proyectos destacados, experiencia, stack tecnológico, proceso |
 | `/data` | Data Fullstack — estilo terminal, servicios, pipeline, métricas |
-| `/consulting` | Consultoría — hero, servicios, testimonios, FAQ, logos de clientes |
+| `/consultoria` | Consultoría — hero, servicios, testimonios, FAQ, logos de clientes |
 | `/web` | Desarrollo Web — hero tipo editor, proyectos, toolkit |
-| `/mobile` | Desarrollo Móvil — hero tipo teléfono, plataformas, capacidades |
-| `/about` | Sobre mí — tema retro RPG, character sheet, escena interactiva |
+| `/movil` | Desarrollo Móvil — hero tipo teléfono, plataformas, capacidades |
+| `/sobre-mi` | Sobre mí — tema retro RPG, character sheet, escena interactiva |
 | `/blog` | Blog — grid paginado (6 por página) |
 | `/blog/:slug` | Post individual |
 | `/blog/page/:page` | Paginación del blog |
-| `/projects` | Proyectos — grid paginado (9 por página) |
-| `/projects/:slug` | Detalle de proyecto |
-| `/projects/page/:page` | Paginación de proyectos |
-| `/contact` | Formulario de contacto (Web3Forms) |
+| `/proyectos` | Proyectos — grid paginado (9 por página) |
+| `/proyectos/:slug` | Detalle de proyecto |
+| `/proyectos/page/:page` | Paginación de proyectos |
+| `/contacto` | Formulario de contacto (Web3Forms) |
 | `/rss.xml` | Feed RSS del blog |
 
 ---

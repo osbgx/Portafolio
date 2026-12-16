@@ -29,7 +29,6 @@ Componentes globales reutilizables y componentes por sección. Código en `src/c
 | `Tag.astro` | Badge de tag |
 | `TechIcon.astro` | Icono Iconify accesible |
 | `ImageCarousel.astro` | Carrusel en detalle proyecto |
-| `Pagination.astro` | Blog / proyectos paginados |
 | `EmptyState.astro` | Listados vacíos |
 | `FormInput.astro` | Input formulario contacto |
 | `FormTextarea.astro` | Textarea contacto |
@@ -75,7 +74,7 @@ Componentes globales reutilizables y componentes por sección. Código en `src/c
 |---|---|
 | `PixelCard.astro` | Panel estilo RPG |
 
-La escena interactiva vive en `about.astro`, no en un componente aparte.
+La escena interactiva vive en `sobre-mi.astro`, no en un componente aparte.
 
 ### Blog — `blog/`
 | Componente | Uso |
@@ -85,7 +84,7 @@ La escena interactiva vive en `about.astro`, no en un componente aparte.
 ### Proyectos — `projects/`
 | Componente | Uso |
 |---|---|
-| `ProjectCard.astro` | Card en grid `/projects` |
+| `ProjectCard.astro` | Card en grid `/proyectos` |
 
 ---
 
@@ -103,7 +102,7 @@ Lógica inline o datos de `home.ts`:
 
 ## Contacto
 
-Sin carpeta `contact/`. Formulario en `contact.astro` con `FormInput` / `FormTextarea`.
+Sin carpeta `contact/`. Formulario en `contacto.astro` con `FormInput` / `FormTextarea`.
 
 ---
 

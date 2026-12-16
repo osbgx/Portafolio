@@ -9,12 +9,12 @@ const levelLabel =
   'Experto';
 ---
 
-<div class={`group/item relative flex flex-col items-center justify-center gap-2 p-4 ${square ? 'rounded-sm' : 'rounded-2xl'} bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition duration-300 w-[110px] h-[118px] flex-shrink-0 stack-item`} data-accent={accent}>
+<div class={`group/item relative flex flex-col items-center justify-center gap-2 p-4 ${square ? 'rounded-sm' : 'rounded-2xl'} bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition duration-300 w-[100px] md:w-[110px] h-[118px] flex-shrink-0 stack-item`} data-accent={accent}>
   <div class="absolute top-full mt-2 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md text-[10px] font-semibold tracking-wide whitespace-nowrap opacity-0 group-hover/item:opacity-100 transition-opacity duration-200 pointer-events-none"
     class:list={{
       'bg-purple text-white': accent === 'purple',
       'bg-hylian text-carbon': accent === 'hylian',
-      'bg-amber-500 text-white': accent === 'amber',
+      'bg-amber-500 text-carbon': accent === 'amber',
     }}>
     {levelLabel}
   </div>

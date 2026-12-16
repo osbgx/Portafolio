@@ -7,7 +7,7 @@ type: "empleado"
 date: 2026-04-01
 featured: false
 hidden: true
-tags: ["Data Warehouse", "ETL Prep", "Optimización", "Replicación"]
+tags: ["Data Warehouse", "ETL", "Optimización", "Replicación"]
 pages: ["data"]
 ---
 

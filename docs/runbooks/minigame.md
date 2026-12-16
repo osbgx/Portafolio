@@ -8,7 +8,7 @@ Describir cómo funciona la escena interactiva pixelada en la página "Sobre mí
 ---
 
 ## Ubicación
-La escena se implementa directamente en `src/pages/about.astro`, sección 8 "MINI-MAPA".
+La escena se implementa directamente en `src/pages/sobre-mi.astro`, sección 8 "MINI-MAPA".
 
 ## Cómo funciona
 - La escena es **HTML + CSS + JavaScript vanilla** (no usa Canvas).

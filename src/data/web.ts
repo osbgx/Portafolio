@@ -11,6 +11,8 @@ export interface Specialty {
   glow: string;
   icons: string[];
   preview: string;
+  /** Si existe, la pestaña ofrece abrir el cotizador con esto ya elegido. */
+  quote?: { type: string; features?: string[] };
 }
 
 export interface WorkflowStep {
@@ -18,6 +20,8 @@ export interface WorkflowStep {
   label: string;
   icon: string;
   desc: string;
+  /** La misma etapa en términos técnicos. */
+  tech: string;
 }
 
 export interface ToolkitGroup {
@@ -83,6 +87,7 @@ export const specialties: readonly Specialty[] = [
     glow: 'rgba(139,92,246,0.18)',
     icons: ['simple-icons:astro', 'simple-icons:tailwindcss', 'simple-icons:react'],
     preview: 'hero',
+    quote: { type: 'landing' },
   },
   {
     title: 'Dashboards',
@@ -107,14 +112,15 @@ export const specialties: readonly Specialty[] = [
     glow: 'rgba(236,72,153,0.18)',
     icons: ['simple-icons:figma', 'simple-icons:css3', 'simple-icons:javascript'],
     preview: 'layers',
+    quote: { type: 'landing', features: ['animaciones'] },
   },
 ];
 
 export const workflow: readonly WorkflowStep[] = [
-  { step: '01', label: 'Ideación', icon: 'heroicons:light-bulb', desc: 'Brief, referencias, objetivos claros.' },
-  { step: '02', label: 'Diseño', icon: 'heroicons:paint-brush', desc: 'Wireframes, UI, prototipo interactivo.' },
-  { step: '03', label: 'Desarrollo', icon: 'heroicons:code-bracket', desc: 'Componentes, APIs, integraciones.' },
-  { step: '04', label: 'Lanzamiento', icon: 'heroicons:rocket-launch', desc: 'Deploy, testing, monitoreo.' },
+  { step: '01', label: 'Ideación', icon: 'heroicons:light-bulb', desc: 'Hablamos de tu negocio, qué querés lograr y a quién le hablás.', tech: 'Brief, referencias, objetivos.' },
+  { step: '02', label: 'Diseño', icon: 'heroicons:paint-brush', desc: 'Te muestro cómo se va a ver antes de programarlo y lo ajustamos juntos.', tech: 'Wireframes, UI, prototipo interactivo.' },
+  { step: '03', label: 'Desarrollo', icon: 'heroicons:code-bracket', desc: 'Armo el sitio y lo conecto con tu WhatsApp, tu correo y tus redes.', tech: 'Componentes, APIs, integraciones.' },
+  { step: '04', label: 'Lanzamiento', icon: 'heroicons:rocket-launch', desc: 'Lo publico, reviso que todo funcione y te muestro cómo usarlo.', tech: 'Deploy, testing, monitoreo.' },
 ];
 
 export const toolkitGroups: readonly ToolkitGroup[] = [

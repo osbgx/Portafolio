@@ -1,49 +1,145 @@
 ---
 import BlogLayout from '../layouts/BlogLayout.astro';
 import SectionTitle from '../components/global/SectionTitle.astro';
-import Pagination from '../components/global/Pagination.astro';
 import EmptyState from '../components/global/EmptyState.astro';
+import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
 import { withBase } from '../utils/paths';
 
-const pageSize = 6;
-const allPosts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const totalPages = Math.ceil(allPosts.length / pageSize);
-const posts = allPosts.slice(0, pageSize);
+// Todos los artículos van en la página; el buscador y la paginación (PAGE_SIZE por página)
+// funcionan en el navegador y guardan el estado en la URL (?q=…&page=…).
+// Sin JavaScript se ven todos.
+const PAGE_SIZE = 6;
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const kindLabel: Record<string, string> = { article: 'Artículo', 'case-study': 'Caso de estudio' };
 ---
 
 <BlogLayout title="Blog" description="Artículos sobre tecnología, datos y desarrollo">
-  <section class="py-24 md:pt-32 max-w-7xl mx-auto px-6 md:px-8">
-    <SectionTitle title="Blog" description="Artículos sobre tecnología, datos y desarrollo." level="h1" />
-    
+  <section class="py-24 md:pt-32 max-w-5xl mx-auto px-6 md:px-8">
+    <SectionTitle title="Blog" description="Artículos sobre tecnología, datos y desarrollo." level="h1" centered={false} />
+
     {posts.length > 0 ? (
-      <>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+      <div data-blog data-page-size={PAGE_SIZE} class="scroll-mt-28">
+        <label class="relative block">
+          <span class="sr-only">Buscar artículos</span>
+          <Icon name="heroicons:magnifying-glass" size={18} class="absolute left-0 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" aria-hidden="true" />
+          <input data-blog-search type="search" autocomplete="off" placeholder="Buscar por título, tema o tecnología" class="blog-search w-full h-12 bg-transparent border-0 border-b border-white/15 pl-8 pr-2 text-base text-white placeholder:text-white/45 outline-none transition" data-umami-event="blog_search_focus" />
+        </label>
+        <p class="mt-4 text-xs text-white/55" aria-live="polite"><span data-blog-count>{posts.length}</span> artículo(s)</p>
+
+        <ol class="blog-list mt-4" data-blog-list>
           {posts.map((post) => (
-            <a href={withBase(`/blog/${post.id}`)} class="group h-full flex flex-col p-8 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-amber-400/30 transition">
-              <div class="flex flex-wrap items-center gap-2 text-white/30 text-sm">
-                <time>{post.data.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
-                {post.data.kind && <span class="rounded-full border border-amber-400/15 bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300">{kindLabel[post.data.kind] ?? post.data.kind}</span>}
+            <li class="blog-row group relative" data-blog-item data-search={[post.data.title, post.data.description, kindLabel[post.data.kind ?? ''] ?? '', ...(post.data.tags ?? [])].join(' ')}>
+              <time class="blog-date" datetime={post.data.date.toISOString().slice(0, 10)}>{post.data.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</time>
+              <div>
+                {post.data.kind && <p class="text-xs text-amber-300/90 mb-1.5">{kindLabel[post.data.kind] ?? post.data.kind}</p>}
+                <h2 class="text-xl font-semibold text-white group-hover:text-amber-300 transition-colors">
+                  <a href={withBase(`/blog/${post.id}`)} class="stretched-link" data-umami-event="blog_post_click" data-umami-event-post={post.id}>{post.data.title}</a>
+                </h2>
+                <p class="text-white/55 text-[0.95rem] leading-relaxed mt-2 max-w-2xl">{post.data.description}</p>
+                {post.data.tags?.length > 0 && <p class="font-mono text-xs text-white/50 mt-3">{post.data.tags.join(' · ')}</p>}
               </div>
-              <h3 class="text-lg font-semibold text-white group-hover:text-amber-400 transition-colors mt-3 mb-3">{post.data.title}</h3>
-              <p class="text-white/50 text-sm leading-relaxed line-clamp-3">{post.data.description}</p>
-              {post.data.tags && (
-                <div class="flex flex-wrap gap-2 mt-auto pt-4">
-                  {post.data.tags.map((tag) => (
-                    <span class="text-xs text-white/30 bg-white/5 px-3 py-1 rounded-full">{tag}</span>
-                  ))}
-                </div>
-              )}
-            </a>
+            </li>
           ))}
-        </div>
-        {totalPages > 1 && (
-          <Pagination nextUrl={withBase('/blog/page/2')} />
-        )}
-      </>
+        </ol>
+
+        <p data-blog-empty class="hidden py-10 text-white/60">Ningún artículo coincide con esa búsqueda.</p>
+
+        <nav data-blog-pages class="hidden mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" aria-label="Páginas del blog">
+          <button type="button" data-blog-prev class="blog-page-btn">Anterior</button>
+          <span data-blog-numbers class="flex flex-wrap items-center gap-x-3"></span>
+          <button type="button" data-blog-next class="blog-page-btn">Siguiente</button>
+        </nav>
+      </div>
     ) : (
-      <EmptyState title="No hay artículos publicados aún." description="Vuelve pronto para leer sobre data engineering, desarrollo web y tecnología." />
+      <EmptyState title="No hay artículos publicados aún." description="Volvé pronto para leer sobre datos, desarrollo web y tecnología." />
     )}
   </section>
 </BlogLayout>
+
+<style>
+  /* Índice de artículos: filas con la fecha a la izquierda, sin tarjetas (no hay imágenes). */
+  .blog-row { display: grid; gap: .5rem; padding: 1.75rem 0; border-top: 1px solid rgba(255,255,255,.08); }
+  .blog-row.is-last { border-bottom: 1px solid rgba(255,255,255,.08); }
+  .blog-row[hidden] { display: none; }
+  .blog-date { color: rgba(255,255,255,.55); font-family: 'JetBrains Mono', monospace; font-size: .8rem; line-height: 1.9; }
+  @media (min-width: 768px) { .blog-row { grid-template-columns: 9rem 1fr; gap: 2rem; } }
+
+  .blog-search:focus-visible { outline: none; }
+  .blog-search:focus { border-bottom-color: #FBBF24; box-shadow: inset 0 -1px 0 #FBBF24; }
+
+  .blog-page-btn { color: rgba(255,255,255,.7); padding: .25rem 0; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; }
+  .blog-page-btn:hover:not(:disabled) { color: #fff; border-bottom-color: rgba(255,255,255,.3); }
+  .blog-page-btn:disabled { color: rgba(255,255,255,.3); cursor: default; }
+  :global(.blog-page-num) { font-family: 'JetBrains Mono', monospace; color: rgba(255,255,255,.6); padding: .25rem .1rem; border-bottom: 2px solid transparent; }
+  :global(.blog-page-num:hover) { color: #fff; }
+  :global(.blog-page-num[aria-current="page"]) { color: #fff; border-bottom-color: #FBBF24; }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const root = document.querySelector<HTMLElement>('[data-blog]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+
+    const pageSize = Number(root.dataset.pageSize) || 6;
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-blog-item]'));
+    const search = root.querySelector<HTMLInputElement>('[data-blog-search]')!;
+    const count = root.querySelector('[data-blog-count]')!;
+    const empty = root.querySelector('[data-blog-empty]')!;
+    const pages = root.querySelector<HTMLElement>('[data-blog-pages]')!;
+    const numbers = root.querySelector('[data-blog-numbers]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-blog-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-blog-next]')!;
+
+    const normalize = (v: unknown) => String(v ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const params = new URLSearchParams(location.search);
+    search.value = params.get('q') ?? '';
+    let page = Math.max(1, Number(params.get('page')) || 1);
+
+    function render(scroll = false) {
+      const q = normalize(search.value).trim();
+      const matches = items.filter((it) => !q || normalize(it.dataset.search).includes(q));
+      const last = Math.max(1, Math.ceil(matches.length / pageSize));
+      page = Math.min(page, last);
+      const visible = new Set(matches.slice((page - 1) * pageSize, page * pageSize));
+
+      items.forEach((it) => {
+        it.hidden = !visible.has(it);
+        it.classList.remove('is-last');
+      });
+      [...visible].at(-1)?.classList.add('is-last');
+      count.textContent = String(matches.length);
+      empty.classList.toggle('hidden', matches.length > 0);
+
+      pages.classList.toggle('hidden', last <= 1);
+      pages.classList.toggle('flex', last > 1);
+      prev.disabled = page <= 1;
+      next.disabled = page >= last;
+      numbers.innerHTML = '';
+      for (let n = 1; n <= last; n++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'blog-page-num';
+        b.textContent = String(n);
+        b.setAttribute('aria-label', `Página ${n}`);
+        if (n === page) b.setAttribute('aria-current', 'page');
+        b.addEventListener('click', () => { page = n; render(true); });
+        numbers.appendChild(b);
+      }
+
+      const url = new URL(location.href);
+      if (search.value) url.searchParams.set('q', search.value); else url.searchParams.delete('q');
+      if (page > 1) url.searchParams.set('page', String(page)); else url.searchParams.delete('page');
+      history.replaceState(history.state, '', url);
+      if (scroll) root.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    search.addEventListener('input', () => { page = 1; render(); });
+    prev.addEventListener('click', () => { page -= 1; render(true); });
+    next.addEventListener('click', () => { page += 1; render(true); });
+    render();
+  });
+</script>

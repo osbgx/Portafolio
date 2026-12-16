@@ -1,0 +1,91 @@
+/* ══════════════════════════════════════════════════════════════
+   Base visual de /sobre-mi: variables, fondo cálido y fuentes.
+   Es lo único que se conservó del stylesheet del about original.
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg: #110c07;
+  --bg-2: #1a120b;
+  --panel-bg: rgba(32, 23, 14, 0.88);
+  --panel-2: rgba(20, 14, 9, 0.78);
+  --text: #f1e5ce;
+  --muted: rgba(241, 229, 206, 0.62);
+  --faint: rgba(241, 229, 206, 0.32);
+  --ghost: rgba(241, 229, 206, 0.14);
+  --gold: #d8a848;
+  --gold-2: #f0cb74;
+  --green: #8ecf84;
+  --blue: #7ab6df;
+  --cyan: #78d3cf;
+  --pink: #dc82a8;
+  --purple: #b989e2;
+  --red: #de705f;
+  --orange: #df8a45;
+  --border: #3c2918;
+  --border-2: rgba(216, 168, 72, 0.18);
+  --shadow: rgba(0, 0, 0, 0.48);
+  --radius: 18px;
+  --display: "Handjet", system-ui, sans-serif;
+  --pixel: "Silkscreen", ui-monospace, monospace;
+  --tiny: "Tiny5", ui-monospace, monospace;
+  --body: "DotGothic16", ui-monospace, monospace;
+  --card-body: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 78% 8%, rgba(216, 168, 72, 0.14), transparent 28rem),
+    radial-gradient(circle at 10% 30%, rgba(91, 137, 79, 0.12), transparent 30rem),
+    radial-gradient(circle at 50% 100%, rgba(88, 60, 28, 0.18), transparent 32rem),
+    linear-gradient(180deg, #100b07 0%, #160f09 45%, #0d0906 100%);
+  font-family: var(--body);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: linear-gradient(rgba(255, 255, 255, 0.018) 50%, transparent 50%);
+  background-size: 100% 4px;
+  mix-blend-mode: screen;
+  opacity: 0.28;
+  transition: opacity 180ms ease;
+}
+::selection { background: var(--gold); color: var(--bg); }
+
+/* ── Override Tailwind text-white on warm dark bg ── */
+.text-white\/5 { color: rgb(241 229 206 / 0.05) !important; }
+.text-white\/10 { color: rgb(241 229 206 / 0.10) !important; }
+.text-white\/15 { color: rgb(241 229 206 / 0.15) !important; }
+.text-white\/20 { color: rgb(241 229 206 / 0.20) !important; }
+.text-white\/25 { color: rgb(241 229 206 / 0.25) !important; }
+.text-white\/30 { color: rgb(241 229 206 / 0.30) !important; }
+.text-white\/40 { color: rgb(241 229 206 / 0.40) !important; }
+.text-white\/45 { color: rgb(241 229 206 / 0.45) !important; }
+.text-white\/50 { color: rgb(241 229 206 / 0.50) !important; }
+.text-white\/60 { color: rgb(241 229 206 / 0.60) !important; }
+.text-white\/70 { color: rgb(241 229 206 / 0.70) !important; }
+.text-emerald-500\/50 { color: rgb(142 207 132 / 0.50) !important; }
+.text-amber-400\/40 { color: rgb(216 168 72 / 0.40) !important; }
+.text-amber-400\/50 { color: rgb(216 168 72 / 0.50) !important; }
+.text-amber-400\/60 { color: rgb(216 168 72 / 0.60) !important; }
+
+#about-content:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.001ms !important; }
+}

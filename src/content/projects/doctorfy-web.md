@@ -5,10 +5,11 @@ description: "Diseño y desarrollo frontend del sitio web Doctorfy utilizando un
 category: "Desarrollo Web"
 type: "freelance"
 date: 2024-06-01
-tags: ["Nuxt.js", "Vue", "Tailwind", "shadcn", "Frontend", "Landing Page"]
+tags: ["Nuxt.js", "Vue", "Tailwind", "shadcn", "Frontend", "Landing Page", "TypeScript", "JavaScript", "HTML5", "CSS3"]
 pages: ["web"]
-featuredIn: ["index"]
+featuredIn: ["web"]
 featured: false
+url: "https://doctorfy.org"
 images:
   - label: "Página principal"
     color: "#3FAF6C"

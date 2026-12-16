@@ -1,9 +1,9 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} theme="about">
+<BaseLayout title={title} description={description} theme="about" noindex={noindex}>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Handjet:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Tiny5&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">

@@ -19,8 +19,8 @@ Posts y proyectos en Markdown con metadatos validados y rutas dinámicas.
 
 | Recurso | Listado | Detalle | Paginación |
 |---|---|---|---|
-| Blog | `/blog` | `/blog/:slug` | `/blog/page/:page` (6/página) |
-| Projects | `/projects` | `/projects/:slug` | `/projects/page/:page` (9/página) |
+| Blog | `/blog` | `/blog/:slug` | `/blog?page=N` (6/página, en el navegador) |
+| Projects | `/proyectos` | `/proyectos/:slug` | `/proyectos/page/:page` (9/página) |
 
 RSS: `/rss.xml` desde colección blog.
 

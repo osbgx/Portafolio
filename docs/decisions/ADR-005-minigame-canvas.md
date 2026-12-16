@@ -4,9 +4,9 @@
 **Reemplazado** (2026-05) — La decisión original (minijuego Canvas + Astro island) no se implementó.
 
 ## Decisión actual
-Implementar una **escena interactiva pixelada** en `/about`:
+Implementar una **escena interactiva pixelada** en `/sobre-mi`:
 
-- Código en `src/pages/about.astro` (sección mini-mapa)
+- Código en `src/pages/sobre-mi.astro` (sección mini-mapa)
 - **HTML + CSS + JavaScript vanilla** (sin Canvas, sin islands)
 - Sprites en `/public/pixel/`
 - Clic mueve al personaje; un NPC sigue con offset

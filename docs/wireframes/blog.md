@@ -20,7 +20,7 @@ Listar artículos técnicos de forma clara y paginada.
 - **6 posts por página**
 - Página 1: `/blog`
 - Páginas 2+: `/blog/page/2`, …
-- Componente: `Pagination`
+- Paginación en el navegador dentro de `/blog` (sin componente aparte)
 
 ## No implementado
 - Barra de categorías / chips

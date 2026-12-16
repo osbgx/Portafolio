@@ -10,7 +10,7 @@ import { withBase } from '../utils/paths';
 import experience from '../data/experience.json';
 import '../styles/global.css';
 
-const { title, description, theme = 'default' } = Astro.props;
+const { title, description, theme = 'default', noindex = false } = Astro.props;
 
 const dockColor = dockColors[theme];
 
@@ -24,16 +24,14 @@ const canonicalUrl = pagePath === '/' ? `${siteUrl}/` : `${siteUrl}${pagePath}`;
 const umamiScriptSrc = 'https://cloud.umami.is/script.js';
 const umamiWebsiteId = '6e3a6b76-7d7b-4d38-94f4-dfd2e65fe86e';
 const fullName = 'Osmar Bogarín';
-const jobTitle = 'Data Engineer & Consultant';
+const jobTitle = 'Desarrollador backend y de datos';
 const sameAs = [contactInfo.linkedin, contactInfo.github, contactInfo.instagram, contactInfo.x];
 const knowsAbout = [
-  'Data Engineering', 'Data Analysis', 'Machine Learning',
-  'Python', 'SQL', 'Spark', 'Airflow',
-  'Web Development', 'Astro', 'React', 'Tailwind CSS',
-  'Mobile Development', 'React Native', 'Kotlin',
-  'Cloud Computing', 'Docker', 'CI/CD',
-  'ETL Pipelines', 'Data Warehousing', 'Dashboards',
-  'Consultoría Técnica', 'Arquitectura de Sistemas',
+  'Backend Development', 'C#', 'Clean Architecture', 'APIs', 'Oracle', 'PL/SQL',
+  'SQL Server', 'SSRS', 'Power BI', 'Power Apps', 'Python', 'SQL',
+  'ETL', 'Data Warehousing', 'Data Governance', 'Reporting',
+  'Web Development', 'Astro', 'Tailwind CSS', 'PHP', 'GitHub Actions',
+  'Consultoría Técnica', 'Integración de Sistemas',
 ];
 
 const ldPerson = {
@@ -47,21 +45,16 @@ const ldPerson = {
   telephone: `+${contactInfo.whatsapp}`,
   sameAs,
   knowsAbout,
-  worksFor: experience.map((exp) => {
-    const dates = exp.period.match(/(\d{4}).*?(\d{4}|Presente)/);
-    return {
-      '@type': 'Organization',
-      name: exp.company,
-      description: exp.role,
-      ...(dates ? { startDate: dates[1], endDate: dates[2] === 'Presente' ? undefined : dates[2] } : {}),
-    };
-  }),
+  // Solo el empleo actual (no el freelance): worksFor indica dónde trabaja hoy.
+  worksFor: experience
+    .filter((exp) => exp.period.includes('Presente') && exp.company !== 'Independiente')
+    .map((exp) => ({ '@type': 'Organization', name: exp.company })),
 };
 const ldWebSite = {
   '@type': 'WebSite',
   name: `${fullName} | Portfolio`,
   url: siteUrl,
-  description: 'Portfolio profesional de Data Engineering, Consultoría y Desarrollo.',
+  description: 'Portafolio de Osmar Bogarín: datos, desarrollo backend y web, y consultoría.',
 };
 const ldGraph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ldPerson, ldWebSite] });
 ---
@@ -74,7 +67,8 @@ const ldGraph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ld
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0B0B0C" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-    <link rel="alternate icon" href={withBase('/favicon.svg')} sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32.png')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="alternate" type="application/rss+xml" title="Osmar Bogarín | Blog" href={`${siteUrl}/rss.xml`} />
     {theme === 'home' && pagePath === '/' && <link rel="preload" as="image" href={withBase('/me.webp')} type="image/webp" media="(min-width: 1024px)" fetchpriority="high" />}
     <ClientRouter />
@@ -91,6 +85,7 @@ const ldGraph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ld
     <title>{title} | Osmar Bogarín</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={`${title} | Osmar Bogarín`} />
     <meta property="og:description" content={description} />
@@ -98,7 +93,7 @@ const ldGraph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ld
     <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
     <meta property="og:image:secure_url" content={`${siteUrl}/og-image.jpg`} />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:alt" content="Osmar Bogarín - Data Engineer & Consultant" />
+    <meta property="og:image:alt" content="Osmar Bogarín, desarrollador backend y de datos" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -138,7 +133,7 @@ const ldGraph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ld
       })();
     </script>
   </head>
-  <body class="pt-16">
+  <body class="pt-16" data-theme={theme}>
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
     <Header theme={theme} />
     <main id="main-content">

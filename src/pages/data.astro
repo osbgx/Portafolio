@@ -1,11 +1,10 @@
 ---
 import DataLayout from '../layouts/DataLayout.astro';
-import StackGrid from '../components/global/StackGrid.astro';
+import StackRows from '../components/global/StackRows.astro';
 import ProjectCard from '../components/global/ProjectCard.astro';
 import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
 import { withBase } from '../utils/paths';
-import { techStack } from '../data/tech-icons';
 import type { TechCategory } from '../data/tech-icons';
 import { services, pipelineSteps, metrics } from '../data/data-page';
 import type { CollectionEntry } from 'astro:content';
@@ -25,10 +24,13 @@ const secondaryDataProjects = allProjects
   .filter((p: ProjectWithId) => p.id !== mainDataProject?.id)
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'Herramientas', 'DevOps & Cloud'];
+import TagLinks from '../components/global/TagLinks.astro';
+import { thumbSrcset, FEATURED_SIZES } from '../utils/images';
 ---
 
-<DataLayout title="Data Engineering" description="Infraestructura de datos robusta, escalable y eficiente">
-  <section class="hero-data relative min-h-[85vh] flex items-center overflow-hidden">
+<DataLayout title="Data Engineering" description="Data warehouse, integraciones, ETL, reporting y gobierno de datos: proyectos y servicios de datos.">
+  <script is:inline data-astro-rerun>document.documentElement.classList.add('mv-js');</script>
+  <section data-mv-hero class="hero-data relative min-h-[85vh] flex items-center overflow-hidden">
     <div class="scan-line"></div>
     <div class="data-grid"></div>
 
@@ -49,7 +51,7 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
       <div class="flow-line-v" style="top:60%;left:35%;height:25%"></div>
     </div>
 
-    <div class="hero-chart" aria-hidden="true">
+    <div class="hero-chart mv-hero-item" style="--d:3" aria-hidden="true">
       <svg viewBox="0 0 120 60" preserveAspectRatio="none">
         <rect class="hc-bar" x="2" y="32" width="12" height="24" style="--d:0s" />
         <rect class="hc-bar" x="18" y="20" width="12" height="36" style="--d:0.3s" />
@@ -64,12 +66,12 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
 
     <div class="container-section py-24 w-full">
       <div class="max-w-4xl">
-        <div class="terminal-badge mb-8">
+        <div class="terminal-badge mb-8 mv-hero-item" style="--d:0">
           <span class="prompt-sign">$</span>
           <span id="typing-text" class="typing-text" data-text="cat /profiles/data-fullstack"></span>
           <span class="cursor-blink">_</span>
         </div>
-        <script is:inline>
+        <script is:inline data-astro-rerun>
         (function(){
           var el = document.getElementById('typing-text');
           if (!el || el.dataset.typingGuard) return;
@@ -90,20 +92,19 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
         })();
         </script>
         <h1 class="hero-title text-4xl md:text-6xl font-bold mb-6 leading-tight">
-          <span class="text-white/90">Data Fullstack</span><br />
-          <span class="text-hylian hero-glow">El ecosistema completo de datos</span>
+          <span class="text-white/90 inline-block mv-hero-slide" style="--d:1">Data Fullstack</span><br />
+          <span class="text-hylian hero-glow inline-block mv-hero-slide" style="--d:2">El ecosistema completo de datos</span>
         </h1>
-        <p class="hero-subtitle text-lg md:text-xl text-white/50 max-w-2xl leading-relaxed mb-10">
-          Arquitectura, ingeniería, análisis, visualización, ML y ciencia — todo el ciclo de vida del dato.
+        <p style="--d:4" class="mv-hero-item hero-subtitle text-lg md:text-xl text-white/50 max-w-2xl leading-relaxed mb-10">
+          Arquitectura, integraciones, reportes, calidad y automatización: todo el ciclo de vida del dato.
         </p>
-        <div class="flex flex-wrap gap-4">
+        <div class="flex flex-wrap gap-4 mv-hero-item" style="--d:5">
           <a href="#servicios" class="data-btn-primary" data-umami-event="data_hero_services_cta">
             <Icon name="heroicons:bolt" size={16} />
             <span>Servicios de Data</span>
           </a>
           <a href="#proyectos" class="data-btn-secondary" data-umami-event="data_hero_projects_cta">
             <span>Ver proyectos de Data</span>
-            <Icon name="heroicons:arrow-right" size={16} />
           </a>
         </div>
       </div>
@@ -114,11 +115,11 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
     <div class="section-divider top-0"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-8">
       <div class="mb-12">
-        <span class="text-xs text-hylian/50 font-mono tracking-[0.2em] uppercase">// 01 — expertise</span>
+        <span data-mv-type class="text-xs text-hylian/80 font-mono tracking-[0.2em] uppercase">// 01 — expertise</span>
         <h2 class="text-3xl md:text-4xl font-bold text-white mt-3">Qué hago con datos</h2>
-        <p class="text-white/50 text-lg mt-3 max-w-2xl font-mono">Todo el espectro de datos, de la fuente al insight, del modelo a la decisión.</p>
+        <p class="text-white/50 text-lg mt-3 max-w-2xl font-mono">De la fuente al reporte que usás para decidir.</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" data-mv-stagger>
         {services.map((item) => (
           <div class="data-card group">
             <div class="data-card-glow"></div>
@@ -128,6 +129,7 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
               </div>
               <h3 class="data-card-title">{item.title}</h3>
               <p class="data-card-desc">{item.desc}</p>
+              <p class="data-card-tech"><span class="sr-only">En términos técnicos: </span>{item.tech}</p>
             </div>
           </div>
         ))}
@@ -139,19 +141,19 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
     <div class="section-divider top-0"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-8">
       <div class="mb-12">
-        <span class="text-xs text-hylian/50 font-mono tracking-[0.2em] uppercase">// 02 — proyectos</span>
-        <h2 class="text-3xl md:text-4xl font-bold text-white mt-3">Proyectos de Datos</h2>
-        <p class="text-white/50 text-lg mt-3 max-w-2xl font-mono">Proyectos que abarcan ingeniería, análisis y ciencia de datos.</p>
+        <span data-mv-type class="text-xs text-hylian/80 font-mono tracking-[0.2em] uppercase">// 02 — proyectos</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mt-3">Proyectos de datos</h2>
+        <p class="text-white/50 text-lg mt-3 max-w-2xl font-mono">Data warehouse, integraciones y reportería que siguen en uso.</p>
       </div>
       {mainDataProject && (
         <div class="mt-12 space-y-5">
-          <a href={withBase(`/projects/${mainDataProject.id}`)} class="featured-card group block p-8 bg-white/[0.02] border border-white/5 hover:border-hylian/20 transition relative overflow-hidden" data-umami-event="data_latest_project_click" data-umami-event-project={mainDataProject.id}>
+          <article data-mv class="featured-card group block p-8 bg-white/[0.02] border border-white/5 hover:border-hylian/20 transition relative overflow-hidden">
             <div class="absolute inset-0 bg-gradient-to-br from-hylian/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
             <div class="relative z-10 flex flex-col md:flex-row gap-8 items-start">
               <div class="w-full md:w-1/2 aspect-video bg-white/[0.03] border border-white/5 flex items-center justify-center overflow-hidden">
                 {mainDataProject.images?.[0] ? (
                   mainDataProject.images[0].src ? (
-                    <img src={withBase(mainDataProject.images[0].src)} alt={mainDataProject.images[0].label} class="h-full w-full object-cover" />
+                    <img src={withBase(mainDataProject.images[0].src)} srcset={thumbSrcset(mainDataProject.images[0].src)} sizes={FEATURED_SIZES} alt={mainDataProject.images[0].label} width="1672" height="940" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                   ) : (
                     <div class="text-center">
                       <div class="w-14 h-14 mx-auto rounded-xl flex items-center justify-center" style={`background: ${mainDataProject.images[0].color}15; border: 1px solid ${mainDataProject.images[0].color}20`}>
@@ -170,26 +172,19 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
                   Proyecto destacado
                 </div>
                 <span class="text-xs font-semibold tracking-widest text-hylian uppercase">{mainDataProject.category}</span>
-                {mainDataProject.client && <p class="text-xs text-white/40 mt-1">{mainDataProject.client}</p>}
-                <h3 class="text-2xl font-bold text-white group-hover:text-hylian transition-colors mt-2 mb-3">{mainDataProject.title}</h3>
+                {mainDataProject.client && <p class="text-xs text-white/55 mt-1">{mainDataProject.client}</p>}
+                <h3 class="text-2xl font-bold text-white group-hover:text-hylian transition-colors mt-2 mb-3"><a href={withBase(`/proyectos/${mainDataProject.id}`)} class="stretched-link" data-umami-event="data_latest_project_click" data-umami-event-project={mainDataProject.id}>{mainDataProject.title}</a></h3>
                 <p class="text-desc">{mainDataProject.description}</p>
-                <div class="flex flex-wrap gap-2 mt-5">
-                  {(mainDataProject.tags ?? []).slice(0, 4).map((tag: string) => (
-                    <span class="text-[11px] text-white/50 bg-white/5 border border-white/5 px-2.5 py-1 rounded-full whitespace-nowrap">{tag}</span>
-                  ))}
-                  {(mainDataProject.tags ?? []).length > 4 && (
-                    <span class="text-[11px] text-white/50 px-2.5 py-1">+{(mainDataProject.tags ?? []).length - 4}</span>
-                  )}
-                </div>
+                <TagLinks tags={mainDataProject.tags ?? []} max={5} class="mt-5" from="featured" />
                 <div class="flex items-center gap-2 mt-6 text-sm text-hylian group-hover:gap-3 transition-all font-mono">
                   <span>Ver proyecto</span>
                   <Icon name="heroicons:arrow-right" class="w-4 h-4" />
                 </div>
               </div>
             </div>
-          </a>
+          </article>
           {secondaryDataProjects.length > 0 && (
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5" data-mv-stagger>
               {secondaryDataProjects.map((p) => (
                 <div class="data-project-card group">
                   <ProjectCard project={p} square />
@@ -201,17 +196,15 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
       )}
       {dataProjects.length > 1 + secondaryDataProjects.length && (
         <div class="mt-10 text-center">
-          <a href={withBase('/projects')} class="data-btn-secondary inline-flex" data-umami-event="data_view_more_projects">
+          <a href={withBase('/proyectos')} class="data-btn-secondary inline-flex" data-umami-event="data_view_more_projects">
             <span>Ver más proyectos</span>
-            <Icon name="heroicons:arrow-right" size={16} />
           </a>
         </div>
       )}
       <div class="flex items-center justify-between mt-12 pt-6 border-t border-hylian/10">
-        <p class="text-sm text-white/30 font-mono">¿Tienes un proyecto de datos en mente?</p>
-        <a href={withBase('/contact')} class="text-sm text-hylian/70 hover:text-hylian transition-colors inline-flex items-center gap-1.5 group font-mono" data-umami-event="data_projects_contact_cta">
+        <p class="text-sm text-white/55 font-mono">¿Tenés un proyecto de datos en mente?</p>
+        <a href={withBase('/contacto?motivo=datos')} class="text-sm text-hylian hover:text-hylian transition-colors inline-flex items-center gap-1.5 group font-mono" data-umami-event="data_projects_contact_cta">
           hablemos
-          <Icon name="heroicons:arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
         </a>
       </div>
     </div>
@@ -221,15 +214,11 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
     <div class="section-divider top-0"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-8">
       <div class="mb-12">
-        <span class="text-xs text-hylian/50 font-mono tracking-[0.2em] uppercase">// 03 — stack</span>
+        <span data-mv-type class="text-xs text-hylian/80 font-mono tracking-[0.2em] uppercase">// 03 — stack</span>
         <h2 class="text-3xl md:text-4xl font-bold text-white mt-3">Mi stack de datos</h2>
         <p class="text-white/50 text-lg mt-3 max-w-2xl font-mono">Tecnologías que uso para construir infraestructura de datos sólida.</p>
       </div>
-      <div class="mt-12 space-y-10">
-        {dataCategories.map((cat) => (
-          <StackGrid items={techStack} category={cat} square />
-        ))}
-      </div>
+      <StackRows categories={dataCategories} variant="data" />
     </div>
   </section>
 
@@ -237,13 +226,13 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
     <div class="section-divider top-0"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-8">
       <div class="mb-12">
-        <span class="text-xs text-hylian/50 font-mono tracking-[0.2em] uppercase">// 04 — proceso</span>
+        <span data-mv-type class="text-xs text-hylian/80 font-mono tracking-[0.2em] uppercase">// 04 — proceso</span>
         <h2 class="text-3xl md:text-4xl font-bold text-white mt-3">Mi flujo de trabajo fullstack</h2>
-        <p class="text-white/50 text-lg mt-3 max-w-2xl font-mono">Del problema de negocio al modelo en producción, pasando por cada capa del dato.</p>
+        <p class="text-white/50 text-lg mt-3 max-w-2xl font-mono">Del problema de negocio al reporte en manos de quien decide.</p>
       </div>
 
-      <div class="relative mt-16 pipeline-timeline">
-        <div class="pipeline-track" aria-hidden="true">
+      <div class="relative mt-16 pipeline-timeline" data-mv-stagger>
+        <div class="pipeline-track" aria-hidden="true" data-mv-grow data-mv-loop>
           <div class="pipeline-flow"></div>
         </div>
 
@@ -260,11 +249,12 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
                     <Icon name={`heroicons:${item.icon}`} size={18} class="text-hylian" />
                   </div>
                   <div>
-                    <span class="text-xs text-hylian/60 font-mono">{item.step}</span>
+                    <span class="text-xs text-hylian/80 font-mono">{item.step}</span>
                     <h3 class="text-lg font-semibold text-white">{item.title}</h3>
                   </div>
                 </div>
                 <p class="text-desc">{item.desc}</p>
+                <p class="data-card-tech mt-3"><span class="sr-only">En términos técnicos: </span>{item.tech}</p>
               </div>
             </div>
           </div>
@@ -277,20 +267,17 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
     <div class="section-divider top-0"></div>
     <div class="max-w-7xl mx-auto px-6 md:px-8">
       <div class="mb-12">
-        <span class="text-xs text-hylian/50 font-mono tracking-[0.2em] uppercase">// 05 — métricas</span>
+        <span data-mv-type class="text-xs text-hylian/80 font-mono tracking-[0.2em] uppercase">// 05 — métricas</span>
         <h2 class="text-3xl md:text-4xl font-bold text-white mt-3">Resultados</h2>
-        <p class="text-white/50 text-lg mt-3 max-w-2xl font-mono">Datos que transforman negocios, en cada capa del stack.</p>
+        <p class="text-white/50 text-lg mt-3 max-w-2xl font-mono">Algunas cifras de proyectos de datos que entregué.</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12" data-mv-stagger>
         {metrics.map((metric) => (
           <div class="data-metric-card group">
             <div class="data-metric-glow"></div>
             <div class="relative z-10 text-center">
-              <div class="w-14 h-14 rounded-lg bg-hylian/10 border border-hylian/20 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300">
-                <Icon name={`heroicons:${metric.icon}`} size={24} class="text-hylian" />
-              </div>
-              <p class="text-5xl md:text-6xl font-bold text-hylian mb-2 metric-value font-mono">{metric.value}</p>
-              <p class="text-white/50 text-xs leading-relaxed uppercase tracking-[0.15em] font-mono">{metric.label}</p>
+              <p class="text-5xl md:text-6xl font-bold text-hylian mb-2 metric-value font-mono" data-mv-count={/^\d/.test(metric.value) ? '' : undefined}>{metric.value}</p>
+              <p class="text-white/60 text-sm leading-relaxed font-mono">{metric.label}</p>
             </div>
           </div>
         ))}
@@ -302,18 +289,20 @@ const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'H
     <div class="section-divider top-0"></div>
     <div class="max-w-4xl mx-auto px-6 md:px-8 text-center">
       <div class="mb-6">
-        <span class="text-xs text-hylian/50 font-mono tracking-[0.2em] uppercase">// 06 — contacto</span>
+        <span data-mv-type class="text-xs text-hylian/80 font-mono tracking-[0.2em] uppercase">// 06 — contacto</span>
       </div>
-      <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">¿Necesitas a alguien que domine todo el ecosistema de datos?</h2>
-      <p class="text-lg text-white/50 max-w-xl mx-auto leading-relaxed mb-10 font-mono">
-        Si necesitás pipelines, dashboards, modelos o automatizaciones — o todo junto — puedo ayudarte a lo largo de todo el ciclo del dato.
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">¿Necesitás a alguien que se ocupe de todo el ciclo de los datos?</h2>
+      <p data-mv style="--i:1" class="text-lg text-white/50 max-w-xl mx-auto leading-relaxed mb-10 font-mono">
+        Si necesitás integrar sistemas, ordenar tus reportes o automatizar cargas, o todo junto, te acompaño en todo el ciclo del dato.
       </p>
-      <a href={withBase('/contact')} class="data-btn-primary inline-flex" data-umami-event="data_final_contact_cta">
+      <a data-mv data-mv-loop style="--i:2" href={withBase('/contacto?motivo=datos')} class="data-btn-primary inline-flex mv-scan" data-umami-event="data_final_contact_cta">
         <span>Contáctame</span>
-        <Icon name="heroicons:arrow-right" size={16} />
       </a>
     </div>
   </section>
 </DataLayout>
 
-
+<script>
+  import { initMotion } from '../utils/motion';
+  document.addEventListener('astro:page-load', initMotion);
+</script>

@@ -1,0 +1,628 @@
+---
+import { Icon } from 'astro-icon/components';
+import { siteTypes, features, textOptions, imageOptions, hostingOptions, timingOptions, maintenance, quoteNotes, urgentSurcharge, includedForAll, faqs } from '../../data/cotizador';
+
+const WEB3FORMS_ACCESS_KEY = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY;
+import { formatGs, choicePrice } from '../../utils/quote';
+import { contactInfo } from '../../data/social';
+
+const steps = ['Tipo de sitio', 'Tamaño', 'Funciones', 'Contenido', 'Publicación', 'Tu cotización'];
+const first = siteTypes[0];
+const priceLabel = (amount: number) => (amount > 0 ? `+ ${formatGs(amount)}` : 'Sin costo');
+---
+
+<section id="cotizar" class="relative bg-web-bg scroll-mt-20 py-24 md:py-32">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-hylian/20 to-transparent"></div>
+    <div class="container-section">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl md:text-4xl font-bold text-white">Cotizá tu sitio</h2>
+        <p class="text-white/60 mt-3 leading-relaxed">
+          Respondé unas preguntas y mirá cuánto saldría, desde {formatGs(siteTypes[0].price)}. Al final podés descargar la cotización en PDF o mandármela por WhatsApp. Tus respuestas no se envían a ningún lado hasta que vos lo decidas.
+        </p>
+      </div>
+
+      <form class="quote scroll-mt-24 mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8 lg:gap-12 items-start" data-quote novalidate>
+        <div class="min-w-0" data-mv>
+          <ol class="quote-steps flex flex-wrap gap-x-5 gap-y-2 mb-8" aria-label="Pasos">
+            {steps.map((label, i) => (
+              <li>
+                <button type="button" class="quote-step inline-flex items-center gap-2 py-1.5 text-sm" data-step-link={i} aria-current={i === 0 ? 'step' : undefined} disabled={i !== 0}>
+                  <span class="quote-step-num">{i + 1}</span>
+                  <span class={i === 0 ? '' : 'hidden sm:inline'} data-step-label>{label}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+
+          <!-- 1. Tipo de sitio -->
+          <fieldset class="quote-panel" data-step="0">
+            <legend class="quote-legend" tabindex="-1">¿Qué tipo de sitio necesitás?</legend>
+            <div class="mt-4">
+              <p class="text-sm text-white/60">Todos incluyen, sin costo extra:</p>
+              <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-white/75">
+                {includedForAll.map((inc) => (
+                  <li class="flex items-center gap-1.5"><Icon name="heroicons:check-circle" size={16} class="text-hylian shrink-0" />{inc}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+              {siteTypes.map((t, i) => (
+                <label class="quote-option">
+                  <input type="radio" name="type" value={t.id} checked={i === 0} class="peer sr-only" />
+                  <span class="quote-card flex flex-col h-full">
+                    <span class="text-lg font-semibold text-white">{t.label}</span>
+                    <span class="mt-1 text-sm text-white/60 leading-relaxed">{t.desc}</span>
+                    <ul class="mt-4 space-y-1.5 text-sm text-white/75">
+                      {t.includes.map((inc) => (
+                        <li class="flex gap-2"><Icon name="heroicons:check-circle" size={16} class="text-hylian shrink-0 mt-0.5" />{inc}</li>
+                      ))}
+                    </ul>
+                    <span class="mt-auto pt-5 font-mono text-sm text-cyan-300">Desde {formatGs(t.price)}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <!-- 2. Tamaño -->
+          <fieldset class="quote-panel" data-step="1" hidden>
+            <legend class="quote-legend" tabindex="-1">¿Qué tan grande es?</legend>
+            <div class="mt-6 rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+              <div class="flex items-end justify-between gap-4">
+                <label for="quote-units" class="text-white font-semibold text-lg" data-unit-label>{first.unit.label}</label>
+                <output for="quote-units" class="font-mono text-3xl font-bold text-white" data-unit-value>{first.unit.included}</output>
+              </div>
+              <input id="quote-units" type="range" name="units" min={first.unit.included} max={first.unit.max} step={first.unit.step} value={first.unit.included} class="quote-range w-full mt-5" aria-describedby="quote-units-help" />
+              <p id="quote-units-help" class="mt-4 text-sm text-white/60 leading-relaxed">
+                <span data-unit-help>{first.unit.help}</span>
+                <span class="block mt-1">El precio base incluye <span data-unit-included>{first.unit.included}</span>. Cada una más suma <span class="text-cyan-300" data-unit-price>{formatGs(first.unit.price)}</span>.</span>
+              </p>
+            </div>
+          </fieldset>
+
+          <!-- 3. Funciones -->
+          <fieldset class="quote-panel" data-step="2" hidden>
+            <legend class="quote-legend" tabindex="-1">¿Qué querés que tenga?</legend>
+            <p class="mt-2 text-sm text-white/60">Elegí todas las que necesites. Si no estás seguro, dejalas sin marcar y lo vemos después.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+              {features.map((f) => (
+                <label class="quote-option">
+                  <input type="checkbox" name="features" value={f.id} class="peer sr-only" />
+                  <span class="quote-card quote-card-check flex items-start gap-3">
+                    <span class="quote-box shrink-0 mt-0.5" aria-hidden="true"><Icon name="heroicons:check" size={14} /></span>
+                    <span class="min-w-0 flex-1">
+                      <span class="flex flex-wrap items-baseline justify-between gap-x-3">
+                        <span class="font-semibold text-white">{f.label}</span>
+                        <span class="font-mono text-xs text-cyan-300" data-feature-price={f.id}>{priceLabel(f.price)}</span>
+                      </span>
+                      <span class="block mt-1 text-sm text-white/60">{f.desc}</span>
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <!-- 4. Contenido -->
+          <fieldset class="quote-panel" data-step="3" hidden>
+            <legend class="quote-legend" tabindex="-1">¿Qué tenés listo?</legend>
+            {[
+              { name: 'text', title: 'Textos', options: textOptions },
+              { name: 'images', title: 'Fotos', options: imageOptions },
+            ].map((group) => (
+              <div class="mt-6" role="radiogroup" aria-label={group.title}>
+                <p class="text-sm font-semibold text-white/80 mb-3">{group.title}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {group.options.map((o, i) => (
+                    <label class="quote-option">
+                      <input type="radio" name={group.name} value={o.id} checked={i === 0} class="peer sr-only" />
+                      <span class="quote-card block h-full">
+                        <span class="flex flex-wrap items-baseline justify-between gap-x-3">
+                          <span class="font-semibold text-white">{o.label}</span>
+                          <span class="font-mono text-xs text-cyan-300" data-choice-price={`${group.name}:${o.id}`}>{priceLabel(choicePrice(o, first.id))}</span>
+                        </span>
+                        <span class="block mt-1 text-sm text-white/60">{o.desc}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </fieldset>
+
+          <!-- 5. Publicación -->
+          <fieldset class="quote-panel" data-step="4" hidden>
+            <legend class="quote-legend" tabindex="-1">¿Cómo y cuándo lo publicamos?</legend>
+            {[
+              { name: 'hosting', title: 'Hosting y dominio', options: hostingOptions },
+              { name: 'timing', title: 'Plazo', options: timingOptions },
+            ].map((group) => (
+              <div class="mt-6" role="radiogroup" aria-label={group.title}>
+                <p class="text-sm font-semibold text-white/80 mb-3">{group.title}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {group.options.map((o, i) => (
+                    <label class="quote-option">
+                      <input type="radio" name={group.name} value={o.id} checked={i === 0} class="peer sr-only" />
+                      <span class="quote-card block h-full">
+                        <span class="flex flex-wrap items-baseline justify-between gap-x-3">
+                          <span class="font-semibold text-white">{o.label}</span>
+                          <span class="font-mono text-xs text-cyan-300">{o.id === 'urgente' ? `+ ${urgentSurcharge * 100} %` : priceLabel(choicePrice(o, first.id))}</span>
+                        </span>
+                        <span class="block mt-1 text-sm text-white/60">{o.desc}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <div class="mt-6">
+              <p class="text-sm font-semibold text-white/80 mb-3">Después de publicado</p>
+              <label class="quote-option">
+                <input type="checkbox" name="maintenance" value="si" class="peer sr-only" />
+                <span class="quote-card quote-card-check flex items-start gap-3">
+                  <span class="quote-box shrink-0 mt-0.5" aria-hidden="true"><Icon name="heroicons:check" size={14} /></span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex flex-wrap items-baseline justify-between gap-x-3">
+                      <span class="font-semibold text-white">{maintenance.label}</span>
+                      <span class="font-mono text-xs text-cyan-300">{formatGs(maintenance.price)} por mes</span>
+                    </span>
+                    <span class="block mt-1 text-sm text-white/60">{maintenance.desc} Es opcional y se paga aparte.</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 6. Resultado -->
+          <fieldset class="quote-panel" data-step="5" hidden>
+            <legend class="quote-legend" tabindex="-1">Tu cotización</legend>
+            <div class="mt-6 rounded-2xl border border-hylian/30 bg-gradient-to-br from-hylian/[0.08] via-cyan-500/[0.04] to-transparent p-6 md:p-8">
+              <p class="text-sm text-white/60">Total estimado</p>
+              <p class="mt-1 font-mono text-4xl md:text-5xl font-bold text-white" data-result-total></p>
+              <p class="mt-3 text-white/75">Plazo estimado: <span class="font-semibold text-white" data-result-days></span> días hábiles desde que tengo el material.</p>
+              <p class="mt-1 text-white/75" data-result-monthly hidden></p>
+              <ul class="mt-6 divide-y divide-white/10 border-y border-white/10" data-result-lines></ul>
+              <ul class="mt-5 space-y-1 text-sm text-white/55">
+                {quoteNotes.map((note) => <li>{note}</li>)}
+              </ul>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="quote-name" class="block text-sm font-semibold text-white/80 mb-2">Tu nombre <span class="font-normal text-white/50">(opcional)</span></label>
+                <input id="quote-name" name="name" type="text" autocomplete="name" class="quote-input" />
+              </div>
+              <div>
+                <label for="quote-company" class="block text-sm font-semibold text-white/80 mb-2">Negocio o proyecto <span class="font-normal text-white/50">(opcional)</span></label>
+                <input id="quote-company" name="company" type="text" autocomplete="organization" class="quote-input" />
+              </div>
+            </div>
+            <p class="mt-2 text-sm text-white/50">Aparecen en el PDF. Solo me llegan si tocás «Quiero que me contactes».</p>
+
+            <div class="mt-6 flex flex-col sm:flex-row flex-wrap gap-3">
+              <button type="button" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-hylian to-cyan-500 text-carbon font-semibold px-6 py-3 rounded-xl hover:shadow-lg hover:shadow-hylian/20 transition" data-quote-pdf data-umami-event="web_quote_pdf">
+                <Icon name="heroicons:arrow-down-tray" size={18} /> Descargar cotización (PDF)
+              </button>
+              <a href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border border-white/15 text-white px-6 py-3 rounded-xl hover:border-hylian/50 hover:text-hylian transition" data-quote-whatsapp data-umami-event="web_quote_whatsapp">
+                <Icon name="simple-icons:whatsapp" size={18} /> Enviar por WhatsApp
+              </a>
+              <button type="button" class="inline-flex items-center justify-center gap-2 text-white/60 px-4 py-3 rounded-xl hover:text-white transition" data-quote-reset>
+                <Icon name="heroicons:arrow-path" size={18} /> Empezar de nuevo
+              </button>
+            </div>
+
+            {WEB3FORMS_ACCESS_KEY && (
+              <div class="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-5 md:p-6" data-quote-contact data-access-key={WEB3FORMS_ACCESS_KEY}>
+                <p class="font-semibold text-white">¿Preferís que te escriba yo?</p>
+                <p class="mt-1 text-sm text-white/60">Dejame tu WhatsApp o tu correo y te contacto con esta cotización.</p>
+                <div class="mt-4 flex flex-col sm:flex-row gap-3">
+                  <label for="quote-contact" class="sr-only">Tu WhatsApp o correo</label>
+                  <input id="quote-contact" type="text" autocomplete="email" placeholder="Tu WhatsApp o correo" class="quote-input sm:flex-1" aria-describedby="quote-contact-status" />
+                  <button type="button" class="inline-flex items-center justify-center gap-2 bg-white text-carbon font-semibold px-6 py-3 rounded-xl hover:bg-white/90 transition disabled:opacity-70 disabled:cursor-wait" data-quote-send>
+                    <Icon name="heroicons:envelope" size={18} /> Quiero que me contactes
+                  </button>
+                </div>
+                <p id="quote-contact-status" class="mt-3 text-sm" role="status" data-quote-contact-status></p>
+              </div>
+            )}
+          </fieldset>
+
+          <div class="lg:hidden mt-8 flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-3" data-quote-mobile-total>
+            <div class="w-28 shrink-0 rounded-lg overflow-hidden border border-white/10">
+              <div class="pv-viewport small" data-preview aria-hidden="true"></div>
+            </div>
+            <div class="min-w-0">
+              <p class="text-sm text-white/60">Estimado hasta ahora</p>
+              <p class="font-mono text-lg font-bold text-white" data-summary-total></p>
+              <span class="quote-delta mt-1" data-summary-delta aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="mt-4 lg:mt-8 flex items-center justify-between gap-4" data-quote-nav>
+            <button type="button" class="inline-flex items-center gap-2 border border-white/15 text-white/75 px-5 py-3 rounded-xl hover:border-white/40 hover:text-white transition" data-quote-prev hidden>
+              <Icon name="heroicons:arrow-left" size={16} /> Atrás
+            </button>
+            <button type="button" class="ml-auto inline-flex items-center gap-2 bg-gradient-to-r from-hylian to-cyan-500 text-carbon font-semibold px-6 py-3 rounded-xl hover:shadow-lg hover:shadow-hylian/20 transition" data-quote-next>
+              <span data-quote-next-label>Siguiente</span> <Icon name="heroicons:arrow-right" size={16} />
+            </button>
+          </div>
+        </div>
+
+        <!-- Resumen en vivo -->
+        <aside data-mv style="--i:2" class="hidden lg:block sticky top-24 rounded-2xl border border-white/10 bg-[#0d1117] overflow-hidden" aria-label="Vista previa y resumen de la cotización">
+          <div class="flex items-center gap-2 px-4 py-2.5 border-b border-white/10 bg-white/[0.03]">
+            <span class="flex gap-1.5" aria-hidden="true">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-400/70"></span>
+            </span>
+            <span class="ml-1 flex-1 truncate rounded-md bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-white/60">tu-negocio.com.py</span>
+          </div>
+          <div class="pv-viewport" data-preview aria-hidden="true"></div>
+          <div class="p-5 border-t border-white/10">
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-sm text-white/60">Tu estimado</p>
+              <span class="quote-delta" data-summary-delta aria-hidden="true"></span>
+            </div>
+            <p class="mt-1 font-mono text-3xl font-bold text-white" data-summary-total aria-live="polite"></p>
+            <p class="mt-1 text-sm text-white/60"><span data-summary-days></span> días hábiles aprox.</p>
+            <details class="mt-4 group">
+              <summary class="cursor-pointer text-sm text-white/70 hover:text-white">Ver el detalle</summary>
+              <ul class="mt-3 space-y-2.5 text-sm" data-summary-lines></ul>
+            </details>
+            <p class="mt-4 pt-4 border-t border-white/10 text-xs text-white/50">Sin hosting ni dominio. El precio final se confirma después de hablar.</p>
+          </div>
+        </aside>
+
+      </form>
+
+      <div class="mt-20 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 lg:gap-12">
+        <div>
+          <h3 class="text-2xl md:text-3xl font-bold text-white">Preguntas frecuentes</h3>
+          <p class="mt-3 text-white/60">Si te queda alguna duda, <a href={`https://wa.me/${contactInfo.whatsapp}`} target="_blank" rel="noopener" class="text-hylian hover:text-cyan-300 underline underline-offset-4">escribime por WhatsApp</a>.</p>
+        </div>
+        <div class="border-t border-white/10" data-mv-stagger>
+          {faqs.map((f) => (
+            <details class="faq group border-b border-white/10">
+              <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none text-white font-semibold hover:text-hylian transition-colors">
+                {f.q}
+                <Icon name="heroicons:plus" size={18} class="shrink-0 text-white/55 transition-transform group-open:rotate-45" />
+              </summary>
+              <p class="pb-5 -mt-1 text-white/70 leading-relaxed max-w-2xl">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  import { calculate, defaultState, formatGs, choicePrice, type QuoteState } from '../../utils/quote';
+  import { siteTypes, features, textOptions, imageOptions, hostingOptions } from '../../data/cotizador';
+  import { buildQuotePdf, quoteNumber } from '../../utils/quote-pdf';
+  import { renderPreview } from '../../utils/quote-preview';
+  import { contactInfo } from '../../data/social';
+
+  function initQuote() {
+    const form = document.querySelector<HTMLFormElement>('[data-quote]');
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = 'true';
+
+    const panels = Array.from(form.querySelectorAll<HTMLFieldSetElement>('[data-step]'));
+    const links = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-step-link]'));
+    const prev = form.querySelector<HTMLButtonElement>('[data-quote-prev]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-quote-next]')!;
+    const nextLabel = form.querySelector<HTMLElement>('[data-quote-next-label]')!;
+    const nav = form.querySelector<HTMLElement>('[data-quote-nav]')!;
+    const range = form.querySelector<HTMLInputElement>('input[name="units"]')!;
+    const last = panels.length - 1;
+    let step = 0;
+    let reached = 0;
+    let lastSummary = '';
+    const track = (event: string, data?: Record<string, string | number>) => (window as any).umami?.track(event, data);
+
+    // Las elecciones (no el nombre ni el contacto) se guardan en este navegador para retomar después.
+    const STORAGE_KEY = 'osbgx-cotizador-v1';
+    let restoring = true;
+    const save = () => {
+      if (restoring) return;
+      const s = read();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          type: s.type, units: s.units, features: s.features, text: s.text, images: s.images,
+          hosting: s.hosting, timing: s.timing, maintenance: s.maintenance, step, reached,
+        }));
+      } catch { /* almacenamiento no disponible */ }
+    };
+    const setRadio = (name: string, value: unknown) => {
+      const input = form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${String(value)}"]`);
+      if (input) input.checked = true;
+    };
+    const applyChoices = (c: { type?: string; units?: number; features?: string[]; text?: string; images?: string; hosting?: string; timing?: string; maintenance?: boolean }) => {
+      if (c.type) setRadio('type', c.type);
+      syncType();
+      if (typeof c.units === 'number') range.value = String(c.units);
+      if (Array.isArray(c.features)) {
+        form.querySelectorAll<HTMLInputElement>('input[name="features"]').forEach((i) => { if (!i.disabled) i.checked = c.features!.includes(i.value); });
+      }
+      if (c.text) setRadio('text', c.text);
+      if (c.images) setRadio('images', c.images);
+      if (c.hosting) setRadio('hosting', c.hosting);
+      if (c.timing) setRadio('timing', c.timing);
+      if (typeof c.maintenance === 'boolean') form.querySelector<HTMLInputElement>('input[name="maintenance"]')!.checked = c.maintenance;
+    };
+
+    const read = (): QuoteState => {
+      const fd = new FormData(form);
+      const s = defaultState();
+      s.type = String(fd.get('type') ?? s.type);
+      s.units = Number(fd.get('units') ?? s.units);
+      s.features = fd.getAll('features').map(String);
+      s.text = String(fd.get('text') ?? s.text);
+      s.images = String(fd.get('images') ?? s.images);
+      s.hosting = String(fd.get('hosting') ?? s.hosting);
+      s.timing = String(fd.get('timing') ?? s.timing);
+      s.maintenance = fd.get('maintenance') === 'si';
+      s.name = String(fd.get('name') ?? '');
+      s.company = String(fd.get('company') ?? '');
+      return s;
+    };
+
+    const syncType = () => {
+      const type = siteTypes.find((t) => t.id === (form.querySelector<HTMLInputElement>('input[name="type"]:checked')?.value)) ?? siteTypes[0];
+      const u = type.unit;
+      if (range.dataset.type !== type.id) {
+        range.dataset.type = type.id;
+        range.min = String(u.included);
+        range.max = String(u.max);
+        range.step = String(u.step);
+        range.value = String(u.included);
+      }
+      form.querySelector('[data-unit-label]')!.textContent = u.label;
+      form.querySelector('[data-unit-help]')!.textContent = u.help;
+      form.querySelector('[data-unit-included]')!.textContent = String(u.included);
+      form.querySelector('[data-unit-price]')!.textContent = formatGs(u.price);
+      form.querySelector('[data-unit-value]')!.textContent = range.value;
+      const pct = ((Number(range.value) - u.included) / (u.max - u.included)) * 100;
+      range.style.setProperty('--fill', `${pct}%`);
+
+      for (const f of features) {
+        const input = form.querySelector<HTMLInputElement>(`input[name="features"][value="${f.id}"]`)!;
+        const label = form.querySelector<HTMLElement>(`[data-feature-price="${f.id}"]`)!;
+        const included = type.includedFeatures.includes(f.id);
+        if (included) { input.checked = true; input.disabled = true; label.textContent = 'Incluido'; }
+        else {
+          if (input.disabled) { input.disabled = false; input.checked = false; }
+          label.textContent = `+ ${formatGs(f.price)}`;
+        }
+      }
+      for (const [name, options] of [['text', textOptions], ['images', imageOptions], ['hosting', hostingOptions]] as const) {
+        for (const o of options) {
+          const el = form.querySelector(`[data-choice-price="${name}:${o.id}"]`);
+          if (!el) continue;
+          const amount = choicePrice(o, type.id);
+          el.textContent = amount > 0 ? `+ ${formatGs(amount)}` : 'Sin costo';
+        }
+      }
+    };
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const totals = Array.from(form.querySelectorAll<HTMLElement>('[data-summary-total]'));
+    const deltas = Array.from(form.querySelectorAll<HTMLElement>('[data-summary-delta]'));
+    let shown = -1;
+    let frame = 0;
+    let deltaTimer = 0;
+    const animateTotal = (target: number) => {
+      if (shown < 0 || reduce) { shown = target; totals.forEach((el) => (el.textContent = formatGs(target))); return; }
+      const diff = target - shown;
+      if (diff === 0) return;
+      deltas.forEach((d) => {
+        d.textContent = `${diff > 0 ? '+' : '−'} ${formatGs(Math.abs(diff))}`;
+        d.classList.toggle('up', diff > 0);
+        d.classList.toggle('down', diff < 0);
+        d.classList.add('show');
+      });
+      window.clearTimeout(deltaTimer);
+      deltaTimer = window.setTimeout(() => deltas.forEach((d) => d.classList.remove('show')), 1400);
+      const from = shown;
+      const start = performance.now();
+      cancelAnimationFrame(frame);
+      const tick = (t: number) => {
+        const k = Math.min(1, (t - start) / 500);
+        const v = from + diff * (1 - Math.pow(1 - k, 3));
+        totals.forEach((el) => (el.textContent = formatGs(Math.round(v / 1000) * 1000)));
+        if (k < 1) frame = requestAnimationFrame(tick);
+      };
+      shown = target;
+      frame = requestAnimationFrame(tick);
+    };
+
+    const render = () => {
+      syncType();
+      const state = read();
+      // Las funciones incluidas están deshabilitadas y FormData no las trae; no hace falta cobrarlas.
+      const q = calculate(state);
+      animateTotal(q.total);
+      form.querySelectorAll<HTMLElement>('[data-preview]').forEach((vp) => { if (vp.offsetParent) renderPreview(vp, state); });
+      form.querySelector('[data-summary-days]')!.textContent = String(q.days);
+      const summary = form.querySelector('[data-summary-lines]')!;
+      summary.replaceChildren(...q.lines.map((l) => {
+        const li = document.createElement('li');
+        li.className = 'flex justify-between gap-3';
+        const a = document.createElement('span'); a.className = 'text-white/75'; a.textContent = l.label;
+        const b = document.createElement('span'); b.className = 'font-mono text-white/55 shrink-0'; b.textContent = formatGs(l.amount);
+        li.append(a, b);
+        return li;
+      }));
+      if (q.monthly) {
+        const li = document.createElement('li');
+        li.className = 'flex justify-between gap-3 pt-2 border-t border-white/10';
+        li.innerHTML = '<span class="text-white/60">Mantenimiento</span>';
+        const b = document.createElement('span'); b.className = 'font-mono text-white/55 shrink-0'; b.textContent = `${formatGs(q.monthly)}/mes`;
+        li.append(b);
+        summary.append(li);
+      }
+
+      form.querySelector('[data-result-total]')!.textContent = formatGs(q.total);
+      form.querySelector('[data-result-days]')!.textContent = String(q.days);
+      const monthly = form.querySelector<HTMLElement>('[data-result-monthly]')!;
+      monthly.hidden = !q.monthly;
+      monthly.textContent = q.monthly ? `Mantenimiento mensual opcional: ${formatGs(q.monthly)} por mes.` : '';
+      const list = form.querySelector('[data-result-lines]')!;
+      list.replaceChildren(...q.lines.map((l) => {
+        const li = document.createElement('li');
+        li.className = 'py-3 flex justify-between gap-4';
+        const left = document.createElement('div');
+        const t = document.createElement('p'); t.className = 'font-semibold text-white'; t.textContent = l.label;
+        left.append(t);
+        if (l.detail) { const d = document.createElement('p'); d.className = 'text-sm text-white/55 mt-0.5'; d.textContent = l.detail; left.append(d); }
+        const amt = document.createElement('span'); amt.className = 'font-mono text-white/85 shrink-0'; amt.textContent = formatGs(l.amount);
+        li.append(left, amt);
+        return li;
+      }));
+
+      const who = [state.name.trim(), state.company.trim()].filter(Boolean).join(', ');
+      const msg = [
+        `Hola Osmar, hice una cotización en tu sitio (${quoteNumber()}).`,
+        who ? `Soy ${who}.` : '',
+        `Tipo: ${q.typeLabel}.`,
+        ...q.lines.slice(1).map((l) => `- ${l.label}: ${formatGs(l.amount)}`),
+        `Total estimado: ${formatGs(q.total)} (${q.days} días hábiles aprox.).`,
+        q.monthly ? `Con mantenimiento mensual (${formatGs(q.monthly)}/mes).` : '',
+        '¿Podemos hablar?',
+      ].filter(Boolean).join('\n');
+      lastSummary = msg;
+      form.querySelector<HTMLAnchorElement>('[data-quote-whatsapp]')!.href = `https://wa.me/${contactInfo.whatsapp}?text=${encodeURIComponent(msg)}`;
+      save();
+    };
+
+    const go = (to: number, focus = true) => {
+      step = Math.max(0, Math.min(last, to));
+      reached = Math.max(reached, step);
+      panels.forEach((p, i) => (p.hidden = i !== step));
+      links.forEach((l, i) => {
+        l.disabled = i > reached;
+        if (i === step) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current');
+        l.querySelector('[data-step-label]')!.classList.toggle('hidden', i !== step);
+        l.querySelector('[data-step-label]')!.classList.toggle('sm:inline', i !== step);
+      });
+      prev.hidden = step === 0;
+      next.hidden = step === last;
+      nav.classList.toggle('justify-between', step !== last);
+      form.querySelector<HTMLElement>('[data-quote-mobile-total]')!.hidden = step === last;
+      nextLabel.textContent = step === last - 1 ? 'Ver mi cotización' : 'Siguiente';
+      save();
+      if (focus) {
+        track('web_quote_step', { step: step + 1 });
+        if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        panels[step].querySelector<HTMLElement>('.quote-legend')?.focus({ preventScroll: true });
+      }
+    };
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    next.addEventListener('click', () => go(step + 1));
+    prev.addEventListener('click', () => go(step - 1));
+    links.forEach((l, i) => l.addEventListener('click', () => go(i)));
+
+    form.querySelector('[data-quote-pdf]')!.addEventListener('click', () => {
+      const state = read();
+      const blob = buildQuotePdf(calculate(state), state, { whatsapp: contactInfo.whatsapp, site: 'osbgx.dev' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cotizacion-${quoteNumber().toLowerCase()}.pdf`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    });
+
+    form.querySelector('[data-quote-reset]')!.addEventListener('click', () => {
+      form.reset();
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* nada */ }
+      track('web_quote_reset');
+      delete range.dataset.type;
+      reached = 0;
+      render();
+      go(0);
+    });
+
+    let saved: any = null;
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null'); } catch { saved = null; }
+    if (saved && siteTypes.some((t) => t.id === saved.type)) {
+      applyChoices(saved);
+      render();
+      reached = Math.min(last, Number(saved.reached) || 0);
+      go(Math.min(reached, Number(saved.step) || 0), false);
+    } else {
+      render();
+      go(0, false);
+    }
+    restoring = false;
+
+    // Enlaces de otras secciones que abren el cotizador con algo ya elegido.
+    document.querySelectorAll<HTMLAnchorElement>('[data-quote-preset]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const preset = JSON.parse(link.dataset.quotePreset ?? '{}');
+        applyChoices({ type: preset.type, features: [...new Set([...read().features, ...(preset.features ?? [])])] });
+        render();
+        track('web_quote_preset', { type: preset.type ?? '' });
+        window.setTimeout(() => go(preset.features?.length ? 2 : 1), 50);
+      });
+    });
+
+    form.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === 'type') track('web_quote_type', { type: t.value });
+    });
+
+    const contactBox = form.querySelector<HTMLElement>('[data-quote-contact]');
+    if (contactBox) {
+      const input = contactBox.querySelector<HTMLInputElement>('#quote-contact')!;
+      const button = contactBox.querySelector<HTMLButtonElement>('[data-quote-send]')!;
+      const status = contactBox.querySelector<HTMLElement>('[data-quote-contact-status]')!;
+      const show = (msg: string, ok: boolean) => { status.textContent = msg; status.className = `mt-3 text-sm ${ok ? 'text-emerald-300' : 'text-red-300'}`; };
+      button.addEventListener('click', async () => {
+        const contact = input.value.trim();
+        if (contact.replace(/\D/g, '').length < 6 && !/^\S+@\S+\.\S+$/.test(contact)) {
+          show('Escribí un número de WhatsApp o un correo para que pueda contactarte.', false);
+          input.focus();
+          return;
+        }
+        const state = read();
+        const q = calculate(state);
+        const body = new FormData();
+        body.append('access_key', contactBox.dataset.accessKey ?? '');
+        body.append('subject', `Cotización web: ${formatGs(q.total)} (${q.typeLabel})`);
+        body.append('from_name', 'Cotizador osbgx.dev');
+        body.append('name', state.name.trim() || 'Sin nombre');
+        if (contact.includes('@')) body.append('email', contact);
+        body.append('contacto', contact);
+        body.append('negocio', state.company.trim() || '-');
+        body.append('message', lastSummary);
+        body.append('botcheck', '');
+        button.disabled = true;
+        show('Enviando...', true);
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            show('Listo, me llegó tu cotización. Te escribo pronto.', true);
+            track('web_quote_contact_success');
+          } else {
+            show('No se pudo enviar. Probá de nuevo o mandala por WhatsApp.', false);
+            track('web_quote_contact_error', { reason: 'api' });
+          }
+        } catch {
+          show('Hubo un problema de conexión. Probá de nuevo o mandala por WhatsApp.', false);
+          track('web_quote_contact_error', { reason: 'network' });
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
+  }
+
+  document.addEventListener('astro:page-load', initQuote);
+</script>

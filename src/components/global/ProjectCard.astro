@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import TagLinks from './TagLinks.astro';
 import { withBase } from '../../utils/paths';
 
 interface Props {
@@ -15,16 +16,16 @@ interface Props {
     type?: string;
     client?: string;
     images?: { label: string; color: string; src?: string }[];
+    url?: string;
   };
   accent?: 'hylian' | 'amber' | 'purple';
   square?: boolean;
+  /** Oculta la categoría cuando la página ya la dice (por ejemplo, Desarrollo web en /web). */
+  hideCategory?: boolean;
 }
 
-const { project, accent = 'hylian', square } = Astro.props;
+const { project, accent = 'hylian', square, hideCategory } = Astro.props;
 const isSub = project.hidden;
-const typeLabel: Record<string, string> = { empleado: "Laboral", freelance: "Freelance", hobby: "Hobby" };
-const typeColor: Record<string, string> = { empleado: "text-amber-400 bg-amber-400/10 border-amber-400/20", freelance: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20", hobby: "text-blue-400 bg-blue-400/10 border-blue-400/20" };
-const typeIcon: Record<string, string> = { empleado: "heroicons:briefcase", freelance: "heroicons:star", hobby: "heroicons:sparkles" };
 const categoryClass = accent === 'purple' ? 'text-purple-light' : accent === 'amber' ? 'text-amber-400' : 'text-hylian';
 const glowClass = `card-glow-${accent}`;
 const titleHoverClass = accent === 'purple' ? 'group-hover:text-purple-light' : accent === 'amber' ? 'group-hover:text-amber-400' : 'group-hover:text-hylian';
@@ -32,14 +33,15 @@ const thumb = project.images?.[0];
 const tags = project.tags ?? [];
 const roundClass = square ? '' : 'rounded-2xl';
 const thumbRoundClass = square ? '' : 'rounded-xl';
+import { thumbSrcset, CARD_SIZES } from '../../utils/images';
 ---
 
-<a href={withBase(`/projects/${project.id}`)} class={`group h-full flex flex-col p-6 bg-white/[0.02] border border-white/5 ${roundClass} transition ${glowClass}`} data-umami-event="project_card_click" data-umami-event-project={project.id} data-umami-event-category={project.category}>
+<article class={`group relative h-full flex flex-col p-6 bg-white/[0.02] border border-white/5 ${roundClass} transition ${glowClass} focus-within:border-white/20`}>
   {!isSub && (
   <div class={`aspect-video bg-white/[0.03] border border-white/5 mb-5 flex items-center justify-center overflow-hidden shrink-0 ${thumbRoundClass}`} style={thumb ? `background: ${thumb.color}10` : ''}>
     {thumb ? (
       thumb.src ? (
-        <img src={withBase(thumb.src)} alt={thumb.label} class={`w-full h-full object-cover ${thumbRoundClass}`} />
+        <img src={withBase(thumb.src)} srcset={thumbSrcset(thumb.src)} sizes={CARD_SIZES} alt={thumb.label} width="1672" height="940" loading="lazy" decoding="async" class={`w-full h-full object-cover ${thumbRoundClass}`} />
       ) : (
       <div class="text-center">
         <div class="w-10 h-10 mx-auto rounded-xl flex items-center justify-center" style={`background: ${thumb.color}15; border: 1px solid ${thumb.color}20`}>
@@ -57,26 +59,22 @@ const thumbRoundClass = square ? '' : 'rounded-xl';
     )}
   </div>
   )}
-  <span class={`text-xs font-semibold tracking-widest ${categoryClass} uppercase shrink-0`}>{project.category}</span>
+  {!hideCategory && <span class={`text-xs font-semibold tracking-widest ${categoryClass} uppercase shrink-0`}>{project.category}</span>}
   {project.client && (
-    <p class="text-[11px] text-white/40 mt-1 shrink-0">{project.client}</p>
+    <p class="text-[11px] text-white/55 mt-1 shrink-0">{project.client}</p>
   )}
-  <h3 class={`text-lg font-semibold text-white ${titleHoverClass} transition-colors mt-3 mb-2 shrink-0`}>{project.title}</h3>
+  <h3 class={`text-lg font-semibold text-white ${titleHoverClass} transition-colors mt-3 mb-2 shrink-0`}>
+    <a href={withBase(`/proyectos/${project.id}`)} class="stretched-link" data-umami-event="project_card_click" data-umami-event-project={project.id} data-umami-event-category={project.category}>{project.title}</a>
+  </h3>
   <p class="text-white/50 text-sm leading-relaxed line-clamp-3">{project.description}</p>
   <div class="mt-auto pt-4">
-    {project.type && (
-      <span class={`inline-flex items-center gap-1 text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full border mb-2 w-fit ${typeColor[project.type] || 'text-white/40 bg-white/5 border-white/10'}`}>
-        <Icon name={typeIcon[project.type]} size={12} />
-        {typeLabel[project.type] || project.type}
-      </span>
+    <TagLinks tags={tags} max={4} class="truncate" from="project_card" />
+    {project.url && (
+      <a href={project.url} target="_blank" rel="noopener" class={`relative z-10 mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${categoryClass} hover:text-white transition-colors w-fit`} data-umami-event="project_card_visit_site" data-umami-event-project={project.id}>
+        Visitar sitio
+        <span class="sr-only">de {project.client ?? project.title} (se abre en otra pestaña)</span>
+        <Icon name="heroicons:arrow-top-right-on-square" size={14} />
+      </a>
     )}
-    <div class="flex flex-nowrap gap-2 overflow-hidden min-w-0">
-    {tags.slice(0, 3).map((tag) => (
-      <span class="text-[11px] text-white/50 bg-white/5 border border-white/5 px-2.5 py-1 rounded-full truncate min-w-0">{tag}</span>
-    ))}
-    {tags.length > 3 && (
-      <span class="text-[11px] text-white/50 px-2.5 py-1 shrink-0">+{tags.length - 3}</span>
-    )}
-    </div>
   </div>
-</a>
+</article>

@@ -12,13 +12,13 @@ SEO técnico implementado con:
 | Elemento | Implementación |
 |---|---|
 | Meta por página | `title`, `description` en layouts → `BaseLayout` |
-| Open Graph / Twitter | Tags en `BaseLayout` (`og:image` → `og-image.webp`) |
+| Open Graph / Twitter | Tags en `BaseLayout` (`og:image` → `og-image.jpg`) |
 | Canonical | `BaseLayout` con URL absoluta |
 | JSON-LD | `Person` + `WebSite` en `BaseLayout` (desde `experience.json`) |
 | Sitemap | `@astrojs/sitemap` en `astro.config.mjs` |
 | robots.txt | `public/robots.txt` |
 | RSS | `src/pages/rss.xml.js` |
-| OG image build | `scripts/generate-og-image.mjs` |
+| OG image | Estática en `public/og-image.jpg` |
 | Estructura | Headings jerárquicos por página; blog/projects con frontmatter SEO |
 
 ## Justificación

@@ -43,9 +43,9 @@ export const headerThemes: Record<string, HeaderTheme> = {
     border: 'border-white/5',
   },
   mobile: {
-    logo: 'bg-gradient-to-br from-purple-500/15 to-teal-500/15 border-purple-400/20 text-purple-300 group-hover:from-purple-500/25 group-hover:to-teal-500/25 rounded-2xl',
-    cta: 'bg-gradient-to-r from-purple-500 to-teal-500 hover:from-purple-500/90 hover:to-teal-500/90 text-white hover:shadow-lg hover:shadow-purple-500/20 rounded-xl',
-    mobileCta: 'bg-gradient-to-r from-purple-500 to-teal-500 text-white rounded-xl',
+    logo: 'bg-purple-400/10 border-purple-400/20 text-purple-300 group-hover:bg-purple-400/20 rounded-xl',
+    cta: 'bg-purple-300 hover:bg-purple-200 text-carbon rounded-xl',
+    mobileCta: 'bg-purple-300 text-carbon rounded-xl',
     font: 'font-sora',
     border: 'border-white/5',
   },
@@ -91,7 +91,7 @@ export const footerThemes: Record<string, FooterTheme> = {
     font: 'font-sora',
   },
   mobile: {
-    logo: 'text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-teal-400',
+    logo: 'text-purple-300',
     hover: 'hover:text-purple-300',
     border: 'border-purple-400/20',
     font: 'font-sora',

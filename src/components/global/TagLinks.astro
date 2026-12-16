@@ -1,0 +1,37 @@
+---
+// Línea de tags en texto ("Astro · Tailwind · PHP"). Cada tag con proyectos publicados
+// enlaza a /proyectos?tag=… con ese filtro aplicado; los demás quedan como texto.
+import { getCollection } from 'astro:content';
+import { withBase } from '../../utils/paths';
+
+interface Props {
+  tags: readonly string[];
+  /** Cuántos mostrar antes del "+N". Sin valor, se muestran todos. */
+  max?: number;
+  class?: string;
+  /** Página donde aparece, para analytics. */
+  from?: string;
+}
+
+const { tags, max, class: className = '', from = 'card' } = Astro.props;
+const linkable = new Set(
+  (await getCollection('projects')).filter((p) => !p.data.hidden).flatMap((p) => p.data.tags)
+);
+const shown = max ? tags.slice(0, max) : tags;
+const rest = tags.length - shown.length;
+---
+{tags.length > 0 && (
+  <p class={`font-mono text-xs text-white/50 ${className}`} title={rest > 0 ? tags.join(' · ') : undefined}>
+    {shown.map((tag, i) => (
+      <>
+        {i > 0 && <span aria-hidden="true"> · </span>}
+        {linkable.has(tag) ? (
+          <a href={withBase(`/proyectos?tag=${encodeURIComponent(tag)}`)} class="tag-link relative z-10" data-umami-event="tag_click" data-umami-event-tag={tag} data-umami-event-from={from}>{tag}</a>
+        ) : (
+          <span>{tag}</span>
+        )}
+      </>
+    ))}
+    {rest > 0 && <span> · +{rest}</span>}
+  </p>
+)}

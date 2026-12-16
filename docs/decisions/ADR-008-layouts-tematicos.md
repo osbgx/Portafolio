@@ -12,14 +12,14 @@ Cada área del portfolio (Data, Consultoría, Web, etc.) requiere identidad visu
 |---|---|
 | `HomeLayout` | `/` |
 | `DataLayout` | `/data` |
-| `ConsultingLayout` | `/consulting` |
+| `ConsultingLayout` | `/consultoria` |
 | `WebLayout` | `/web` |
-| `MobileLayout` | `/mobile` |
-| `AboutLayout` | `/about` |
+| `MobileLayout` | `/movil` |
+| `AboutLayout` | `/sobre-mi` |
 | `BlogLayout` | `/blog` |
-| `PostLayout` | `/blog/:slug`, `/projects/:slug` |
-| `ProjectsLayout` | `/projects` |
-| `ContactLayout` | `/contact` |
+| `PostLayout` | `/blog/:slug`, `/proyectos/:slug` |
+| `ProjectsLayout` | `/proyectos` |
+| `ContactLayout` | `/contacto` |
 
 Todos delegan en **`BaseLayout`**, que centraliza Header, Footer, SocialDock, SEO y scripts globales.
 

@@ -7,7 +7,7 @@ type: "empleado"
 date: 2026-04-01
 featured: false
 hidden: true
-tags: ["Data Governance", "Data Quality", "Monitoreo", "Validación"]
+tags: ["Data Governance", "Calidad de Datos", "Monitoreo", "Validación"]
 pages: ["data"]
 ---
 

@@ -1,4 +1,4 @@
-# Wireframe: Contacto (`/contact`)
+# Wireframe: Contacto (`/contacto`)
 
 **Layout:** `ContactLayout` · **Tema:** `home` · **Fuente:** Inter
 

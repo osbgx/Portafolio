@@ -19,7 +19,7 @@ Arquitectura en capas:
 
 ```
 src/components/
-├── global/       # Header, Footer, SocialDock, Stack*, forms, Pagination, …
+├── global/       # Header, Footer, SocialDock, Stack*, forms, …
 ├── data/         # DataCard, DataMetric
 ├── consulting/   # ConsultingCard, FAQSection, TestimonialSection, ClientLogos, InlineCTA
 ├── web/          # WebCard

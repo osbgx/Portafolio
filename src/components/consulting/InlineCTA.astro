@@ -9,12 +9,12 @@ import { Icon } from 'astro-icon/components';
       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-hero/10 rounded-full blur-[80px]"></div>
     </div>
     <div class="relative">
-      <h3 class="text-xl md:text-2xl font-semibold text-white mb-3">¿Sabés qué necesita tu negocio?</h3>
-      <p class="text-white/50 text-sm md:text-base mb-6 max-w-lg mx-auto">Dejame tus datos y te contacto para definir el mejor camino.</p>
-      <a href={withBase('/contact')} class="inline-flex items-center gap-2 bg-hero text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-hero/90 transition hover:shadow-xl hover:shadow-hero/20 group">
-        Solicitar consulta gratuita
-        <Icon name="heroicons:arrow-right" size={16} class="text-white group-hover:translate-x-0.5 transition-transform" />
+      <h3 class="text-xl md:text-2xl font-semibold text-white mb-3">¿Algo en tu operación no funciona como debería?</h3>
+      <p class="text-white/50 text-sm md:text-base mb-6 max-w-lg mx-auto">Contame qué se traba. Te propongo soluciones y, si te interesa, te paso una cotización.</p>
+      <a href={withBase('/contacto?motivo=consultoria')} class="inline-flex items-center gap-2 bg-hero text-carbon font-semibold px-7 py-3.5 rounded-xl hover:bg-hero/90 transition hover:shadow-xl hover:shadow-hero/20 group">
+        Contame tu caso
       </a>
+      <p class="mt-4 text-sm text-white/55">¿No sabés por dónde empezar? <a href="#autodiagnostico" class="text-hero underline underline-offset-4 hover:text-white">Hacé el autodiagnóstico</a></p>
     </div>
   </div>
 </div>

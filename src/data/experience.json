@@ -1,15 +1,23 @@
 [
   {
+    "period": "sep. 2026 — Presente",
+    "role": "Desarrollador Backend",
+    "company": "CLT S.A.",
+    "location": "Paraguay · Híbrido",
+    "desc": "Mantengo estables y en evolución sistemas críticos de banca. Resuelvo incidencias en producción y desarrollo nuevas funcionalidades, reportes y migraciones que modernizan la plataforma sin frenar la operación.",
+    "tags": ["C#", "APIs", "Clean Architecture", "MediatR", "Razor", "Oracle", "PL/SQL"]
+  },
+  {
     "period": "abr. 2026 — Presente",
-    "role": "Freelancer en Soluciones Tecnológicas (Data, Automatización y Desarrollo)",
+    "role": "Freelance (Data, Automatización y Desarrollo)",
     "company": "Independiente",
-    "location": "Paraguay · Remoto / Presencial",
+    "location": "Paraguay · Remoto",
     "desc": "Consultoría técnica integral en datos, automatización, integraciones, desarrollo web y soporte especializado.",
     "tags": ["SQL", "Python", "ETL", "APIs", "n8n", "Astro", "Power BI", "Infraestructura"],
     "extraDesc": "Trabajo con empresas y emprendedores para resolver problemas técnicos complejos: pipelines, automatizaciones, integraciones, recuperación de datos, dashboards y desarrollo web. Me especializo en soluciones rápidas, eficientes y orientadas a resultados.",
     "metrics": [
-      { "value": "4", "label": "Clientes" },
-      { "value": "4", "label": "Proyectos entregados" }
+      { "value": "auto:clientes", "label": "Clientes" },
+      { "value": "auto:proyectos", "label": "Proyectos entregados" }
     ]
   },
   {

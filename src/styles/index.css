@@ -1,9 +1,4 @@
-.expertise-card {
-  opacity: 0;
-  animation: cardEntrance 0.5s ease-out calc(var(--i, 0) * 0.15s + 0.2s) forwards;
-}
-.expertise-card[style*="--dir: left"] { transform: translateX(-20px); }
-.expertise-card[style*="--dir: right"] { transform: translateX(20px); }
+/* La entrada de las tarjetas de expertise y del proceso la maneja utils/motion.ts. */
 
 @keyframes cardEntrance {
   to {
@@ -50,11 +45,6 @@
 .group:hover .icon-bracket svg { animation: bracketFlash 0.6s ease-in-out 3; }
 .group:hover .icon-mobile svg { animation: mobilePulse 0.5s ease-in-out 2; }
 
-.process-step {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: cardFadeIn 0.5s ease-out calc(var(--step-i, 0) * 0.15s + 0.2s) forwards;
-}
 
 .process-flow-dot {
   position: absolute;
@@ -114,143 +104,88 @@
   margin-left: 2px;
 }
 
-.exp-card:hover {
-  border-color: rgba(251, 191, 36, 0.3);
-  box-shadow: 0 0 24px -4px rgba(251, 191, 36, 0.35);
-}
+/* Experiencia sin tarjetas: al pasar el mouse solo se resalta el puesto. */
+.exp-card[data-expandable]:hover h3 { color: #fcd34d; }
 
 .featured-card:hover {
   border-color: rgba(251, 191, 36, 0.3);
   box-shadow: 0 0 24px -4px rgba(251, 191, 36, 0.35);
 }
 
-.education-group {
+/* Educación: lista con separadores, sin tarjetas ni cápsulas (mismo criterio que Experiencia). */
+.education-list > .education-item {
   display: grid;
-  gap: 1rem;
+  gap: 0.35rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
+.education-list > .education-item:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 
-.education-group-label h3 {
-  color: rgba(251, 191, 36, 0.9);
-  font-family: 'Press Start 2P', monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
-  line-height: 1.6;
-  text-transform: uppercase;
-}
-
-.education-group-label p {
-  color: rgba(255, 255, 255, 0.38);
-  font-size: 0.875rem;
-  margin-top: 0.5rem;
-}
-
-.education-card {
-  background: rgba(255, 255, 255, 0.018);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 3px solid rgba(251, 191, 36, 0.42);
-  border-radius: 1rem;
-  padding: 1.25rem;
-  transition: border-color 180ms ease, background 180ms ease;
-}
-
-.education-card:hover {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.12);
-  border-left-color: rgba(251, 191, 36, 0.72);
-}
-
-.education-card-main {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.education-card h4 {
+.education-title {
   color: #fff;
   font-size: 1.0625rem;
   font-weight: 650;
   line-height: 1.35;
 }
 
-.education-period {
-  color: rgba(251, 191, 36, 0.82);
+.education-level {
+  color: #fcd34d;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-  line-height: 1.4;
+  font-size: 0.9rem;
+  margin-left: 0.35rem;
+}
+
+.education-period {
+  color: rgba(255, 255, 255, 0.55);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
 }
 
 .education-program {
   color: rgba(255, 255, 255, 0.64);
   font-size: 0.94rem;
-  margin-top: 0.25rem;
+  margin-top: 0.2rem;
 }
 
-.education-description,
-.education-note {
+.education-description {
   color: rgba(255, 255, 255, 0.52);
   font-size: 0.875rem;
   line-height: 1.65;
-  margin-top: 0.75rem;
+  margin-top: 0.6rem;
+  max-width: 42rem;
 }
 
-.education-note {
-  color: rgba(255, 255, 255, 0.46);
-  margin-top: 0.5rem;
-}
-
-.education-badges {
+.education-highlights {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
+.education-highlights a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.2);
+  text-underline-offset: 3px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+.education-highlights a:hover,
+.education-highlights a:focus-visible { color: #fcd34d; text-decoration-color: currentColor; }
 
-.education-badges > span,
-.education-badges > a {
-  color: rgba(255, 255, 255, 0.72);
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  font-size: 0.72rem;
+.education-subhead {
+  margin: 3rem 0 0.25rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
   font-weight: 600;
-  line-height: 1.3;
-  padding: 0.35rem 0.65rem;
-}
-
-.education-badges > a {
-  text-decoration: none;
-  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
-}
-
-.education-badges > a:hover,
-.education-badges > a:focus-visible {
-  color: rgba(251, 191, 36, 0.95);
-  background: rgba(251, 191, 36, 0.08);
-  border-color: rgba(251, 191, 36, 0.24);
 }
 
 @media (min-width: 768px) {
-  .education-group {
-    grid-template-columns: 14rem 1fr;
+  .education-list > .education-item {
+    grid-template-columns: 9rem 1fr;
     gap: 2rem;
-    align-items: start;
-  }
-
-  .education-group-label {
-    position: sticky;
-    top: 6rem;
-  }
-
-  .education-card {
-    padding: 1.35rem 1.5rem;
-  }
-
-  .education-card-main {
-    grid-template-columns: 7.5rem 1fr;
-    gap: 1.5rem;
-  }
-
-  .education-badges {
-    margin-left: 9rem;
   }
 }
 
@@ -272,7 +207,4 @@
   pointer-events: none;
   animation: particleDrift var(--dur, 6s) ease-in-out var(--d, 0s) infinite;
   will-change: transform;
-}
-.available-dot {
-  animation: availablePulse 2.5s ease-in-out infinite;
 }

@@ -158,3 +158,77 @@
 .cta-delay-2 { animation-delay: 0.15s; }
 .cta-delay-3 { animation-delay: 0.3s; }
 .cta-delay-4 { animation-delay: 0.45s; }
+
+/* Brillo que cruza el botón final cada tanto (solo mientras se ve) */
+.mv-shine { position: relative; overflow: hidden; }
+.mv-shine::before { content: ''; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); transform: translateX(-150%) skewX(-20deg); pointer-events: none; }
+@keyframes mvShine { 0%, 70% { transform: translateX(-150%) skewX(-20deg); } 100% { transform: translateX(350%) skewX(-20deg); } }
+.mv-shine.mv-running::before { animation: mvShine 4.5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-circle, .scroll-indicator, .glow-ring, .glow-halo, .icon-wrapper, .mv-shine::before { animation: none !important; }
+}
+
+/* === AUTODIAGNÓSTICO (components/consulting/Autodiagnostico.astro) === */
+.diag-step { color: rgba(255,255,255,.55); border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.diag-step:not(:disabled):hover { color: #fff; }
+.diag-step:disabled { cursor: default; color: rgba(255,255,255,.5); }
+.diag-step[aria-current="step"] { color: #fff; border-bottom-color: #EAB308; }
+.diag-step-num { font-family: ui-monospace, monospace; font-size: .75rem; color: rgba(255,255,255,.55); }
+.diag-step-num::before { content: '0'; }
+.diag-step[aria-current="step"] .diag-step-num { color: #EAB308; }
+.diag-panel { min-width: 0; }
+.diag-panel[hidden] { display: none; }
+.diag-panel:not([hidden]) { animation: diagIn .4s cubic-bezier(.2,.8,.2,1); }
+@keyframes diagIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.diag-legend { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 700; color: #fff; outline: none; }
+
+.diag-option { display: block; cursor: pointer; }
+/* Opciones como radio de texto, sin caja. */
+.diag-chip { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; padding: .5rem 0; color: rgba(255,255,255,.75); transition: color .2s; }
+.diag-chip::before { content: ''; flex-shrink: 0; width: 1rem; height: 1rem; border-radius: 9999px; border: 1.5px solid rgba(255,255,255,.35); transition: border-color .2s, box-shadow .2s, background .2s; }
+.diag-option:hover .diag-chip { color: #fff; }
+.diag-option:hover .diag-chip::before { border-color: rgba(255,255,255,.6); }
+.diag-option input:checked + .diag-chip { color: #fff; font-weight: 600; }
+.diag-option input:checked + .diag-chip::before { border-color: #EAB308; background: #EAB308; box-shadow: inset 0 0 0 3px #0d0d0d; }
+.diag-option input:focus-visible + .diag-chip { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+/* Preguntas y resultados como filas con separador, sin tarjetas. */
+.diag-question { position: relative; padding: 1.1rem 0 1.1rem 1.1rem; border-bottom: 1px solid rgba(255,255,255,.07); }
+.diag-question::before { content: ''; position: absolute; left: 0; top: 1rem; bottom: 1rem; width: 3px; border-radius: 3px; background: transparent; transition: background .25s; }
+.diag-question[data-answer="0"]::before { background: rgba(255,255,255,.25); }
+.diag-question[data-answer="1"]::before { background: rgba(234,179,8,.55); }
+.diag-question[data-answer="2"]::before { background: #EAB308; }
+.diag-scale { display: inline-grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: .25rem; gap: .25rem; border-radius: .875rem; border: 1px solid rgba(255,255,255,.1); background: rgba(0,0,0,.25); }
+.diag-scale-option { cursor: pointer; }
+.diag-scale-option span { display: block; min-width: 5.25rem; padding: .55rem .75rem; text-align: center; font-size: .875rem; border-radius: .625rem; color: rgba(255,255,255,.65); transition: background .2s, color .2s; }
+.diag-scale-option:hover span { color: #fff; background: rgba(255,255,255,.05); }
+.diag-scale-option input:checked + span { color: #0a0a0a; font-weight: 600; }
+.diag-scale-option input:checked + span[data-level="0"] { background: rgba(255,255,255,.85); }
+.diag-scale-option input:checked + span[data-level="1"] { background: rgba(234,179,8,.7); }
+.diag-scale-option input:checked + span[data-level="2"] { background: #EAB308; }
+.diag-scale-option input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (max-width: 767px) { .diag-scale { display: grid; } .diag-scale-option span { min-width: 0; } }
+
+.diag-input { width: 100%; border-radius: .75rem; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.03); padding: .75rem 1rem; color: #fff; }
+.diag-input:focus { border-color: rgba(234,179,8,.6); outline: none; box-shadow: 0 0 0 3px rgba(234,179,8,.15); }
+
+.diag-ring circle { fill: none; stroke-width: 10; }
+.diag-ring-track { stroke: rgba(255,255,255,.08); }
+.diag-ring-fill { stroke: #EAB308; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 60px 60px; transition: stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 0 6px rgba(234,179,8,.35)); }
+.diag-ring-value { fill: #fff; font-size: 30px; font-weight: 700; }
+.diag-ring-unit { fill: rgba(255,255,255,.55); font-size: 10px; }
+.diag-bar { height: .375rem; border-radius: 9999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.diag-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: rgba(255,255,255,.3); transition: width .6s cubic-bezier(.2,.8,.2,1), background .3s; }
+[data-area].is-top .diag-bar span, .diag-result-card .diag-bar span { background: #EAB308; }
+[data-area].is-top [data-area-label] { color: #fff; font-weight: 600; }
+.diag-result-card { padding: 1.1rem 0; border-top: 1px solid rgba(255,255,255,.08); animation: diagIn .5s cubic-bezier(.2,.8,.2,1) both; }
+.diag-result-card:nth-child(2) { animation-delay: .1s; }
+.diag-result-card:nth-child(3) { animation-delay: .2s; }
+.diag-action { position: relative; padding-left: 1.1rem; }
+.diag-action::before { content: ''; position: absolute; left: 0; top: .6em; width: .375rem; height: .375rem; border-radius: 9999px; background: #EAB308; }
+
+@media (prefers-reduced-motion: reduce) {
+  .diag-panel:not([hidden]), .diag-result-card { animation: none !important; }
+  .diag-ring-fill, .diag-bar span { transition: none !important; }
+}

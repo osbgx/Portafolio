@@ -1,4 +1,4 @@
-# Wireframe: Post / Detalle (`/blog/:slug`, `/projects/:slug`)
+# Wireframe: Post / Detalle (`/blog/:slug`, `/proyectos/:slug`)
 
 **Layout:** `PostLayout` · **Tema:** `home` (default)
 
@@ -29,5 +29,5 @@ Lectura cómoda de Markdown (blog o proyecto).
 
 ## Archivos
 - Blog: `src/pages/blog/[...slug].astro`
-- Proyecto: `src/pages/projects/[...slug].astro`
+- Proyecto: `src/pages/proyectos/[...slug].astro`
 - Layout: `src/layouts/PostLayout.astro`

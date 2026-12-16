@@ -7,6 +7,7 @@ type: "empleado"
 date: 2024-05-01
 tags: ["Power Apps", "SharePoint", "Power BI", "Aplicaciones Internas", "Automatización", "Experiencia de Usuario"]
 pages: ["movil", "consultoria"]
+featuredIn: ["movil"]
 featured: true
 images:
   - label: "Página principal"

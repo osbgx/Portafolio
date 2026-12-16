@@ -7,7 +7,7 @@ type: "empleado"
 date: 2026-02-01
 featured: false
 hidden: true
-tags: ["Contabilidad", "Finanzas", "SSRS", "SQL Server", "Automatización", "Data Quality"]
+tags: ["Contabilidad", "Finanzas", "SSRS", "SQL Server", "Automatización", "Calidad de Datos"]
 pages: ["data"]
 ---
 

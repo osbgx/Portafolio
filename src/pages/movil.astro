@@ -1,0 +1,429 @@
+---
+import MobileLayout from '../layouts/MobileLayout.astro';
+import SectionTitle from '../components/global/SectionTitle.astro';
+import ProjectCard from '../components/global/ProjectCard.astro';
+import { Icon } from 'astro-icon/components';
+import { getCollection } from 'astro:content';
+import { withBase } from '../utils/paths';
+import { iconColors, toolkit, capabilities, capabilityAccents, platforms, workflow } from '../data/mobile';
+import CardGlow from '../components/global/CardGlow.astro';
+import PhoneFrame from '../components/mobile/PhoneFrame.astro';
+import '../styles/mobile.css';
+
+const allProjects = (await getCollection('projects')).map((p) => ({ ...p.data, id: p.id }));
+const mobileProjects = allProjects.filter((p) => (p.pages ?? []).includes('movil'));
+const sortedProjects = [...mobileProjects].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+const featuredProject = sortedProjects[0];
+const secondaryMobileProjects = allProjects
+  .filter((p) => (p.featuredIn ?? []).includes('movil'))
+  .filter((p) => p.id !== featuredProject?.id)
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+import TagLinks from '../components/global/TagLinks.astro';
+import { thumbSrcset, FEATURED_SIZES } from '../utils/images';
+---
+
+<MobileLayout title="Desarrollo Móvil" description="Apps para tu negocio: herramientas internas, paneles de gestión y soluciones a medida con Supabase, Budibase, Kotlin y React Native.">
+  <!-- Hero -->
+  <script is:inline data-astro-rerun>document.documentElement.classList.add('mv-js');</script>
+  <section data-mv-hero class="min-h-[80vh] sm:min-h-screen relative overflow-hidden flex items-center justify-center bg-dark-surface">
+    <div class="absolute inset-0 bg-gradient-to-br from-purple-500/[0.04] via-transparent to-teal-500/[0.03] pointer-events-none"></div>
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-400/20 to-transparent"></div>
+    <div class="absolute top-32 -left-24 w-64 h-64 sm:w-80 sm:h-80 bg-purple-500/[0.05] rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute bottom-20 -right-24 w-64 h-64 sm:w-80 sm:h-80 bg-teal-400/[0.05] rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-500/[0.02] rounded-full blur-[120px] pointer-events-none lg:hidden"></div>
+
+    <!-- Floating dots -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="hero-dot" style="top:15%;left:10%;width:2px;height:2px;--d:0s;--dur:4s"></div>
+      <div class="hero-dot" style="top:25%;left:75%;width:3px;height:3px;--d:1s;--dur:5s"></div>
+      <div class="hero-dot" style="top:50%;left:20%;width:2px;height:2px;--d:0.5s;--dur:6s"></div>
+      <div class="hero-dot" style="top:65%;left:80%;width:1.5px;height:1.5px;--d:2s;--dur:4.5s"></div>
+      <div class="hero-dot" style="top:80%;left:35%;width:2px;height:2px;--d:1.5s;--dur:5.5s"></div>
+      <div class="hero-dot" style="top:35%;left:55%;width:2.5px;height:2.5px;--d:3s;--dur:7s"></div>
+    </div>
+
+    <!-- Decorative phone watermark (mobile) -->
+    <div class="absolute right-0 bottom-0 w-48 h-48 sm:w-64 sm:h-64 opacity-[0.02] lg:hidden pointer-events-none overflow-hidden">
+      <Icon name="heroicons:device-phone-mobile" class="w-full h-full text-white" />
+    </div>
+    <div class="absolute left-0 top-0 w-40 h-40 sm:w-56 sm:h-56 opacity-[0.015] lg:hidden pointer-events-none overflow-hidden rotate-12 -translate-x-12 -translate-y-12">
+      <Icon name="heroicons:square-2-stack" class="w-full h-full text-white" />
+    </div>
+
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-8">
+      <div class="flex flex-col lg:flex-row items-center lg:justify-between gap-8 sm:gap-10 lg:gap-16">
+        <div class="w-full max-w-xl text-center lg:text-left py-8 sm:py-14 lg:py-20 space-y-5 sm:space-y-6 lg:space-y-8">
+          <div style="--d:0" class="mv-hero-item inline-flex items-center gap-0 rounded-full bg-white/[0.03] border border-white/10 text-xs sm:text-sm mx-auto lg:mx-0">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 text-purple-300">
+              <Icon name="heroicons:device-phone-mobile" size={14} />
+              Nativo
+            </span>
+            <span class="w-px h-4 bg-purple-400/20"></span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 text-teal-300">
+              <Icon name="heroicons:square-2-stack" size={14} />
+              Multiplataforma
+            </span>
+          </div>
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.1] text-center lg:text-left">
+            <span class="block mv-hero-slide" style="--d:1">De la <span class="text-purple-300">idea</span></span>
+            <span class="block mv-hero-slide" style="--d:2">a la <span class="text-purple-300">store</span></span>
+          </h1>
+          <p style="--d:4" class="mv-hero-item text-base md:text-lg lg:text-xl text-white/60 max-w-xl leading-relaxed">
+            Apps para tu negocio: herramientas internas, paneles de gestión y soluciones a la medida. Desde low-code hasta nativo, según lo que necesites.
+          </p>
+          <div style="--d:5" class="mv-hero-item flex flex-wrap gap-3 md:gap-4 justify-center lg:justify-start">
+            <a href="#proyectos" class="group inline-flex items-center gap-2 bg-purple-300 text-carbon font-semibold px-6 py-3 md:px-7 md:py-3 text-sm md:text-base rounded-xl hover:bg-purple-200 transition" data-umami-event="mobile_hero_projects_cta">
+              <span>Ver proyectos</span>
+            </a>
+            <a href="#capacidades" class="inline-flex items-center gap-2 border border-white/15 text-white/50 px-6 py-3 md:px-7 md:py-3 text-sm md:text-base rounded-2xl hover:border-teal-400/40 hover:text-teal-300 transition" data-umami-event="mobile_hero_capabilities_cta">
+              <Icon name="heroicons:sparkles" size={16} />
+              Capacidades
+            </a>
+          </div>
+        </div>
+
+        <div style="--d:3" class="mv-hero-item hidden lg:flex items-center justify-center shrink-0 lg:mr-6 xl:mr-20">
+          <div class="relative animate-float w-[320px]">
+            <PhoneFrame class="group">
+              <div class="absolute inset-0" aria-hidden="true">
+                <!-- Pantalla 1: gestión de un comercio -->
+                <div class="absolute inset-0 flex flex-col transition duration-500 group-hover:opacity-0 group-hover:-translate-x-4">
+                  <div class="flex items-center justify-between px-5 pt-1">
+                    <span><span class="block text-[10px] text-white/55">Martes 9 de dic.</span><span class="block text-[16px] font-bold text-white leading-tight">Café de la esquina</span></span>
+                    <span class="relative w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center"><Icon name="heroicons:bell" size={16} class="text-white/70" /><span class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-pink-400"></span></span>
+                  </div>
+                  <div class="mx-3 mt-3 rounded-3xl bg-purple-800 p-4">
+                    <div class="flex items-start justify-between">
+                      <span><span class="block text-[11px] text-white/80">Ventas de hoy</span><span class="block text-[24px] font-bold text-white tracking-tight leading-tight">Gs. 1.840.000</span></span>
+                      <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-semibold text-white">+12 %</span>
+                    </div>
+                    <div class="mt-3 h-12 flex items-end gap-1.5"><span class="flex-1 h-full flex flex-col justify-end"><span class="w-full rounded-[4px] bg-white/35" style="height:30%"></span></span><span class="flex-1 h-full flex flex-col justify-end"><span class="w-full rounded-[4px] bg-white/35" style="height:42%"></span></span><span class="flex-1 h-full flex flex-col justify-end"><span class="w-full rounded-[4px] bg-white/35" style="height:55%"></span></span><span class="flex-1 h-full flex flex-col justify-end"><span class="w-full rounded-[4px] bg-white/35" style="height:48%"></span></span><span class="flex-1 h-full flex flex-col justify-end"><span class="w-full rounded-[4px] bg-white/35" style="height:78%"></span></span><span class="flex-1 h-full flex flex-col justify-end"><span class="w-full rounded-[4px] bg-white/35" style="height:64%"></span></span><span class="flex-1 h-full flex flex-col justify-end"><span class="w-full rounded-[4px] bg-white" style="height:88%"></span></span></div>
+                    <div class="flex justify-between mt-1 text-[9px] text-white/70"><span>8:00</span><span>12:00</span><span>ahora</span></div>
+                  </div>
+                  <div class="flex items-baseline justify-between px-5 mt-4">
+                    <span class="text-[13px] font-semibold text-white">Pedidos</span>
+                    <span class="text-[11px] text-purple-300">Ver todos</span>
+                  </div>
+                  <ul class="mx-3 mt-1.5 rounded-2xl bg-white/[0.04] divide-y divide-white/[0.06]">
+                    <li class="flex items-center gap-3 px-3.5 py-2.5"><span class="w-9 h-9 rounded-xl bg-purple-500/20 flex items-center justify-center text-[11px] font-bold text-purple-300">126</span><span class="flex-1 min-w-0"><span class="block text-[12px] font-semibold text-white">2 cafés con leche</span><span class="block text-[10px] text-white/55">Mesa 4</span></span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/15 text-amber-300">Preparando</span></li>
+                    <li class="flex items-center gap-3 px-3.5 py-2.5"><span class="w-9 h-9 rounded-xl bg-pink-500/20 flex items-center justify-center text-[11px] font-bold text-pink-300">127</span><span class="flex-1 min-w-0"><span class="block text-[12px] font-semibold text-white">Tostado y jugo</span><span class="block text-[10px] text-white/55">Para llevar</span></span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/15 text-amber-300">Preparando</span></li>
+                    <li class="flex items-center gap-3 px-3.5 py-2.5"><span class="w-9 h-9 rounded-xl bg-teal-500/20 flex items-center justify-center text-[11px] font-bold text-teal-300">128</span><span class="flex-1 min-w-0"><span class="block text-[12px] font-semibold text-white">Medialunas y café</span><span class="block text-[10px] text-white/55">Mesa 2</span></span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-400/15 text-teal-300">Listo</span></li>
+                  </ul>
+                  <div class="mx-3 mt-3 rounded-2xl bg-amber-400/10 border border-amber-400/25 px-3.5 py-2.5 flex items-center gap-3">
+                    <Icon name="heroicons:bell" size={16} class="text-amber-300 shrink-0" />
+                    <span class="text-[11px] text-white/80"><span class="font-semibold text-amber-200">Stock bajo:</span> quedan 2 L de leche</span>
+                  </div>
+                  <div class="mt-auto grid grid-cols-4 px-4 pt-2.5 border-t border-white/10 bg-white/[0.02]"><span class="flex flex-col items-center gap-0.5 text-purple-300"><Icon name="heroicons:home" size={20} /><span class="text-[10px]">Inicio</span></span><span class="flex flex-col items-center gap-0.5 text-white/45"><Icon name="heroicons:clipboard-document-list" size={20} /><span class="text-[10px]">Pedidos</span></span><span class="flex flex-col items-center gap-0.5 text-white/45"><Icon name="heroicons:circle-stack" size={20} /><span class="text-[10px]">Stock</span></span><span class="flex flex-col items-center gap-0.5 text-white/45"><Icon name="heroicons:chart-bar" size={20} /><span class="text-[10px]">Ventas</span></span></div>
+                </div>
+                <!-- Pantalla 2: pedido listo (al pasar el mouse) -->
+                <div class="absolute inset-0 flex flex-col items-center opacity-0 translate-x-4 transition duration-500 group-hover:opacity-100 group-hover:translate-x-0 bg-[radial-gradient(ellipse_at_top,rgba(20,184,166,0.28),transparent_60%)]">
+                  <span class="mt-14 w-20 h-20 rounded-full bg-teal-500 flex items-center justify-center"><Icon name="heroicons:check-circle" size={44} class="text-white" /></span>
+                  <p class="mt-5 text-xl font-bold text-white">Pedido #128 listo</p>
+                  <p class="mt-1 text-[12px] text-white/55">Avisamos a la mesa 2</p>
+                  <div class="w-[calc(100%-2rem)] mt-8 rounded-2xl bg-white/[0.05] border border-white/10 divide-y divide-white/10 text-[12px]">
+                    {[['Medialunas x3', 'Gs. 15.000'], ['Café con leche', 'Gs. 12.000'], ['Total', 'Gs. 27.000']].map(([l, v], k) => (
+                      <div class={`flex justify-between px-4 py-2.5 ${k === 2 ? 'font-semibold text-white' : ''}`}><span class={k === 2 ? '' : 'text-white/60'}>{l}</span><span class="text-white">{v}</span></div>
+                    ))}
+                  </div>
+                  <div class="mt-auto w-full px-4 pb-2 grid grid-cols-2 gap-2">
+                    <span class="py-3 rounded-2xl bg-white/10 border border-white/15 text-center text-sm font-semibold text-white">Imprimir</span>
+                    <span class="py-3 rounded-2xl bg-purple-300 text-center text-sm font-semibold text-carbon">Entregado</span>
+                  </div>
+                </div>
+              </div>
+            </PhoneFrame>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Projects -->
+  <section id="proyectos" class="py-24 md:py-32 bg-white/[0.01] border-y border-white/5 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-purple-500/[0.01] via-transparent to-teal-500/[0.01] pointer-events-none"></div>
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-400/20 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-24 lg:h-32 bg-gradient-to-t from-dark-surface to-transparent pointer-events-none"></div>
+    <div class="container-section">
+      <div class="relative">
+        <div class="absolute -top-20 -left-20 w-72 h-72 bg-purple-500/[0.03] rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-white">Apps en uso</h2>
+            <p class="text-white/60 mt-3 max-w-lg">Aplicaciones móviles que he construido.</p>
+          </div>
+          <a href={withBase('/proyectos')} class="text-sm text-white/50 hover:text-white transition-colors flex items-center gap-1 shrink-0" data-umami-event="mobile_projects_header_view_all">
+            Ver todos
+          </a>
+        </div>
+      </div>
+
+      {featuredProject && (
+        <div class="mt-12 space-y-6">
+          <article data-mv class="featured-card group block p-8 rounded-3xl bg-white/[0.02] border border-white/5 hover:border-purple-400/30 transition relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-purple-500/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+            <CardGlow />
+            <div class="relative z-10 flex flex-col md:flex-row gap-8 items-start">
+              <div class="w-full md:w-1/2 aspect-video rounded-2xl bg-white/[0.03] border border-white/5 flex items-center justify-center overflow-hidden">
+                {featuredProject.images?.[0] ? (
+                  featuredProject.images[0].src ? (
+                    <img src={withBase(featuredProject.images[0].src)} srcset={thumbSrcset(featuredProject.images[0].src)} sizes={FEATURED_SIZES} alt={featuredProject.images[0].label} width="1672" height="940" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+                  ) : (
+                    <div class="text-center">
+                      <div class="w-14 h-14 mx-auto rounded-xl flex items-center justify-center" style={`background: ${featuredProject.images[0].color}15; border: 1px solid ${featuredProject.images[0].color}20`}>
+                        <Icon name="heroicons:photo" class="w-7 h-7" style={`color: ${featuredProject.images[0].color}`} />
+                      </div>
+                      <p class="text-xs text-white/50 mt-2 font-medium">{featuredProject.images[0].label}</p>
+                    </div>
+                  )
+                ) : (
+                  <Icon name="heroicons:device-phone-mobile" class="w-10 h-10 text-white/10" />
+                )}
+              </div>
+              <div class="w-full md:w-1/2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-400/20 text-xs text-purple-300 mb-4">
+                  <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                  Proyecto destacado
+                </div>
+                <span class="text-xs font-semibold tracking-widest text-purple-400/60 uppercase">{featuredProject.category}</span>
+                {featuredProject.client && <p class="text-xs text-white/55 mt-1">{featuredProject.client}</p>}
+                <h3 class="text-2xl font-bold text-white group-hover:text-purple-300 transition-colors mt-2 mb-3"><a href={withBase(`/proyectos/${featuredProject.id}`)} class="stretched-link" data-umami-event="mobile_latest_project_click" data-umami-event-project={featuredProject.id}>{featuredProject.title}</a></h3>
+                <p class="text-white/50 text-sm leading-relaxed">{featuredProject.description}</p>
+                <TagLinks tags={featuredProject.tags ?? []} max={5} class="mt-5" from="featured" />
+                <div class="flex items-center gap-2 mt-6 text-sm text-purple-300 group-hover:gap-3 transition-all">
+                  <span>Ver proyecto</span>
+                  <Icon name="heroicons:arrow-right" class="w-4 h-4" />
+                </div>
+              </div>
+            </div>
+          </article>
+          {secondaryMobileProjects.length > 0 && (
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5" data-mv-stagger>
+              {secondaryMobileProjects.map((p) => <ProjectCard project={p} accent="purple" />)}
+            </div>
+          )}
+          {sortedProjects.length > 1 + secondaryMobileProjects.length && (
+            <div class="text-center mt-6">
+              <a href={withBase('/proyectos')} class="inline-flex items-center gap-2 border border-white/15 text-white/60 px-7 py-3 rounded-xl text-sm hover:border-purple-400/40 hover:text-purple-300 transition" data-umami-event="mobile_view_more_projects">
+                Ver más proyectos
+              </a>
+            </div>
+          )}
+        </div>
+      )}
+      {!featuredProject && (
+        <div class="flex flex-col items-center justify-center mt-16 py-20 border border-white/5 rounded-3xl bg-white/[0.01]">
+          <div class="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/5 flex items-center justify-center mb-5">
+            <Icon name="heroicons:device-phone-mobile" size={32} class="text-white/10" />
+          </div>
+          <p class="text-white/55 text-sm">Próximamente proyectos móviles</p>
+          <p class="text-white/15 text-xs mt-1">Estoy trabajando en algo nuevo ✨</p>
+        </div>
+      )}
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-12 pt-6 border-t border-purple-500/10">
+        <p class="text-sm text-white/55 font-mono text-center sm:text-left">¿Tenés un proyecto mobile en mente?</p>
+        <a href={withBase('/contacto?motivo=app')} class="group inline-flex items-center gap-2 border border-white/15 text-white/80 hover:text-white hover:border-purple-300/60 text-sm font-medium px-5 py-2 rounded-xl transition" data-umami-event="mobile_projects_contact_cta">
+          Conversemos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platforms -->
+  <section class="py-20 md:py-32 bg-dark-surface relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-purple-500/[0.01] via-transparent to-teal-500/[0.01] pointer-events-none"></div>
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-teal-400/20 to-transparent"></div>
+    <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-white/[0.005] to-transparent pointer-events-none"></div>
+    <div class="container-section">
+      <SectionTitle title="Plataformas" description="Nativo cuando importa, compartido cuando suma." />
+      <div data-mv class="mt-16 rounded-3xl border border-white/[0.08] bg-white/[0.02] overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.07]" data-mv-stagger>
+          {platforms.map((p) => (
+            <div class="p-7 md:p-8">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0">
+                  <Icon name={p.icon} size={20} class={p.iconColor} />
+                </span>
+                <h3 class="text-lg font-semibold text-white">{p.name}</h3>
+              </div>
+              <p class="mt-4 text-sm text-white/60 leading-relaxed">{p.desc}</p>
+              <p class="mt-4 font-mono text-xs leading-relaxed text-white/50">{p.features.join(' · ')}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section id="capacidades" class="py-24 md:py-32 bg-white/[0.01] border-y border-white/5 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-teal-500/[0.01] via-transparent to-pink-500/[0.01] pointer-events-none"></div>
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-pink-400/20 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-24 lg:h-32 bg-gradient-to-t from-dark-surface to-transparent pointer-events-none"></div>
+    <div class="container-section">
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[1fr_1fr] gap-x-16 gap-y-10 lg:gap-y-0" data-cap-app>
+        <div class="lg:self-end">
+          <SectionTitle title="Capacidades" description="De la idea a la app en producción." centered={false} />
+        </div>
+          <div data-mv style="--i:2" class="relative min-h-[11rem] order-3 lg:order-none lg:col-start-1 lg:row-start-2 lg:self-start" aria-live="polite">
+            {capabilities.map((c, i) => {
+              const a = capabilityAccents[c.accent];
+              return (
+                <div role="tabpanel" id={`cap-panel-${i}`} aria-labelledby={`cap-tab-${i}`} hidden={i !== 0} class="cap-panel" data-cap-panel>
+                  <div class="flex items-center gap-4">
+                    <span class={`shrink-0 w-12 h-12 rounded-2xl border ${a.iconBg} flex items-center justify-center`}>
+                      <Icon name={c.icon} size={24} class={a.iconColor} />
+                    </span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-white">{c.title}</h3>
+                  </div>
+                  <p class="text-lg text-white/60 leading-relaxed mt-5 max-w-md">{c.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        <PhoneFrame label="Capacidades" class="lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          <div data-mv-stagger role="tablist" aria-label="Capacidades" aria-orientation="vertical" class="mx-3 mb-2 rounded-2xl bg-white/[0.04] divide-y divide-white/[0.06] overflow-hidden">
+            {capabilities.map((c, i) => {
+              const a = capabilityAccents[c.accent];
+              return (
+                <button type="button" role="tab" id={`cap-tab-${i}`} aria-controls={`cap-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="cap-tab w-full flex items-center gap-3 px-3.5 py-3.5 text-left transition-colors hover:bg-white/[0.04]" data-cap-tab>
+                  <span class={`shrink-0 w-8 h-8 rounded-[9px] border ${a.iconBg} flex items-center justify-center`}>
+                    <Icon name={c.icon} size={16} class={a.iconColor} />
+                  </span>
+                  <span class="flex-1 min-w-0 text-[15px] font-semibold text-white">{c.title}</span>
+                  <Icon name="heroicons:chevron-right" size={14} class="cap-chevron shrink-0 text-white/35 transition-transform" aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+        </PhoneFrame>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toolkit -->
+  <section class="py-24 md:py-32 bg-dark-surface relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-pink-500/[0.01] via-transparent to-purple-500/[0.01] pointer-events-none"></div>
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-400/20 to-transparent"></div>
+    <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-white/[0.005] to-transparent pointer-events-none"></div>
+    <div class="container-section">
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 lg:gap-16 items-center">
+        <div class="lg:order-2">
+          <SectionTitle title="Toolkit móvil" description="Tecnologías con las que construyo apps." centered={false} />
+        </div>
+        <PhoneFrame class="lg:order-1">
+          <div class="h-full flex flex-col bg-[radial-gradient(ellipse_at_top,rgba(168,85,247,0.18),transparent_60%),radial-gradient(ellipse_at_bottom,rgba(20,184,166,0.14),transparent_60%)]">
+            <ul class="grid grid-cols-4 gap-x-2 gap-y-5 px-5 pt-6 content-start" data-mv-stagger>
+              {toolkit.slice(0, -4).map((t) => (
+                <li class="group flex flex-col items-center gap-1.5 text-center">
+                <span class="w-14 h-14 rounded-[16px] bg-white/[0.07] border border-white/10 flex items-center justify-center shadow-lg shadow-black/30 group-hover:-translate-y-0.5 transition-transform">
+                  <Icon name={t.icon} size={26} class={iconColors[t.icon] || 'text-white/60'} />
+                </span>
+                <span class="text-[10px] leading-tight text-white/75 max-w-[4.5rem]">{t.name}</span>
+              </li>
+              ))}
+            </ul>
+            <div class="mt-auto">
+              <div class="flex justify-center gap-1.5 pb-3" aria-hidden="true">
+                <span class="w-1.5 h-1.5 rounded-full bg-white/80"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+              </div>
+              <ul class="mx-3 mb-1 grid grid-cols-4 gap-x-2 px-2 pt-3 pb-2.5 rounded-[1.6rem] bg-white/[0.08] border border-white/10 backdrop-blur">
+                {toolkit.slice(-4).map((t) => (
+                  <li class="group flex flex-col items-center gap-1.5 text-center">
+                <span class="w-14 h-14 rounded-[16px] bg-white/[0.07] border border-white/10 flex items-center justify-center shadow-lg shadow-black/30 group-hover:-translate-y-0.5 transition-transform">
+                  <Icon name={t.icon} size={26} class={iconColors[t.icon] || 'text-white/60'} />
+                </span>
+                <span class="text-[10px] leading-tight text-white/75 max-w-[4.5rem]">{t.name}</span>
+              </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </PhoneFrame>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section class="py-24 md:py-32 bg-white/[0.01] border-y border-white/5 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-teal-500/[0.01] via-transparent to-purple-500/[0.01] pointer-events-none"></div>
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-teal-400/20 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-24 lg:h-32 bg-gradient-to-t from-dark-surface to-transparent pointer-events-none"></div>
+    <div class="container-section">
+      <SectionTitle title="Cómo lo hago" description="De la idea a la tienda de aplicaciones." />
+      <ol class="relative mt-16 grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-6" data-mv-stagger>
+        <div data-mv-grow class="md:hidden absolute top-5 bottom-5 left-[1.2rem] w-[3px] rounded-full bg-purple-400/50" aria-hidden="true"></div>
+        <div data-mv-grow="x" class="hidden md:block absolute top-5 left-5 right-5 h-[3px] rounded-full bg-purple-400/50" aria-hidden="true"></div>
+        {workflow.map((w) => (
+          <li class="relative pl-14 md:pl-0">
+            <span class="absolute md:relative left-0 top-0 z-10 flex w-10 h-10 rounded-full bg-dark-surface border-2 border-purple-400 items-center justify-center">
+              <Icon name={w.icon} size={18} class="text-purple-300" />
+            </span>
+            <h3 class="md:mt-5 pt-2 md:pt-0 font-semibold text-white">{w.label}</h3>
+            <p class="mt-1.5 text-sm text-white/60 leading-relaxed">{w.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 md:py-40 bg-dark-surface relative overflow-hidden border-t border-white/5">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-purple-500/[0.02] to-teal-500/[0.02] pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-500/[0.03] rounded-full blur-[150px] pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-teal-400/[0.02] rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-400/30 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-teal-400/20 to-transparent"></div>
+    <div class="relative z-10 max-w-3xl mx-auto px-6 md:px-8 text-center">
+      <div data-mv class="mb-6 sm:mb-8">
+        <div data-mv-loop class="mv-notif relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mx-auto">
+          <Icon name="heroicons:device-phone-mobile" size={24} class="text-purple-300 sm:w-7 sm:h-7" />
+        </div>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-6xl font-bold mb-5 sm:mb-6 leading-tight">
+        <span class="text-white">¿Tenés una idea para una app?</span>
+      </h2>
+      <p class="text-sm sm:text-base md:text-lg text-white/50 max-w-xl mx-auto leading-relaxed mb-8 sm:mb-10">
+        Puede ser una herramienta interna para tu equipo o una app para tus clientes. Contame qué tiene que resolver.
+      </p>
+      <div data-mv style="--i:2">
+        <a href={withBase('/contacto?motivo=app')} class="group inline-flex items-center gap-2 bg-purple-300 text-carbon font-semibold px-7 py-3 sm:px-9 sm:py-4 text-sm sm:text-base rounded-xl hover:bg-purple-200 transition" data-umami-event="mobile_final_contact_cta">
+          <span>Contáctame</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+<script>
+  function initCapApp() {
+    document.querySelectorAll<HTMLElement>('[data-cap-app]').forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-cap-tab]'));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-cap-panel]'));
+      const select = (idx: number, focus = false) => {
+        tabs.forEach((t, k) => {
+          const on = k === idx;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          panels[k].hidden = !on;
+        });
+        if (focus) tabs[idx].focus();
+      };
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => select(idx));
+        tab.addEventListener('keydown', (e) => {
+          const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+          if (e.key in keys) { e.preventDefault(); select((idx + keys[e.key] + tabs.length) % tabs.length, true); }
+          if (e.key === 'Home') { e.preventDefault(); select(0, true); }
+          if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
+        });
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', initCapApp);
+</script>
+<script>
+  import { initMotion } from '../utils/motion';
+  document.addEventListener('astro:page-load', initMotion);
+</script>
+</MobileLayout>

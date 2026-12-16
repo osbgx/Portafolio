@@ -26,12 +26,12 @@ Definidos en `src/data/themes.ts`:
 
 | `theme` | Páginas típicas |
 |---|---|
-| `home` | `/`, `/blog`, `/projects`, `/contact` |
+| `home` | `/`, `/blog`, `/proyectos`, `/contacto` |
 | `data` | `/data` |
-| `consulting` | `/consulting` |
+| `consulting` | `/consultoria` |
 | `web` | `/web` |
-| `mobile` | `/mobile` |
-| `about` | `/about` |
+| `mobile` | `/movil` |
+| `about` | `/sobre-mi` |
 | `default` | Fallback |
 
 Cada layout temático envuelve `BaseLayout` y pasa `theme` + metadatos (`title`, `description`).

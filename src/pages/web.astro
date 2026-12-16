@@ -1,6 +1,7 @@
 ---
 import WebLayout from '../layouts/WebLayout.astro';
 import ProjectCard from '../components/global/ProjectCard.astro';
+import Cotizador from '../components/web/Cotizador.astro';
 import { Icon } from 'astro-icon/components';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { withBase } from '../utils/paths';
@@ -16,117 +17,104 @@ const secondaryWebProjects = allProjects
   .filter((p: { id: string }) => p.id !== latestWebProject?.id)
   .sort((a: { date: Date }, b: { date: Date }) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-const codeSnippet = `<span class="text-white/20">1 </span><span class="text-purple-light">import</span><span class="text-white/50"> </span><span class="text-hylian/80">Motion</span><span class="text-white/50"> </span><span class="text-purple-light">from</span><span class="text-white/50"> </span><span class="text-amber-300/70">'framer-motion'</span><span class="text-white/20">;</span>
-<span class="text-white/20">2 </span><span class="text-purple-light">import</span><span class="text-white/50"> </span><span class="text-hylian/80">{ Hero }</span><span class="text-white/50"> </span><span class="text-purple-light">from</span><span class="text-white/50"> </span><span class="text-amber-300/70">'@/components'</span><span class="text-white/20">;</span>
-<span class="text-white/20">3 </span>
-<span class="text-white/20">4 </span><span class="text-purple-light">const</span><span class="text-white/50"> </span><span class="text-hylian/80">features</span><span class="text-white/50"> = [</span>
-<span class="text-white/20">5 </span><span class="text-white/50">  { </span><span class="text-purple-light">title</span><span class="text-white/50">: </span><span class="text-amber-300/70">'Rápido'</span><span class="text-white/50">, </span><span class="text-purple-light">icon</span><span class="text-white/50">: </span><span class="text-amber-300/70">'⚡'</span><span class="text-white/50"> },</span>
-<span class="text-white/20">6 </span><span class="text-white/50">  { </span><span class="text-purple-light">title</span><span class="text-white/50">: </span><span class="text-amber-300/70">'Responsive'</span><span class="text-white/50">, </span><span class="text-purple-light">icon</span><span class="text-white/50">: </span><span class="text-amber-300/70">'📱'</span><span class="text-white/50"> },</span>
-<span class="text-white/20">7 </span><span class="text-white/50">  { </span><span class="text-purple-light">title</span><span class="text-white/50">: </span><span class="text-amber-300/70">'Moderno'</span><span class="text-white/50">, </span><span class="text-purple-light">icon</span><span class="text-white/50">: </span><span class="text-amber-300/70">'✨'</span><span class="text-white/50"> },</span>
-<span class="text-white/20">8 </span><span class="text-white/50">];</span>
-<span class="text-white/20">9 </span>
-<span class="text-white/20">10 </span><span class="text-purple-light">export</span><span class="text-white/50"> </span><span class="text-purple-light">default</span><span class="text-white/50"> </span><span class="text-hylian/80">function</span><span class="text-white/50"> </span><span class="text-hylian">Page</span><span class="text-white/50">() {</span>
-<span class="text-white/20">11 </span><span class="text-white/50">  </span><span class="text-purple-light">return</span><span class="text-white/50"> </span><span class="text-hylian/80">{'<'}Hero</span><span class="text-white/50"> </span><span class="text-purple-light">data</span><span class="text-white/50">=</span><span class="text-hylian/80">{'{'}features{'}'}</span><span class="text-hylian/80"> {'/'}{'>'}</span><span class="text-white/20">;</span>
-<span class="text-white/20">12 </span><span class="text-white/50">}</span>`;
+// Herramientas en verde: las que figuran en los tags de algún sitio publicado de esta página
+// (proyecto con pages: ["web"] y sin hidden). Se calcula en cada build, así que al subir un
+// proyecto con el tag "Python" (o "Docker", "React"...) esa herramienta pasa a verde sola.
+// Se comparan sin mayúsculas, espacios ni ".js" final: "Vue" = "Vue.js", "Nuxt.js" = "Nuxt".
+const toolKey = (name: string) => name.toLowerCase().replace(/\.js$/, '').replace(/\s+/g, '');
+const siteTags = new Set(
+  webProjects.filter((p: any) => !p.hidden).flatMap((p: any) => (p.tags ?? []).map(toolKey))
+);
+const usedInSites = (name: string) => siteTags.has(toolKey(name));
+
+// Sitios reales para la ventana del hero: los proyectos web con dominio publicado y captura.
+const heroSites = sortedWebProjects
+  .filter((p: any) => !p.hidden && p.url && p.images?.[0]?.src)
+  .map((p: any) => {
+    const u = new URL(p.url);
+    return { id: p.id, name: p.client ?? p.title, url: p.url, host: (u.hostname + u.pathname).replace(/\/$/, ''), img: p.images[0].src, alt: p.images[0].label };
+  });
+import TagLinks from '../components/global/TagLinks.astro';
+import { thumbSrcset, FEATURED_SIZES } from '../utils/images';
 ---
 
-<WebLayout title="Desarrollo Web" description="Interfaces modernas, rápidas y con personalidad">
-  <section class="min-h-[90vh] relative overflow-hidden flex items-center bg-web-bg">
+<WebLayout title="Desarrollo Web" description="Sitios institucionales y landing pages en Astro, con SEO, accesibilidad y publicación automática.">
+  <script is:inline data-astro-rerun>document.documentElement.classList.add('mv-js');</script>
+  <section class="min-h-[90vh] relative overflow-hidden flex items-center bg-web-bg" data-mv-hero>
     <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-hylian/20 to-transparent"></div>
+    <div class="mv-orb mv-orb-a" data-mv-loop aria-hidden="true"></div>
+    <div class="mv-orb mv-orb-b" data-mv-loop aria-hidden="true"></div>
 
     <div class="container-section pt-16 pb-24 w-full">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div class="space-y-8">
-          <div class="inline-flex items-center gap-0 rounded-full bg-gradient-to-r from-hylian/10 to-pink-500/10 border border-hylian/20 text-sm">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 text-hylian">
-              <Icon name="heroicons:code-bracket" size={14} />
-              Frontend
-            </span>
-            <span class="w-px h-4 bg-hylian/20"></span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 text-pink-400">
-              <Icon name="heroicons:paint-brush" size={14} />
-              UX
-            </span>
-          </div>
-          <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight">
+          <p class="mv-hero-item font-mono text-sm tracking-wide" style="--d:0">
+            <span class="text-hylian">Frontend</span><span class="text-white/30" aria-hidden="true"> · </span><span class="text-pink-400">UX</span>
+          </p>
+          <h1 class="mv-hero-title text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight" style="--d:1">
             <span class="text-white">Creo</span>
             <span class="bg-gradient-to-r from-hylian via-cyan-400 to-pink-400 bg-clip-text text-transparent"> experiencias web</span>
             <span class="text-white"> únicas</span>
           </h1>
-          <p class="text-lg md:text-xl text-white/50 max-w-xl leading-relaxed">
+          <p class="mv-hero-item text-lg md:text-xl text-white/50 max-w-xl leading-relaxed" style="--d:4">
             Funcionan, se ven bien y se sienten vivas. Todo lo que necesitás para tener presencia web con personalidad.
           </p>
-          <div class="flex flex-wrap gap-4">
+          <div class="mv-hero-item flex flex-wrap gap-4" style="--d:5">
             <a href="#proyectos" class="group inline-flex items-center gap-2 bg-gradient-to-r from-hylian to-cyan-500 text-carbon font-semibold px-7 py-3 rounded-xl hover:shadow-lg hover:shadow-hylian/20 hover:scale-[1.02] active:scale-[0.98] transition" data-umami-event="web_hero_projects_cta">
               <span>Ver proyectos</span>
-              <Icon name="heroicons:arrow-right" size={16} class="group-hover:translate-x-1 transition-transform" />
             </a>
-            <a href="#especialidades" class="inline-flex items-center gap-2 border border-white/15 text-white/50 px-7 py-3 rounded-xl hover:border-hylian/40 hover:text-hylian transition" data-umami-event="web_hero_specialties_cta">
-              <Icon name="heroicons:sparkles" size={16} />
-              Especialidades
+            <a href="#cotizar" class="inline-flex items-center gap-2 border border-white/15 text-white/75 px-7 py-3 rounded-xl hover:border-hylian/40 hover:text-hylian transition" data-umami-event="web_hero_quote_cta">
+              <Icon name="heroicons:currency-dollar" size={16} />
+              Cotizá tu sitio
             </a>
           </div>
         </div>
 
-        <div class="hidden lg:flex flex-col gap-4">
-          <div class="editor-window w-full">
-            <div class="editor-titlebar">
-              <div class="flex items-center gap-1.5">
-                <span class="editor-dot bg-red-400/80"></span>
-                <span class="editor-dot bg-yellow-400/80"></span>
-                <span class="editor-dot bg-green-400/80"></span>
-              </div>
-              <span class="text-xs text-white/30 font-mono">Page.astro</span>
-              <div class="flex items-center gap-2">
-                <span class="text-[10px] text-white/20 font-mono">UTF-8</span>
-                <span class="text-[10px] text-white/20 font-mono">TypeScript</span>
-              </div>
-            </div>
-            <div class="flex">
-              <div class="editor-sidebar">
-                <div class="flex flex-col items-center gap-3 pt-4 pb-4">
-                  <Icon name="heroicons:folder" size={16} class="text-hylian/60" />
-                  <Icon name="heroicons:code-bracket" size={16} class="text-white/30" />
-                  <Icon name="heroicons:magnifying-glass" size={16} class="text-white/20" />
-                  <Icon name="heroicons:command-line" size={16} class="text-white/20" />
-                  <div class="w-4 h-px bg-white/5 my-1"></div>
-                  <Icon name="heroicons:cog-6-tooth" size={16} class="text-white/20" />
+        {heroSites.length > 0 && (
+          <div class="site-showcase mv-hero-slide w-full" style="--d:3" data-site-showcase>
+            <div class="mv-float" data-mv-loop>
+            <div class="rounded-xl border border-white/10 bg-[#0d1117] overflow-hidden shadow-2xl shadow-cyan-500/10">
+              <div class="flex items-center gap-3 px-4 py-2.5 border-b border-white/10 bg-white/[0.03]">
+                <div class="flex gap-1.5 shrink-0" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-400/70"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/70"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-green-400/70"></span>
+                </div>
+                <div class="flex-1 min-w-0 flex items-center gap-2 rounded-md bg-white/[0.05] px-3 py-1">
+                  <Icon name="heroicons:lock-closed" size={11} class="text-hylian shrink-0" />
+                  <span class="font-mono text-xs text-white/70 truncate" data-site-host>{heroSites[0].host}</span>
                 </div>
               </div>
-              <div class="editor-content">
-                <pre class="text-xs leading-relaxed font-mono"><Fragment set:html={codeSnippet} /></pre>
+              <div class="relative aspect-[16/9] bg-white/[0.02]">
+                {heroSites.map((site: any, i: number) => (
+                  <img src={i === 0 ? withBase(site.img) : undefined} data-src={i === 0 ? undefined : withBase(site.img)} srcset={i === 0 ? thumbSrcset(site.img) : undefined} data-srcset={i === 0 ? undefined : thumbSrcset(site.img)} sizes={FEATURED_SIZES} alt={site.alt} width="1672" height="940" fetchpriority={i === 0 ? 'high' : undefined} decoding="async" class={`site-slide absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${i === 0 ? 'opacity-100' : 'opacity-0'}`} data-site-slide aria-hidden={i === 0 ? 'false' : 'true'} />
+                ))}
               </div>
             </div>
-            <div class="editor-statusbar">
-              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-hylian"></span>Ready</span>
-              <span>Ln 12, Col 24</span>
+            <div class="flex items-center gap-3 mt-4">
+              <button type="button" class="site-arrow" aria-label="Sitio anterior" data-site-prev>
+                <Icon name="heroicons:chevron-left" size={18} />
+              </button>
+              <button type="button" class="site-arrow" aria-label="Sitio siguiente" data-site-next>
+                <Icon name="heroicons:chevron-right" size={18} />
+              </button>
+              <div class="min-w-0 flex-1" aria-live="polite">
+                <p class="text-sm font-semibold text-white truncate" data-site-name>{heroSites[0].name}</p>
+                <p class="font-mono text-xs text-white/55"><span data-site-index>1</span> / {heroSites.length}</p>
+              </div>
+              <a href={heroSites[0].url} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-semibold text-hylian hover:text-cyan-300 transition-colors shrink-0" data-site-visit data-umami-event="web_hero_visit_site">
+                Visitar <span class="sr-only" data-site-visit-name>{heroSites[0].name}</span>
+                <Icon name="heroicons:arrow-top-right-on-square" size={14} />
+              </a>
+            </div>
+            <div class="flex gap-1.5 mt-3" aria-hidden="true">
+              {heroSites.map((site: any, i: number) => (
+                <span class={`site-dot h-1 rounded-full transition-all ${i === 0 ? 'w-6 bg-hylian' : 'w-2 bg-white/20'}`} data-site-dot data-host={site.host} data-url={site.url} data-name={site.name}></span>
+              ))}
+            </div>
             </div>
           </div>
-          <div class="preview-window">
-            <div class="px-4 py-2 border-b border-white/5 flex items-center gap-2">
-              <Icon name="heroicons:lock-closed" size={10} class="text-white/20" />
-              <span class="text-[10px] text-white/20 font-mono flex-1">osbgx.dev</span>
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-hylian/40"></span>
-                <span class="w-2 h-2 rounded-full bg-cyan-400/40"></span>
-                <span class="w-2 h-2 rounded-full bg-pink-400/40"></span>
-              </div>
-            </div>
-            <div class="p-6 flex items-center justify-center min-h-[120px] bg-gradient-to-br from-hylian/[0.02] via-transparent to-pink-500/[0.02]">
-              <div class="flex items-center gap-6">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-hylian/20 to-cyan-400/20 border border-hylian/30 flex items-center justify-center">
-                  <Icon name="heroicons:bolt" size={20} class="text-hylian" />
-                </div>
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400/20 to-blue-500/20 border border-cyan-400/30 flex items-center justify-center">
-                  <Icon name="heroicons:device-phone-mobile" size={20} class="text-cyan-300" />
-                </div>
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400/20 to-rose-400/20 border border-pink-400/30 flex items-center justify-center">
-                  <Icon name="heroicons:sparkles" size={20} class="text-pink-300" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        )}
       </div>
     </div>
   </section>
@@ -137,26 +125,23 @@ const codeSnippet = `<span class="text-white/20">1 </span><span class="text-purp
     <div class="container-section">
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
         <div>
-          <h2 class="text-xs text-hylian/60 font-mono tracking-[0.25em] uppercase mb-4">Proyectos</h2>
-          <h3 class="text-3xl md:text-4xl font-bold text-white">
-            Trabajo <span class="bg-gradient-to-r from-hylian to-pink-400 bg-clip-text text-transparent">en acción</span>
-          </h3>
-          <p class="text-white/50 mt-3 max-w-lg">Proyectos web que he construido recientemente.</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-white">Sitios publicados</h2>
+          <p class="text-white/50 mt-3 max-w-lg">Sitios en producción para clientes, del más reciente al más antiguo.</p>
         </div>
-        <a href={withBase('/projects')} class="text-sm text-white/50 hover:text-white transition-colors flex items-center gap-1 shrink-0" data-umami-event="web_projects_header_view_all">
-          Ver todos <Icon name="heroicons:arrow-right" size={12} />
+        <a href={withBase('/proyectos')} class="text-sm text-white/50 hover:text-white transition-colors flex items-center gap-1 shrink-0" data-umami-event="web_projects_header_view_all">
+          Ver todos
         </a>
       </div>
 
       {latestWebProject && (
         <div class="mt-12 space-y-6">
-          <a href={withBase(`/projects/${latestWebProject.id}`)} class="featured-card group block p-8 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-hylian/20 transition relative overflow-hidden" data-umami-event="web_latest_project_click" data-umami-event-project={latestWebProject.id}>
+          <article data-mv class="featured-card group block p-8 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-hylian/20 transition relative overflow-hidden">
             <div class="absolute inset-0 bg-gradient-to-br from-hylian/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
             <div class="relative z-10 flex flex-col md:flex-row gap-8 items-start">
               <div class="w-full md:w-1/2 aspect-video rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center overflow-hidden">
                 {latestWebProject.images?.[0] ? (
                   latestWebProject.images[0].src ? (
-                    <img src={withBase(latestWebProject.images[0].src)} alt={latestWebProject.images[0].label} class="h-full w-full object-cover" />
+                    <img src={withBase(latestWebProject.images[0].src)} srcset={thumbSrcset(latestWebProject.images[0].src)} sizes={FEATURED_SIZES} alt={latestWebProject.images[0].label} width="1672" height="940" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                   ) : (
                     <div class="text-center">
                       <div class="w-14 h-14 mx-auto rounded-xl flex items-center justify-center" style={`background: ${latestWebProject.images[0].color}15; border: 1px solid ${latestWebProject.images[0].color}20`}>
@@ -174,35 +159,35 @@ const codeSnippet = `<span class="text-white/20">1 </span><span class="text-purp
                   <span class="w-1.5 h-1.5 rounded-full bg-hylian"></span>
                   Proyecto destacado
                 </div>
-                <span class="text-xs font-semibold tracking-widest text-cyan-400/60 uppercase">{latestWebProject.category}</span>
-                {latestWebProject.client && <p class="text-xs text-white/40 mt-1">{latestWebProject.client}</p>}
-                <h3 class="text-2xl font-bold text-white group-hover:text-hylian transition-colors mt-2 mb-3">{latestWebProject.title}</h3>
+                {latestWebProject.client && <p class="text-xs text-white/55 mt-1">{latestWebProject.client}</p>}
+                <h3 class="text-2xl font-bold text-white group-hover:text-hylian transition-colors mt-2 mb-3"><a href={withBase(`/proyectos/${latestWebProject.id}`)} class="stretched-link" data-umami-event="web_latest_project_click" data-umami-event-project={latestWebProject.id}>{latestWebProject.title}</a></h3>
                 <p class="text-white/50 text-sm leading-relaxed">{latestWebProject.description}</p>
-                <div class="flex flex-wrap gap-2 mt-5">
-                  {(latestWebProject.tags ?? []).slice(0, 4).map((tag: string) => (
-                    <span class="text-[11px] text-white/50 bg-white/5 border border-white/5 px-2.5 py-1 rounded-full whitespace-nowrap">{tag}</span>
-                  ))}
-                  {(latestWebProject.tags ?? []).length > 4 && (
-                    <span class="text-[11px] text-white/50 px-2.5 py-1">+{(latestWebProject.tags ?? []).length - 4}</span>
+                <TagLinks tags={latestWebProject.tags ?? []} max={5} class="mt-5" from="featured" />
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-6">
+                  <span class="flex items-center gap-2 text-sm text-hylian group-hover:gap-3 transition-all" aria-hidden="true">
+                    Ver proyecto
+                    <Icon name="heroicons:arrow-right" class="w-4 h-4" />
+                  </span>
+                  {latestWebProject.url && (
+                    <a href={latestWebProject.url} target="_blank" rel="noopener" class="relative z-20 inline-flex items-center gap-1.5 text-sm font-semibold text-white/70 hover:text-white transition-colors" data-umami-event="web_latest_project_visit_site" data-umami-event-project={latestWebProject.id}>
+                      Visitar sitio
+                      <span class="sr-only">de {latestWebProject.client ?? latestWebProject.title} (se abre en otra pestaña)</span>
+                      <Icon name="heroicons:arrow-top-right-on-square" size={14} />
+                    </a>
                   )}
-                </div>
-                <div class="flex items-center gap-2 mt-6 text-sm text-hylian group-hover:gap-3 transition-all">
-                  <span>Ver proyecto</span>
-                  <Icon name="heroicons:arrow-right" class="w-4 h-4" />
                 </div>
               </div>
             </div>
-          </a>
+          </article>
           {secondaryWebProjects.length > 0 && (
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {secondaryWebProjects.map((p: any) => <ProjectCard project={p} accent="hylian" />)}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5" data-mv-stagger>
+              {secondaryWebProjects.map((p: any) => <ProjectCard project={p} accent="hylian" hideCategory />)}
             </div>
           )}
           {sortedWebProjects.length > 1 + secondaryWebProjects.length && (
             <div class="text-center mt-6">
-              <a href={withBase('/projects')} class="inline-flex items-center gap-2 border border-white/15 text-white/60 px-7 py-3 rounded-xl text-sm hover:border-hylian/40 hover:text-hylian transition" data-umami-event="web_view_more_projects">
+              <a href={withBase('/proyectos')} class="inline-flex items-center gap-2 border border-white/15 text-white/60 px-7 py-3 rounded-xl text-sm hover:border-hylian/40 hover:text-hylian transition" data-umami-event="web_view_more_projects">
                 Ver más proyectos
-                <Icon name="heroicons:arrow-right" size={16} />
               </a>
             </div>
           )}
@@ -213,48 +198,54 @@ const codeSnippet = `<span class="text-white/20">1 </span><span class="text-purp
           <div class="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/5 flex items-center justify-center mb-5">
             <Icon name="heroicons:command-line" size={32} class="text-white/10" />
           </div>
-          <p class="text-white/30 text-sm">Próximamente proyectos web</p>
+          <p class="text-white/55 text-sm">Próximamente proyectos web</p>
           <p class="text-white/15 text-xs mt-1">Estoy trabajando en algo nuevo ✨</p>
         </div>
       )}
-      <div class="flex items-center justify-between mt-12 pt-6 border-t border-hylian/10">
-        <p class="text-sm text-white/30 font-mono">¿Tenés un proyecto web en mente?</p>
-        <a href={withBase('/contact')} class="text-sm text-hylian/70 hover:text-hylian transition-colors inline-flex items-center gap-1.5 group" data-umami-event="web_projects_contact_cta">
-          hablemos
-          <Icon name="heroicons:arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-        </a>
-      </div>
     </div>
   </section>
+
+  <Cotizador />
 
   <section id="especialidades" class="py-24 md:py-32 bg-web-bg relative overflow-hidden">
     <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent"></div>
     <div class="container-section">
       <div class="max-w-2xl">
-        <p class="text-xs text-cyan-400/60 font-mono tracking-[0.25em] uppercase mb-4">Especialidades</p>
-        <h2 class="text-3xl md:text-4xl font-bold text-white">
-          Lo que <span class="bg-gradient-to-r from-hylian to-cyan-400 bg-clip-text text-transparent">construyo</span>
-        </h2>
-        <p class="text-white/50 mt-3 max-w-lg">Cada proyecto es diferente, pero estas son mis áreas de enfoque.</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white">Lo que construyo</h2>
+        <p class="text-white/50 mt-3 max-w-lg">Los cuatro tipos de trabajo web que más me piden.</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-12">
-        {specialties.map((s) => (
-          <div class={`specialty-card group p-6 rounded-2xl bg-gradient-to-br ${s.gradient} border border-white/5 hover:border-white/10 transition duration-500`} style={`--card-glow: ${s.glow};`}>
-            <div class="mb-5">
-              <h4 class="text-lg font-semibold text-white transition-colors">{s.title}</h4>
-              <p class="text-sm text-white/50 mt-0.5">{s.desc}</p>
-            </div>
-
+      <div data-mv class="spec-editor mt-12 rounded-xl border border-white/10 bg-[#0d1117]/70 overflow-hidden" data-spec-editor>
+        <div class="flex items-center gap-3 px-4 py-2.5 border-b border-white/10 bg-white/[0.02]">
+          <div class="flex gap-1.5" aria-hidden="true">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-400/60"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/60"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-green-400/60"></span>
+          </div>
+          <span class="font-mono text-xs text-white/55">src/servicios/</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <div role="tablist" aria-label="Lo que construyo" aria-orientation="vertical" class="border-b md:border-b-0 md:border-r border-white/10 py-2">
+            {specialties.map((s, i) => (
+              <button type="button" role="tab" id={`spec-tab-${i}`} aria-controls={`spec-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="spec-tab w-full text-left px-5 py-4 border-l-2 border-transparent transition-colors hover:bg-white/[0.03]" data-spec-tab style={`--tab-glow: ${s.glow};`}>
+                <span class="block font-mono text-[11px] text-white/55">{['landing-pages.astro', 'dashboards.tsx', 'integraciones.ts', 'ui-animacion.css'][i] ?? ''}</span>
+                <span class="block text-lg font-semibold text-white mt-1">{s.title}</span>
+                <span class="block text-sm text-white/55 mt-0.5">{s.desc}</span>
+              </button>
+            ))}
+          </div>
+          <div class="relative min-h-[280px]">
+        {specialties.map((s, i) => (
+          <div role="tabpanel" id={`spec-panel-${i}`} aria-labelledby={`spec-tab-${i}`} hidden={i !== 0} class={`spec-panel h-full p-6 md:p-10 bg-gradient-to-br ${s.gradient} flex flex-col justify-center`} data-spec-panel>
             {s.icons && (
-              <div class="flex items-center gap-2 mb-4">
+              <div class="flex items-center gap-2 mb-6">
                 {s.icons.map((icon) => (
-                  <div class="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/5 flex items-center justify-center group-hover:bg-white/[0.08] group-hover:border-white/10 transition duration-300">
-                    <Icon name={icon} size={16} class={`${iconColors[icon] || 'text-white/50'} transition duration-300`} />
+                  <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/5 flex items-center justify-center">
+                    <Icon name={icon} size={18} class={`${iconColors[icon] || 'text-white/50'}`} />
                   </div>
                 ))}
               </div>
             )}
-
+            <div class="spec-preview w-full max-w-md">
             {s.preview === 'hero' && (
               <div class="rounded-xl bg-white/[0.03] p-4 space-y-2.5 border border-white/5">
                 <div class="flex items-center justify-between">
@@ -264,9 +255,9 @@ const codeSnippet = `<span class="text-white/20">1 </span><span class="text-purp
                     <span class="w-1.5 h-1.5 rounded-full bg-green-400/50"></span>
                   </div>
                   <div class="flex gap-3">
-                    <span class="text-[7px] text-white/30 font-medium">Inicio</span>
-                    <span class="text-[7px] text-white/20">Servicios</span>
-                    <span class="text-[7px] text-white/20">Contacto</span>
+                    <span class="text-[7px] text-white/55 font-medium">Inicio</span>
+                    <span class="text-[7px] text-white/55">Servicios</span>
+                    <span class="text-[7px] text-white/55">Contacto</span>
                   </div>
                 </div>
                 <div class="h-2.5 w-3/4 rounded-sm bg-white/10"></div>
@@ -287,7 +278,7 @@ const codeSnippet = `<span class="text-white/20">1 </span><span class="text-purp
                 </div>
                 <div class="flex gap-2 mt-1.5">
                   {['L', 'M', 'M', 'J', 'V', 'S'].map((d) => (
-                    <span class="text-[6px] text-white/20 flex-1 text-center font-mono">{d}</span>
+                    <span class="text-[6px] text-white/55 flex-1 text-center font-mono">{d}</span>
                   ))}
                 </div>
               </div>
@@ -333,8 +324,22 @@ const codeSnippet = `<span class="text-white/20">1 </span><span class="text-purp
                 </div>
               </div>
             )}
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+              {s.quote ? (
+                <a href="#cotizar" class="inline-flex items-center gap-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm font-semibold px-4 py-2 transition" data-quote-preset={JSON.stringify(s.quote)} data-umami-event="web_specialty_quote" data-umami-event-specialty={s.title}>
+                  Cotizar {s.title === 'Landing Pages' ? 'una landing page' : 'un sitio con animaciones'}
+                </a>
+              ) : (
+                <a href={withBase('/contacto?motivo=web')} class="inline-flex items-center gap-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm font-semibold px-4 py-2 transition" data-umami-event="web_specialty_contact" data-umami-event-specialty={s.title}>
+                  Contame tu caso
+                </a>
+              )}
+            </div>
           </div>
         ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -345,30 +350,23 @@ const codeSnippet = `<span class="text-white/20">1 </span><span class="text-purp
     <div class="container-section">
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
         <div>
-          <p class="text-xs text-pink-400/60 font-mono tracking-[0.25em] uppercase mb-4">Toolkit</p>
-          <h2 class="text-3xl md:text-4xl font-bold text-white">
-            Stack <span class="bg-gradient-to-r from-pink-400 to-cyan-400 bg-clip-text text-transparent">principal</span>
-          </h2>
-          <p class="text-white/50 mt-3 max-w-lg">Tecnologías con las que trabajo día a día.</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-white">Herramientas</h2>
+          <p class="text-white/50 mt-3 max-w-lg">Las marcadas en <span class="text-hylian">verde</span> están en los sitios publicados de esta página.</p>
         </div>
       </div>
-      <div class="space-y-8 mt-12">
+      <div class="tool-list mt-12" data-mv-stagger>
         {toolkitGroups.map((group) => (
-          <div>
-            <h4 class="text-xs text-white/50 font-mono tracking-[0.2em] uppercase mb-4">{group.name}</h4>
-            <div class="flex flex-wrap gap-2.5">
+          <div class="tool-row">
+            <h3 class="tool-row-name">{group.name}</h3>
+            <ul class="tool-row-items">
               {group.items.map((t) => (
-                <div class="group relative">
-                  <div class="px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-transparent transition duration-300 hover:scale-105 hover:shadow-lg cursor-default flex items-center gap-2 relative overflow-hidden">
-                    <div class={`absolute inset-0 bg-gradient-to-r ${t.color} opacity-0 group-hover:opacity-15 transition-opacity duration-300`}></div>
-                    <div class={`absolute inset-0 bg-gradient-to-r ${t.color} opacity-5 transition-opacity duration-300`}></div>
-                    <Icon name={t.icon} size={16} class={iconColors[t.icon] || 'text-white/50'} />
-                    <span class="text-sm font-medium text-white">{t.name}</span>
-                  </div>
-                  <div class={`absolute -bottom-1 left-3 right-3 h-0.5 rounded-full bg-gradient-to-r ${t.color} scale-x-0 group-hover:scale-x-100 transition-transform duration-300`}></div>
-                </div>
+                <li class={`tool-item ${usedInSites(t.name) ? 'is-used' : ''}`}>
+                  <Icon name={t.icon} size={18} class={`shrink-0 ${usedInSites(t.name) ? (iconColors[t.icon] || 'text-white/70') : 'text-white/45'}`} aria-hidden="true" />
+                  <span>{t.name}</span>
+                  {usedInSites(t.name) && <span class="sr-only"> (en mis sitios)</span>}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ))}
       </div>
@@ -384,120 +382,125 @@ const codeSnippet = `<span class="text-white/20">1 </span><span class="text-purp
     <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent"></div>
     <div class="container-section">
       <div class="max-w-2xl">
-        <h2 class="text-xs text-cyan-400/60 font-mono tracking-[0.25em] uppercase mb-4">Workflow</h2>
-        <h3 class="text-3xl md:text-4xl font-bold text-white">
-          Pipeline de <span class="bg-gradient-to-r from-cyan-400 to-hylian bg-clip-text text-transparent">desarrollo</span>
-        </h3>
-        <p class="text-white/50 mt-3">De la idea a producción, paso a paso.</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white">Cómo desarrollo un sitio</h2>
+        <p class="text-white/50 mt-3">De la primera reunión a la publicación.</p>
       </div>
 
-      <!-- Desktop: fluid overlapping nodes -->
-      <div class="hidden md:grid grid-cols-4 gap-4 mt-16">
-        {workflow.map((w, i) => {
-          const yOffset = ['mt-0', 'mt-10', 'mt-6', 'mt-0'][i];
-          const shapes = [
-            '50%_60%_40%_50%_/_40%_50%_60%_50%',
-            '40%_50%_50%_60%_/_50%_40%_50%_60%',
-            '60%_40%_50%_50%_/_40%_60%_40%_60%',
-            '50%_40%_60%_50%_/_60%_50%_40%_50%',
-          ];
-          const borderColors = [
-            'border-cyan-400/40 hover:border-cyan-400/60',
-            'border-hylian/40 hover:border-hylian/60',
-            'border-emerald-400/40 hover:border-emerald-400/60',
-            'border-pink-400/40 hover:border-pink-400/60',
-          ];
-          const gradients = [
-            'from-cyan-400/20 via-purple-500/10 to-cyan-500/5',
-            'from-hylian/20 via-cyan-400/10 to-purple-500/5',
-            'from-emerald-400/20 via-hylian/10 to-cyan-400/5',
-            'from-pink-400/20 via-rose-400/10 to-purple-500/5',
-          ];
-          const stepGrads = [
-            'from-cyan-400 to-purple-400',
-            'from-hylian to-cyan-400',
-            'from-emerald-400 to-hylian',
-            'from-pink-400 to-rose-300',
-          ];
-          const stepColors = ['text-cyan-300', 'text-hylian', 'text-emerald-300', 'text-pink-300'];
-          const glowColors = [
-            'rgba(6,182,212,0.15)',
-            'rgba(63,175,108,0.15)',
-            'rgba(52,211,153,0.15)',
-            'rgba(244,114,182,0.15)',
-          ];
-          return (
-            <div class={`${yOffset} relative group`} style="z-index: 1;">
-              <!-- Gradient bleed that overlaps toward next card -->
-              {i < workflow.length - 1 && (
-                <div class="hidden md:block absolute -right-6 top-1/3 w-12 h-3/4 bg-gradient-to-r from-transparent transition-opacity duration-500 opacity-60 group-hover:opacity-100 pointer-events-none" style={`background: linear-gradient(90deg, transparent, ${glowColors[i]}); filter: blur(8px);`}></div>
-              )}
-
-              <div class={`relative p-5 bg-gradient-to-br ${gradients[i]} border ${borderColors[i]} transition duration-500 group-hover:scale-[1.04] group-hover:shadow-xl`} style={`border-radius: ${shapes[i]};`}>
-                <div class={`w-10 h-10 rounded-full bg-gradient-to-br ${stepGrads[i]} flex items-center justify-center mb-3 transition duration-500 group-hover:scale-110 group-hover:rotate-[8deg] shadow-lg`}>
-                  <span class="text-sm font-bold text-white">{w.step}</span>
-                </div>
-                <div class="w-9 h-9 rounded-lg bg-white/[0.06] border border-white/5 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-white/[0.1] transition duration-500">
-                  <Icon name={w.icon} size={16} class={stepColors[i]} />
-                </div>
-                <h4 class="text-sm font-semibold text-white">{w.label}</h4>
-                <p class="text-xs text-white/35 mt-1 leading-relaxed">{w.desc}</p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <!-- Mobile: stacked -->
-      <div class="md:hidden mt-12 space-y-6">
-        {workflow.map((w, i) => {
-          const shapes = [
-            '50%_60%_40%_50%_/_40%_50%_60%_50%',
-            '40%_50%_50%_60%_/_50%_40%_50%_60%',
-            '60%_40%_50%_50%_/_40%_60%_40%_60%',
-            '50%_40%_60%_50%_/_60%_50%_40%_50%',
-          ];
-          const borderColors = [
-            'border-cyan-400/40',
-            'border-hylian/40',
-            'border-emerald-400/40',
-            'border-pink-400/40',
-          ];
-          const gradients = [
-            'from-cyan-400/20 via-purple-500/10 to-cyan-500/5',
-            'from-hylian/20 via-cyan-400/10 to-purple-500/5',
-            'from-emerald-400/20 via-hylian/10 to-cyan-400/5',
-            'from-pink-400/20 via-rose-400/10 to-purple-500/5',
-          ];
-          return (
-            <div class={`p-4 bg-gradient-to-br ${gradients[i]} border ${borderColors[i]}`} style={`border-radius: ${shapes[i]};`}>
-              <div class="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/5 flex items-center justify-center mb-2">
-                <Icon name={w.icon} size={14} class={['text-cyan-300', 'text-hylian', 'text-emerald-300', 'text-pink-300'][i]} />
-              </div>
-              <h4 class="text-sm font-semibold text-white">{w.label}</h4>
-              <p class="text-xs text-white/35 mt-1 leading-relaxed">{w.desc}</p>
-            </div>
-          );
-        })}
-      </div>
+      <ol class="grid grid-cols-1 md:grid-cols-4 gap-x-8 mt-12" data-mv-stagger>
+        {workflow.map((w) => (
+          <li class="border-t border-white/10 pt-5 pb-8 md:pb-0">
+            <span class="font-mono text-xs text-hylian">{w.step}</span>
+            <h3 class="flex items-center gap-2 mt-3 text-lg font-semibold text-white">
+              <Icon name={w.icon} size={18} class="text-cyan-300 shrink-0" />
+              {w.label}
+            </h3>
+            <p class="text-sm text-white/75 mt-2 leading-relaxed">{w.desc}</p>
+            <p class="font-mono text-xs text-white/55 mt-3"><span class="sr-only">En términos técnicos: </span>{w.tech}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
   <section class="py-24 md:py-32 bg-web-bg relative overflow-hidden border-t border-white/5">
     <div class="relative z-10 max-w-3xl mx-auto px-6 md:px-8 text-center">
       <h2 class="text-4xl md:text-5xl font-bold mb-6">
-        <span class="text-white">¿Querés una web con </span>
-        <span class="bg-gradient-to-r from-hylian via-cyan-400 to-pink-400 bg-clip-text text-transparent"> personalidad</span>
-        <span class="text-white">?</span>
+        <span class="text-white">¿Necesitás un sitio nuevo o rediseñar el que tenés?</span>
       </h2>
-      <p class="text-lg text-white/50 max-w-xl mx-auto leading-relaxed mb-10">
-        Si querés una web rápida, moderna y que realmente funcione, estoy acá para construirla.
+      <p data-mv class="text-lg text-white/50 max-w-xl mx-auto leading-relaxed mb-10">
+        Contame qué hace tu organización y qué tiene que lograr el sitio. Te respondo con una propuesta de alcance, plazos y costo.
       </p>
-      <a href={withBase('/contact')} class="group inline-flex items-center gap-2 bg-gradient-to-r from-hylian to-cyan-500 text-carbon font-semibold px-8 py-3.5 rounded-xl hover:shadow-xl hover:shadow-hylian/20 hover:scale-[1.02] active:scale-[0.98] transition" data-umami-event="web_final_contact_cta">
+      <a data-mv data-mv-loop href={withBase('/contacto?motivo=web')} class="mv-glow group inline-flex items-center gap-2 bg-gradient-to-r from-hylian to-cyan-500 text-carbon font-semibold px-8 py-3.5 rounded-xl hover:shadow-xl hover:shadow-hylian/20 hover:scale-[1.02] active:scale-[0.98] transition" data-umami-event="web_final_contact_cta">
         <span>Contáctame</span>
-        <Icon name="heroicons:arrow-right" size={16} class="group-hover:translate-x-1 transition-transform" />
       </a>
+      <p class="mt-5 text-sm text-white/55">¿Querés un número primero? <a href="#cotizar" class="text-hylian hover:text-cyan-300 underline underline-offset-4" data-umami-event="web_final_quote_link">Calculá un precio estimado</a>.</p>
     </div>
   </section>
-</WebLayout>
 
+<script>
+  function initSpecEditor() {
+    document.querySelectorAll<HTMLElement>('[data-spec-editor]').forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-spec-tab]'));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-spec-panel]'));
+      const select = (idx: number, focus = false) => {
+        tabs.forEach((t, k) => {
+          const on = k === idx;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          panels[k].hidden = !on;
+        });
+        if (focus) tabs[idx].focus();
+      };
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => select(idx));
+        tab.addEventListener('keydown', (e) => {
+          const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+          if (e.key in keys) { e.preventDefault(); select((idx + keys[e.key] + tabs.length) % tabs.length, true); }
+          if (e.key === 'Home') { e.preventDefault(); select(0, true); }
+          if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
+        });
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', initSpecEditor);
+</script>
+
+<script>
+  import { initMotion } from '../utils/motion';
+  document.addEventListener('astro:page-load', initMotion);
+
+  function initSiteShowcase() {
+    document.querySelectorAll<HTMLElement>('[data-site-showcase]').forEach((root) => {
+      const slides = Array.from(root.querySelectorAll<HTMLImageElement>('[data-site-slide]'));
+      const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-site-dot]'));
+      const host = root.querySelector<HTMLElement>('[data-site-host]');
+      const name = root.querySelector<HTMLElement>('[data-site-name]');
+      const index = root.querySelector<HTMLElement>('[data-site-index]');
+      const visit = root.querySelector<HTMLAnchorElement>('[data-site-visit]');
+      const visitName = root.querySelector<HTMLElement>('[data-site-visit-name]');
+      const prev = root.querySelector<HTMLButtonElement>('[data-site-prev]');
+      const next = root.querySelector<HTMLButtonElement>('[data-site-next]');
+      if (slides.length < 2) { prev?.remove(); next?.remove(); return; }
+      let current = 0;
+      // Las capturas que no se ven todavía se descargan recién cuando hacen falta.
+      const load = (idx: number) => {
+        const img = slides[(idx + slides.length) % slides.length];
+        if (img.dataset.src && !img.getAttribute('src')) {
+          if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+          img.src = img.dataset.src;
+        }
+      };
+      const show = (idx: number) => {
+        current = (idx + slides.length) % slides.length;
+        load(current);
+        load(current + 1);
+        slides.forEach((s, k) => { const on = k === current; s.classList.toggle('opacity-100', on); s.classList.toggle('opacity-0', !on); s.setAttribute('aria-hidden', String(!on)); });
+        dots.forEach((d, k) => { const on = k === current; d.classList.toggle('w-6', on); d.classList.toggle('bg-hylian', on); d.classList.toggle('w-2', !on); d.classList.toggle('bg-white/20', !on); });
+        const d = dots[current].dataset;
+        if (host) host.textContent = d.host ?? '';
+        if (name) name.textContent = d.name ?? '';
+        if (index) index.textContent = String(current + 1);
+        if (visit) visit.href = d.url ?? '#';
+        if (visitName) visitName.textContent = d.name ?? '';
+      };
+      let timer: number | undefined;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const stop = () => { if (timer) window.clearInterval(timer); timer = undefined; };
+      const start = () => { if (reduce || timer) return; timer = window.setInterval(() => show(current + 1), 4500); };
+      window.setTimeout(() => load(1), 2500);
+      prev?.addEventListener('click', () => { stop(); show(current - 1); });
+      next?.addEventListener('click', () => { stop(); show(current + 1); });
+      root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { stop(); show(current - 1); }
+        if (e.key === 'ArrowRight') { stop(); show(current + 1); }
+      });
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', start);
+      root.addEventListener('focusin', stop);
+      start();
+      document.addEventListener('astro:before-swap', stop, { once: true });
+    });
+  }
+  document.addEventListener('astro:page-load', initSiteShowcase);
+</script>
+</WebLayout>

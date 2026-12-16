@@ -31,7 +31,7 @@ Dar a cada sección del home un layout y micro-interacciones propias, evitando l
 ### 3. Áreas de expertise
 - 4 disciplinas: Data, Consultoría, Web, Móvil
 - Hover: `dataflowPulse`, `shineSweep`, `bracketFlash`, `mobilePulse`
-- Enlaces a `/data`, `/consulting`, `/web`, `/mobile`
+- Enlaces a `/data`, `/consultoria`, `/web`, `/movil`
 
 ### 4. Stack tecnológico
 - Entre Expertise y Proceso

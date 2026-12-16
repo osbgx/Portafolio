@@ -36,14 +36,14 @@ Contenedor habitual en páginas: `container-section` (`max-w-7xl mx-auto px-6 md
 |---|---|---|---|
 | `HomeLayout` | `home` | Inter | `/` |
 | `DataLayout` | `data` | JetBrains Mono | `/data` |
-| `ConsultingLayout` | `consulting` | IBM Plex Sans | `/consulting` |
+| `ConsultingLayout` | `consulting` | IBM Plex Sans | `/consultoria` |
 | `WebLayout` | `web` | Sora | `/web` |
-| `MobileLayout` | `mobile` | Sora | `/mobile` |
-| `AboutLayout` | `about` | Press Start 2P | `/about` |
+| `MobileLayout` | `mobile` | Sora | `/movil` |
+| `AboutLayout` | `about` | Press Start 2P | `/sobre-mi` |
 | `BlogLayout` | `home` | Inter | `/blog`, paginación |
 | `PostLayout` | `home` | Inter | posts y detalle proyecto |
-| `ProjectsLayout` | `home` | Inter | `/projects`, paginación |
-| `ContactLayout` | `home` | Inter | `/contact` |
+| `ProjectsLayout` | `home` | Inter | `/proyectos`, paginación |
+| `ContactLayout` | `home` | Inter | `/contacto` |
 
 Estilos de header/footer/dock: `src/data/themes.ts`.
 

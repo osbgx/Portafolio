@@ -19,15 +19,15 @@ const t = footerThemes[theme] || footerThemes.default;
   <div class="max-w-7xl mx-auto px-6 md:px-8 py-12">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       <div>
-        <span class={`${t.logo} ${t.font} inline-flex items-center justify-center overflow-hidden font-bold text-lg`} style="width:2.25rem;height:2.25rem;">
-          {theme === 'about' ? '🐱' : '>_'}
+        <span class={`${t.logo} inline-flex items-end justify-center overflow-hidden`} style="width:2.25rem;height:2.25rem;">
+          <img src={withBase('/logo-pixel.svg')} alt="" width="32" height="32" class="w-8 h-8 shrink-0" style="image-rendering:pixelated" />
         </span>
         <p class="text-white/50 text-sm mt-2 leading-relaxed max-w-xs">
-          Data Engineer, Consultant & Multidisciplinary Developer. Construyendo soluciones con personalidad.
+          Ingeniero de Datos, consultor y desarrollador web desde Paraguay.
         </p>
       </div>
       <div>
-        <h4 class="text-white/60 text-xs font-semibold uppercase tracking-widest mb-4">Navegación</h4>
+        <h2 class="text-white/60 text-xs font-semibold uppercase tracking-widest mb-4">Navegación</h2>
         <nav aria-label="Navegación del pie de página" class="grid grid-cols-2 gap-x-6 gap-y-2">
           {footerNav.map((link) => (
             <a href={withBase(link.href)} class={`text-white/50 ${t.hover} ${t.font} text-sm transition-colors`} data-umami-event={`footer_nav_${link.label.toLowerCase().replaceAll(' ', '_')}`}>{link.label}</a>
@@ -35,15 +35,15 @@ const t = footerThemes[theme] || footerThemes.default;
         </nav>
       </div>
       <div>
-        <h4 class="text-white/60 text-xs font-semibold uppercase tracking-widest mb-4">Conectar</h4>
-        <div class="flex items-center gap-3 mb-4">
+        <h2 class="text-white/60 text-xs font-semibold uppercase tracking-widest mb-4">Conectar</h2>
+        <div class="flex flex-wrap items-center gap-3 mb-4">
           {socialLinks.map((link) => (
             <a href={link.href} target="_blank" rel="noopener noreferrer" class={`w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.02] border border-white/5 ${t.hover} hover:bg-white/5 transition text-white/50`} aria-label={link.label} data-umami-event={`footer_social_${link.label.toLowerCase()}`}>
               <Icon name={link.icon} class="w-4 h-4" />
             </a>
           ))}
         </div>
-        <a href={withBase('/contact')} class={`inline-flex items-center gap-1.5 text-white/50 ${t.hover} ${t.font} text-sm transition-colors group`} data-umami-event="footer_contact_cta">
+        <a href={withBase('/contacto')} class={`inline-flex items-center gap-1.5 text-white/50 ${t.hover} ${t.font} text-sm transition-colors group`} data-umami-event="footer_contact_cta">
           Contáctame
           <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </a>
@@ -52,9 +52,9 @@ const t = footerThemes[theme] || footerThemes.default;
     <div class={`border-t ${t.border} mt-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4`}>
       <p class="text-white/50 text-xs">&copy; {currentYear} Osmar Bogarín. Todos los derechos reservados.</p>
       <nav class="flex items-center gap-4 text-xs" aria-label="Enlaces legales">
-        <a href={withBase('/privacy')} class={`text-white/40 ${t.hover} transition-colors`} data-umami-event="footer_privacy">Política de Privacidad</a>
+        <a href={withBase('/privacidad')} class={`text-white/55 ${t.hover} transition-colors`} data-umami-event="footer_privacy">Política de Privacidad</a>
         <span class="text-white/10" aria-hidden="true">|</span>
-        <a href={withBase('/terms')} class={`text-white/40 ${t.hover} transition-colors`} data-umami-event="footer_terms">Términos de Servicio</a>
+        <a href={withBase('/terminos')} class={`text-white/55 ${t.hover} transition-colors`} data-umami-event="footer_terms">Términos de Servicio</a>
       </nav>
     </div>
   </div>

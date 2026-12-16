@@ -27,7 +27,7 @@ PUBLIC_WEB3FORMS_ACCESS_KEY=tu-access-key-aqui
 
 ## Verificación en producción
 
-1. Abrir la página `/contact`
+1. Abrir la página `/contacto`
 2. Llenar y enviar el formulario
 3. Verificar que llega el email a la bandeja configurada
 4. Verificar que el honeypot no causa falsos positivos

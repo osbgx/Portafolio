@@ -23,7 +23,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
                 </svg>
               </div>
               <p class="text-sm text-white/50 mt-3 font-medium">{img.label}</p>
-              <p class="text-xs text-white/20 mt-1">Placeholder — {img.label.toLowerCase()}</p>
+              <p class="text-xs text-white/55 mt-1">Placeholder — {img.label.toLowerCase()}</p>
             </div>
           )}
         </div>
@@ -32,10 +32,10 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
 
     {images.length > 1 && (
       <>
-        <button data-carousel-prev={uid} class="absolute top-1/2 -translate-y-1/2 left-2 w-7 h-7 flex items-center justify-center text-white/30 hover:text-white/70 transition-colors carousel-arrow carousel-arrow-left" aria-label="Anterior" data-umami-event="project_carousel_prev" data-umami-event-carousel={uid}>
+        <button data-carousel-prev={uid} class="absolute top-1/2 -translate-y-1/2 left-2 w-7 h-7 flex items-center justify-center text-white/55 hover:text-white/70 transition-colors carousel-arrow carousel-arrow-left" aria-label="Anterior" data-umami-event="project_carousel_prev" data-umami-event-carousel={uid}>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
         </button>
-        <button data-carousel-next={uid} class="absolute top-1/2 -translate-y-1/2 right-2 w-7 h-7 flex items-center justify-center text-white/30 hover:text-white/70 transition-colors carousel-arrow carousel-arrow-right" aria-label="Siguiente" data-umami-event="project_carousel_next" data-umami-event-carousel={uid}>
+        <button data-carousel-next={uid} class="absolute top-1/2 -translate-y-1/2 right-2 w-7 h-7 flex items-center justify-center text-white/55 hover:text-white/70 transition-colors carousel-arrow carousel-arrow-right" aria-label="Siguiente" data-umami-event="project_carousel_next" data-umami-event-carousel={uid}>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </button>
 
@@ -84,11 +84,11 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
       <button type="button" data-zoom="in" class="w-9 h-9 rounded-xl bg-white/10 text-lg leading-none text-white/65 hover:text-white hover:bg-white/20 transition" aria-label="Acercar">+</button>
       <span data-zoom-level class="w-12 rounded-lg border border-white/5 bg-white/5 px-1.5 py-1.5 text-center text-[10px] text-white/55 font-mono">100%</span>
       <button type="button" data-zoom="out" class="w-9 h-9 rounded-xl bg-white/10 text-lg leading-none text-white/65 hover:text-white hover:bg-white/20 transition" aria-label="Alejar">−</button>
-      <button type="button" data-zoom="reset" class="w-12 rounded-lg bg-white/10 px-1.5 py-2 text-[9px] font-semibold tracking-wider text-white/45 hover:text-white hover:bg-white/20 transition" aria-label="Restablecer zoom">RESET</button>
+      <button type="button" data-zoom="reset" class="w-12 rounded-lg bg-white/10 px-1.5 py-2 text-[9px] font-semibold tracking-wider text-white/60 hover:text-white hover:bg-white/20 transition" aria-label="Restablecer zoom">RESET</button>
     `;
 
     const hint = document.createElement('div');
-    hint.className = 'absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-black/40 px-3 py-1.5 text-[11px] text-white/35 backdrop-blur-md pointer-events-none';
+    hint.className = 'absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-black/40 px-3 py-1.5 text-[11px] text-white/55 backdrop-blur-md pointer-events-none';
     hint.textContent = 'CTRL+WHEEL · DBL CLICK · DRAG';
 
     const closeBtn = document.createElement('button');
