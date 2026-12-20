@@ -9,10 +9,10 @@ type Arch = 'M' | 'S' | 'B' | 'E' | 'H' | 'A';
 const ARCHS: Record<Arch, { name: string; icon: string; desc: string; color: string }> = {
   M: { name: 'Mago Arquitecto', icon: '🧙', desc: 'Ves el mapa completo antes de moverte. Planificás, conectás sistemas y disfrutás cuando todo funciona solo.', color: '#b989e2' },
   S: { name: 'Speedrunner', icon: '⚡', desc: 'Rápido, competitivo y obsesionado con la ruta óptima. Si se puede hacer en menos tiempo, lo vas a intentar.', color: '#f0cb74' },
-  B: { name: 'Bardo del Lore', icon: '🎻', desc: 'Vivís por las historias: el OST que te rompe, el arco del personaje, la frase que te queda para siempre.', color: '#dc82a8' },
+  B: { name: 'Bardo del Lore', icon: '🎻', desc: 'Vivís por las historias, el OST que te rompe, el arco del personaje, la frase que te queda para siempre.', color: '#dc82a8' },
   E: { name: 'Explorador Sandbox', icon: '🧭', desc: 'La curiosidad manda. Te desviás del camino, rompés cosas para entenderlas y encontrás secretos que nadie buscaba.', color: '#78d3cf' },
   H: { name: 'Healer de la Party', icon: '💚', desc: 'Nadie se queda atrás con vos. Cuidás al equipo, rescatás al que lo necesita y la victoria vale si llegan todos.', color: '#8ecf84' },
-  A: { name: 'Artesano Pixel', icon: '🎨', desc: 'Creás con las manos: sprites, mods, setups y detalles que nadie pidió pero todos notan.', color: '#df8a45' },
+  A: { name: 'Artesano Pixel', icon: '🎨', desc: 'Creás cosas con las manos, como sprites, mods, setups y detalles que nadie pidió pero todos notan.', color: '#df8a45' },
 };
 
 /** opts: [texto, puntos por arquetipo]. me: mis respuestas reales (índice → peso). */
@@ -24,9 +24,9 @@ const QUESTIONS: Q[] = [
   { q: '¿Qué anime te define?', opts: [['Steins;Gate', { M: 2 }], ['One Punch Man', { S: 2 }], ['Violet Evergarden', { B: 2 }], ['Made in Abyss', { E: 2 }], ['Vinland Saga', { B: 1, H: 1 }], ['Dr. Stone', { A: 1, M: 1 }]], me: { 4: 1 } },
   { q: 'En Minecraft…', opts: [['Granja automática con redstone', { M: 2 }], ['Speedrun al dragón', { S: 2 }], ['Cuevas sin rumbo', { E: 2 }], ['Construcción linda o pixel art', { A: 2 }], ['Un refugio para los animales', { H: 2 }]], me: { 3: 1, 0: 1 } },
   { q: 'Música para programar.', opts: [['Lo-fi o silencio', { M: 2 }], ['Algo rápido', { S: 2 }], ['OST que te rompe el corazón', { B: 2 }], ['Vocaloid a volumen cuestionable', { A: 1, B: 1 }], ['La playlist de siempre en repetición', { M: 1 }]], me: { 0: 1 } },
-  { q: 'Encontrás un gatito en la calle.', opts: [['Lo rescato sin pensar', { H: 2 }], ['Armo un plan de adopción', { M: 2 }], ['Le invento una historia', { B: 2 }], ['Lo sigo: quizás tenga hermanitos y mamá cerca', { E: 1, H: 1 }]], me: { 3: 1 } },
+  { q: 'Encontrás un gatito en la calle.', opts: [['Lo rescato sin pensar', { H: 2 }], ['Armo un plan de adopción', { M: 2 }], ['Le invento una historia', { B: 2 }], ['Lo sigo, quizás tenga hermanitos y mamá cerca', { E: 1, H: 1 }]], me: { 3: 1 } },
   { q: 'Tu setup ideal.', opts: [['Ordenado, cables gestionados', { M: 2 }], ['RGB y 240 Hz', { S: 2 }], ['Lleno de figuras y pósters', { B: 1, A: 1 }], ['Plantas y un gato durmiendo', { H: 2 }], ['Mesa con herramientas a medio usar', { A: 2 }]], me: { 0: 1, 1: 1, 2: 1, 3: 1, 4: 1 } },
-  { q: 'Aparece una side quest en plena misión principal.', opts: [['La anoto para después', { M: 2 }], ['La ignoro: la main primero', { S: 2 }], ['La hago ya, seguro tiene lore', { B: 2 }], ['La hago y me pierdo tres horas', { E: 2 }]], me: { 3: 1 } },
+  { q: 'Aparece una side quest en plena misión principal.', opts: [['La anoto para después', { M: 2 }], ['La ignoro, la main primero', { S: 2 }], ['La hago ya, seguro tiene lore', { B: 2 }], ['La hago y me pierdo tres horas', { E: 2 }]], me: { 3: 1 } },
   { q: 'Elegí un superpoder dev.', opts: [['Ver la arquitectura entera de un sistema', { M: 2 }], ['Tipear sin errores a 200 wpm', { S: 2 }], ['Explicar todo con analogías de anime', { B: 2 }], ['Que nadie del equipo quede atrás', { H: 2 }], ['Que todo lo que hago se vea hermoso', { A: 2 }]], me: { 0: 1 } },
   { q: 'Tu clase de D&D.', opts: [['Mago', { M: 2 }], ['Pícaro', { S: 2 }], ['Bardo', { B: 2 }], ['Clérigo', { H: 2 }], ['Explorador', { E: 2 }], ['Artífice', { A: 2 }]], me: { 0: 1 } },
   { q: 'Tu tipo de villano favorito.', opts: [['El genio con un plan de 10 pasos', { M: 2 }], ['El rival que siempre te alcanza', { S: 2 }], ['El trágico que tenía algo de razón', { B: 2 }], ['El misterio que nunca se explica', { E: 2 }]], me: { 2: 1 } },
@@ -139,9 +139,9 @@ export function start(api: GameApi) {
     const url = canvas.toDataURL('image/png');
     const canShare = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
     const note = you === me
-      ? 'Mismo arquetipo: armaríamos una party muy coordinada.'
-      : p >= 60 ? 'Distinto arquetipo, pero pensamos parecido: buena combinación para un co-op.'
-      : 'Builds distintas: justo lo que necesita una party equilibrada.';
+      ? 'Mismo arquetipo. Armaríamos una party muy coordinada.'
+      : p >= 60 ? 'Distinto arquetipo, pero pensamos parecido. Buena combinación para un co-op.'
+      : 'Builds distintas, justo lo que necesita una party equilibrada.';
     const col = (label: string, a: Arch) => `<div class="gq-col"><p class="gq-label">${label}</p><p class="gq-arch" style="color:${ARCHS[a].color}">${ARCHS[a].icon} ${ARCHS[a].name}</p><p>${ARCHS[a].desc}</p></div>`;
     root.innerHTML = `
       <div class="gq">

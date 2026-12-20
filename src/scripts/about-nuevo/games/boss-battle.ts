@@ -85,8 +85,9 @@ function fight(api: GameApi, index: number) {
   const still = /STILL/i.test(boss.status);
   const ally = /ALLIED/i.test(boss.status);
   let bossHp = maxBoss;
-  let hp = 18, mp = 14;
   const MAX_HP = 23, MAX_MP = 23;
+  // Botiquín (Mochila): se empieza con 5 HP más.
+  let hp = api.perk ? 23 : 18, mp = 14;
   let coffee = 2, calm = 1;
   let revealed = false;
   let guard = false;
@@ -184,7 +185,7 @@ function fight(api: GameApi, index: number) {
       hp = Math.max(0, hp - dmg);
       shake($('.bb-me'));
       sfx.miss();
-      say(`${boss.name} ${lines[Math.floor(Math.random() * lines.length)]}: −${dmg} HP.`);
+      say(`${boss.name} ${lines[Math.floor(Math.random() * lines.length)]} (−${dmg} HP).`);
       if (hp <= 0) return later(() => finish('lose'), 900);
       busy = false;
       render();

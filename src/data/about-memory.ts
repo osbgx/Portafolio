@@ -14,7 +14,7 @@ export const memoryLogs = [
     fragments: [
       { id: 'crt-noise', title: 'CRT Noise', label: 'El tac del monitor', text: 'Crecí frente a un CRT que hacía "tac" como si fuera a explotar. Mi mamá decía que sonaba como un avión volando bajo. Yo solo quería jugar.' },
       { id: 'n64', title: 'N64 Emulator', label: 'Emulador 100% legal', text: 'Entre ese ruido, un emulador "100% legal" de Nintendo 64 y horas explorando mundos sin objetivo, empecé a sospechar que entender cómo funcionaban las cosas era parte del juego.' },
-      { id: 'minecraft', title: 'Minecraft Factions', label: 'Fundé un país virtual', text: 'A los 11, Minecraft se volvió mi segundo hogar: llamadas por Skype que sonaban a licuadora, guerras de facciones, alianzas, traiciones. Terminé liderando una de las facciones más grandes del servidor. Sin querer, fundé un país virtual.' },
+      { id: 'minecraft', title: 'Minecraft Factions', label: 'Fundé un país virtual', text: 'A los 11, Minecraft se volvió mi segundo hogar. Llamadas por Skype que sonaban a licuadora, guerras de facciones, alianzas, traiciones. Terminé liderando una de las facciones más grandes del servidor. Sin querer, fundé un país virtual.' },
       { id: 'jaguarete', title: 'Super Jaguarete', label: 'Tail Hitbox Incident', text: 'Luego apareció Super Jaguarete, uno de mis primeros desarrollos en GameMaker Studio. Tenía un bug donde el personaje quedaba colgado de la cola por culpa de una hitbox mal mapeada. Lo arreglé, pero quedó en la memoria de todos. Ahí entendí que algunos bugs no son sólo errores, son pequeñas anécdotas.' },
     ],
   },
@@ -26,7 +26,7 @@ export const memoryLogs = [
     subtitle: 'Curiosidad como motor',
     image: withBase('/pixel/checkpoint2.webp'),
     summary: 'No era solo jugar. Era romper, configurar, arreglar y volver a intentar.',
-    text: 'No era solo jugar. Era romper, arreglar, configurar, mejorar. Esa curiosidad se volvió mi forma natural de pensar: cómo automatizar, cómo conectar, cómo resolver.',
+    text: 'No era solo jugar. Era romper, arreglar, configurar, mejorar. Esa curiosidad se volvió mi forma natural de pensar en cómo automatizar, cómo conectar y cómo resolver.',
     reward: 'UNLOCKED: Iteration Instinct',
   },
   {
@@ -47,7 +47,7 @@ export const memoryLogs = [
     title: 'Work Arc',
     subtitle: 'Cuando la curiosidad se volvió trabajo',
     image: withBase('/pixel/checkpoint4.webp'),
-    summary: 'La curiosidad terminó convirtiéndose en trabajo real: datos, automatizaciones, integraciones y problemas que necesitaban forma.',
+    summary: 'La curiosidad terminó convirtiéndose en trabajo real, con datos, automatizaciones, integraciones y problemas que necesitaban forma.',
     text: 'Fueron esas ganas de entender todo por dentro lo que me llevaron a convertirme en analista, desarrollador, integrador y solucionador de problemas. Todo empezó frente a un CRT que hacía "tac". Y todavía siento ese ruido cuando arranco un proyecto nuevo.',
     reward: 'CLASS UNLOCKED: Systems Builder',
   },

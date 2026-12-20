@@ -1,6 +1,6 @@
 export const rescueIntro = [
   'Si desaparezco un rato, probablemente estoy ayudando a algún animal. No lo digo como cosa heroica. Simplemente pasa. Aparece alguien chiquito, asustado o perdido, y bueno... side quest aceptada.',
-  'En mi casa los rescates no empezaron conmigo: mis padres ya lo hacían antes de que yo naciera. Así que no recuerdo "el primer rescate". Para mi simplemente era parte del mundo: si alguien necesita ayuda y podés hacer algo, hacés algo.',
+  'En mi casa los rescates no empezaron conmigo. Mis padres ya lo hacían antes de que yo naciera. Así que no recuerdo "el primer rescate". Para mi simplemente era parte del mundo. Si alguien necesita ayuda y podés hacer algo, hacés algo.',
 ] as const;
 
 export const rescueGuildStats = [
@@ -95,6 +95,6 @@ export const rescueHardPart = [
 
 export const rescueSupportCopy = [
   'Actualmente la guild tiene 17 gatos y 2 perros. Algunos tienen condiciones crónicas o recurrentes, y entre comida, veterinaria, medicación y castraciones, el mantenimiento del servidor sale caro.',
-  'Si querés ayudar, cualquier apoyo suma: comida, medicación, veterinaria o compartir casos cuando alguno busca hogar.',
+  'Si querés ayudar, cualquier apoyo suma, ya sea comida, medicación, veterinaria o compartir casos cuando alguno busca hogar.',
   'No es obligatorio. Pero la guild lo agradece.',
 ] as const;

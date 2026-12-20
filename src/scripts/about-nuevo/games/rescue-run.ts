@@ -19,8 +19,8 @@ type LevelId = 'room' | 'night' | 'rain' | 'yard';
 const LEVELS: { id: LevelId; name: string; desc: string }[] = [
   { id: 'room', name: 'Cuarto', desc: 'Gatitos sueltos por el cuarto. Algunos son asustadizos.' },
   { id: 'night', name: 'Noche', desc: 'Solo ves cerca tuyo. Dicen que de noche aparece una zarigüeya.' },
-  { id: 'rain', name: 'Lluvia', desc: 'Los gatos se esconden de la lluvia: solo los ves de cerca.' },
-  { id: 'yard', name: 'Patio', desc: 'Un perro que te sigue calma a los asustadizos. Hay un pájaro: quedate quieto a su lado.' },
+  { id: 'rain', name: 'Lluvia', desc: 'Los gatos se esconden de la lluvia y solo los ves de cerca.' },
+  { id: 'yard', name: 'Patio', desc: 'Un perro que te sigue calma a los asustadizos. Hay un pájaro, quedate quieto a su lado.' },
 ];
 const POINTS: Record<Species, number> = { cat: 10, dog: 20, possum: 30, bird: 30 };
 const SPRITE: Record<Exclude<Species, 'cat'>, Sprite> = { dog: DOG, possum: POSSUM, bird: BIRD };
@@ -111,6 +111,8 @@ function play(api: GameApi, levelIndex: number) {
     });
   }
   for (let i = 0; i < freeCats; i++) spawn('cat');
+  // Solo en desarrollo: expone el estado para las pruebas automáticas. No llega al build.
+  if (import.meta.env.DEV) (window as unknown as { __rescueDebug?: object }).__rescueDebug = { animals, player, keys };
   if (level === 'yard') spawn('dog');
 
   const hud = () => {
@@ -222,7 +224,7 @@ function play(api: GameApi, levelIndex: number) {
       }
       const near = dist(a.x, a.y, player.x, player.y);
       a.hidden = level === 'rain' && a.kind === 'cat' && near > 30 && Math.floor((now + a.turnAt) / 2600) % 3 !== 0;
-      const flees = (a.scared && !calmed && near < 34) || (a.kind === 'bird' && moving && near < 26);
+      const flees = (a.scared && !calmed && !api.perk && near < 34) || (a.kind === 'bird' && moving && near < 26);
       if (flees) {
         const fx = a.x - player.x, fy = a.y - player.y, fd = Math.hypot(fx, fy) || 1;
         const sp = a.kind === 'bird' ? 90 : 48;
@@ -240,7 +242,8 @@ function play(api: GameApi, levelIndex: number) {
       a.x = Math.max(2, Math.min(W - S.w - 2, a.x + a.vx * dt));
       a.y = Math.max(2, Math.min(H - S.h - 2, a.y + a.vy * dt));
       if (a.vx) a.flip = a.vx < 0;
-      const gentle = !moving || (!a.scared && a.kind !== 'bird') || (a.scared && calmed);
+      // Varita con plumas (Mochila): los asustadizos también se dejan llevar aunque llegues corriendo.
+      const gentle = !moving || (!a.scared && a.kind !== 'bird') || (a.scared && (calmed || api.perk));
       const canCatch = a.kind === 'bird' ? !moving : gentle || Math.random() < 0.04;
       if (near < 12 && followers.length < MAX_FOLLOW && canCatch) {
         a.following = true;

@@ -28,7 +28,7 @@ export function start(api: GameApi) {
     root.innerHTML = `
       <div class="pf">
         <p class="pf-title">Memorizá este sprite</p>
-        <img class="pf-target" src="${spriteURL(r.sprite, 18)}" alt="Sprite para memorizar: ${r.name}" />
+        <img class="pf-target" src="${spriteURL(r.sprite, 18)}" alt="Sprite de ${r.name} para memorizar" />
         <div class="pf-timer" aria-hidden="true"><span style="animation-duration:${r.secs}s"></span></div>
         <p class="rr-help">En ${r.secs} segundos desaparece y lo tenés que pintar de memoria.</p>
       </div>`;

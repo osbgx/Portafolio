@@ -5,7 +5,7 @@ export const devLoreEntries: DevLoreEntry[] = [
     "quote": "It's dangerous to go alone! Take this.",
     "source": "Zelda",
     "category": "Start and learning",
-    "description": "Tomé este portfolio como punto de partida y empecé mi aventura: un proyecto, muchas rutas desbloqueadas y cero garantías de tutorial.",
+    "description": "Tomé este portfolio como punto de partida y empecé mi aventura. Un proyecto, muchas rutas desbloqueadas y cero garantías de tutorial.",
     "tags": [
       "start",
       "portfolio",
@@ -16,7 +16,7 @@ export const devLoreEntries: DevLoreEntry[] = [
     "quote": "I wanna be the very best...",
     "source": "Pokemon",
     "category": "Start and learning",
-    "description": "Aprendí tecnologías, herramientas y frameworks como quien completa una Pokedex técnica: algunos evolucionaron, otros quedaron guardados para algún día.",
+    "description": "Aprendí tecnologías, herramientas y frameworks como quien completa una Pokedex técnica. Algunos evolucionaron, otros quedaron guardados para algún día.",
     "tags": [
       "learning",
       "stack",
@@ -34,20 +34,20 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "It's-a me! +1-UP",
-    "source": "Super Mario",
+    "quote": "Despite everything, it's still you.",
+    "source": "Undertale",
     "category": "Start and learning",
-    "description": "Después de una entrega pesada, recuperé energía y volví al tablero con una vida extra emocional.",
+    "description": "Después de una entrega pesada me miré al espejo y seguía siendo yo. Recuperé energía y volví al tablero.",
     "tags": [
       "reset",
       "recovery"
     ]
   },
   {
-    "quote": "Poyo! Copy Ability: CODE",
-    "source": "Kirby",
+    "quote": "Gotta catch 'em all!",
+    "source": "Pokemon",
     "category": "Start and learning",
-    "description": "Aprendí copiando patrones, adaptando buenas prácticas y absorbiendo habilidades nuevas sin romper el encanto.",
+    "description": "Aprendí copiando patrones, adaptando buenas prácticas y juntando habilidades nuevas como quien completa una colección.",
     "tags": [
       "learning",
       "patterns"
@@ -74,8 +74,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "No backlight. No excuses.",
-    "source": "Game Boy nostalgia",
+    "quote": "The right man in the wrong place can make all the difference in the world.",
+    "source": "Half-Life 2",
     "category": "Start and learning",
     "description": "Trabajé con recursos limitados, herramientas incomodas o condiciones poco ideales, pero igual saqué el resultado adelante.",
     "tags": [
@@ -94,10 +94,10 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Creeper? Aww man...",
-    "source": "Minecraft",
+    "quote": "You were almost a Jill sandwich!",
+    "source": "Resident Evil",
     "category": "Debugging",
-    "description": "Detecté un problema tarde, reaccioné rápido y evité que todo explotara en producción como una casa mal iluminada.",
+    "description": "Detecté un problema tarde, reaccioné rápido y evité por poco que todo se aplastara en producción.",
     "tags": [
       "incident",
       "production"
@@ -114,28 +114,28 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Nani?!",
-    "source": "Anime meme",
+    "quote": "But nobody came.",
+    "source": "Undertale",
     "category": "Debugging",
-    "description": "Un error desapareció sin explicación. No lo cuestioné. A veces el universo te da una salida y hay que aceptarla.",
+    "description": "Un error desapareció sin explicación. Lo fui a buscar y no había nadie. No lo cuestioné. A veces el universo te da una salida y hay que aceptarla.",
     "tags": [
       "weird-bug",
       "mystery"
     ]
   },
   {
-    "quote": "It works on my machine.",
-    "source": "Dev meme",
+    "quote": "Houston, we have a problem.",
+    "source": "Apollo 13",
     "category": "Debugging",
-    "description": "Aprendí que si solo funciona en mi entorno, todavía no funciona de verdad.",
+    "description": "Aprendí que si solo funciona en mi entorno, todavía no funciona de verdad. Mejor avisar el problema temprano que descubrirlo en producción.",
     "tags": [
       "environment",
       "deploy"
     ]
   },
   {
-    "quote": "JavaScript happened.",
-    "source": "JavaScript",
+    "quote": "Nothing is true, everything is permitted.",
+    "source": "Assassin's Creed",
     "category": "Debugging",
     "description": "Algo raro pasó, era JavaScript, y de alguna manera terminó funcionando.",
     "tags": [
@@ -144,27 +144,27 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Regex summoned a demon.",
-    "source": "Dev culture",
+    "quote": "Rip and tear, until it is done.",
+    "source": "Doom",
     "category": "Debugging",
-    "description": "Escribi una expresión regular que funcionaba, aunque ya nadie quería mirarla directamente.",
+    "description": "Me peleé con una expresión regular hasta que funcionó, aunque ya nadie quería mirarla directamente.",
     "tags": [
       "regex",
       "dark-magic"
     ]
   },
   {
-    "quote": "Task failed successfully.",
-    "source": "Meme",
+    "quote": "Thank you Mario! But our princess is in another castle!",
+    "source": "Super Mario",
     "category": "Debugging",
-    "description": "Algo salió mal, pero el resultado terminó siendo útil. No preguntes demasiado.",
+    "description": "Terminé la tarea y resultó que el problema real estaba en otro lado. Igual sirvió para llegar.",
     "tags": [
       "unexpected-result"
     ]
   },
   {
-    "quote": "This is fine.",
-    "source": "Meme",
+    "quote": "Wind's howling.",
+    "source": "The Witcher 3",
     "category": "Debugging",
     "description": "Seguí trabajando aunque todo alrededor estaba en modo incendio corporativo.",
     "tags": [
@@ -173,8 +173,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "The Backrooms.",
-    "source": "Backrooms",
+    "quote": "The net is vast and infinite.",
+    "source": "Ghost in the Shell",
     "category": "Debugging",
     "description": "Entre a un sistema legacy con pasillos infinitos, carpetas raras y una arquitectura que no respetaba las leyes físicas.",
     "tags": [
@@ -193,7 +193,7 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Life finds a way.",
+    "quote": "Life, uh, finds a way.",
     "source": "Jurassic Park",
     "category": "Debugging",
     "description": "El bug encontró una forma completamente nueva de aparecer.",
@@ -223,8 +223,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "You have met with a terrible fate, haven't you?",
-    "source": "Majora's Mask",
+    "quote": "You've met with a terrible fate, haven't you?",
+    "source": "Zelda",
     "category": "Debugging",
     "description": "Descubrí que el bug venía de una dependencia externa y no de mi código. Dolió igual, pero al menos no era culpa mía.",
     "tags": [
@@ -233,7 +233,7 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "That is no moon.",
+    "quote": "That's no moon.",
     "source": "Star Wars",
     "category": "Debugging",
     "description": "Descubrí que el bug pequeño era en realidad un problema gigante disfrazado de detalle.",
@@ -243,7 +243,7 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "R2-D2 scream.",
+    "quote": "I've got a bad feeling about this.",
     "source": "Star Wars",
     "category": "Debugging",
     "description": "Algo falló sin explicación aparente, hizo ruido, me asustó y después resultó ser una configuración mínima.",
@@ -253,8 +253,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Line clear! TETRIS!",
-    "source": "Tetris",
+    "quote": "I feel the need... the need for speed!",
+    "source": "Top Gun",
     "category": "Data and optimization",
     "description": "Optimicé una consulta pesada hasta verla desaparecer de cinco minutos a dos segundos.",
     "tags": [
@@ -264,7 +264,7 @@ export const devLoreEntries: DevLoreEntry[] = [
   },
   {
     "quote": "The numbers, Mason! What do they mean?",
-    "source": "Call of Duty: Black Ops",
+    "source": "Call of Duty",
     "category": "Data and optimization",
     "description": "Encontré sentido en datos que parecían escritos por un oráculo con sueño.",
     "tags": [
@@ -273,8 +273,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "SELECT * FROM caos.",
-    "source": "SQL",
+    "quote": "Don't panic.",
+    "source": "The Hitchhiker's Guide to the Galaxy",
     "category": "Data and optimization",
     "description": "Transformé datos desordenados en información útil para decidir mejor.",
     "tags": [
@@ -283,28 +283,28 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Dashboard unlocked.",
-    "source": "BI and analytics",
+    "quote": "Hey! Listen!",
+    "source": "Zelda",
     "category": "Data and optimization",
-    "description": "Convertí datos crudos en una vista clara, útil y entendible para negocio.",
+    "description": "Convertí datos crudos en una vista clara que por fin hizo que negocio escuchara lo que los números venían diciendo.",
     "tags": [
       "dashboard",
       "business-intelligence"
     ]
   },
   {
-    "quote": "Pythonic enough.",
-    "source": "Python",
+    "quote": "I have spoken.",
+    "source": "The Mandalorian",
     "category": "Data and optimization",
-    "description": "Resolví algo de forma simple, legible y sin hacerme el alquimista del código.",
+    "description": "Resolví algo de forma simple y legible, sin hacerme el alquimista del código ni discutir más de la cuenta.",
     "tags": [
       "python",
       "simplicity"
     ]
   },
   {
-    "quote": "The model is learning.",
-    "source": "Machine learning",
+    "quote": "For science. You monster.",
+    "source": "Portal",
     "category": "Data and optimization",
     "description": "Probé, ajuste y validé hasta que el resultado dejó de parecer una apuesta.",
     "tags": [
@@ -313,8 +313,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Diamonds!",
-    "source": "Minecraft",
+    "quote": "X never, ever marks the spot.",
+    "source": "Indiana Jones",
     "category": "Data and optimization",
     "description": "Encontré una mejora valiosa después de picar entre logs, queries y documentación enterrada.",
     "tags": [
@@ -383,7 +383,7 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Red pill.",
+    "quote": "Welcome to the real world.",
     "source": "The Matrix",
     "category": "Architecture and refactor",
     "description": "Acepté la realidad incomoda del sistema legacy y dejé de vivir en la ilusión de que solo era un ajuste rápido.",
@@ -453,8 +453,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Morph Ball moment.",
-    "source": "Metroid",
+    "quote": "Never tell me the odds!",
+    "source": "Star Wars",
     "category": "Architecture and refactor",
     "description": "Me adapté a un deadline imposible, comprimí el alcance y encontré una forma elegante de pasar por un espacio ridículamente estrecho.",
     "tags": [
@@ -463,8 +463,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "The baby Metroid remembers you.",
-    "source": "Metroid",
+    "quote": "I'll be back.",
+    "source": "Terminator",
     "category": "Architecture and refactor",
     "description": "Volví a un proyecto viejo y todavía recordaba su lógica interna. Más o menos. Con cicatrices.",
     "tags": [
@@ -513,10 +513,10 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "!",
-    "source": "Metal Gear Solid",
+    "quote": "I'll take a potato chip... and eat it!",
+    "source": "Death Note",
     "category": "Delivery and focus",
-    "description": "Encontré un error donde nadie estaba mirando. Sigilo, logs y una alarma mental bien puesta.",
+    "description": "Encontré un error donde nadie estaba mirando, con sigilo, logs y una calma sospechosa.",
     "tags": [
       "detection",
       "debugging"
@@ -543,10 +543,10 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Total Concentration.",
+    "quote": "No matter how many people you may lose, you have no choice but to go on living.",
     "source": "Demon Slayer",
     "category": "Delivery and focus",
-    "description": "Entre en modo foco absoluto y saqué una tarea difícil sin dispersarme.",
+    "description": "Un proyecto salió mal y aun así tocaba seguir con el siguiente. Foco, aprendizaje y adelante.",
     "tags": [
       "focus",
       "execution"
@@ -566,35 +566,35 @@ export const devLoreEntries: DevLoreEntry[] = [
     "quote": "All-out attack!",
     "source": "Persona",
     "category": "Delivery and focus",
-    "description": "Ataque un problema desde todos los ángulos: análisis, código, datos y testing. Esta vez no quedo de pie.",
+    "description": "Ataqué un problema desde todos los ángulos, con análisis, código, datos y testing. Esta vez no quedo de pie.",
     "tags": [
       "execution",
       "teamwork"
     ]
   },
   {
-    "quote": "I'll reveal your true form!",
-    "source": "Persona",
+    "quote": "When you have eliminated the impossible, whatever remains, however improbable, must be the truth.",
+    "source": "Sherlock Holmes",
     "category": "Delivery and focus",
-    "description": "Analicé un problema hasta quitarle la mascara: no era magia negra, era mala validación.",
+    "description": "Analicé un problema hasta quitarle la máscara. No era magia negra, era mala validación.",
     "tags": [
       "analysis",
       "root-cause"
     ]
   },
   {
-    "quote": "Hadouken! Shoryuken!",
+    "quote": "You must defeat Sheng Long to stand a chance.",
     "source": "Street Fighter",
     "category": "Delivery and focus",
-    "description": "Entregué una feature antes del deadline con la energía de un combo bien ejecutado: directo, limpio y con impacto visible.",
+    "description": "Antes de entregar la feature tuve que vencer a un sistema legacy que nadie quería tocar. Salió antes del deadline.",
     "tags": [
       "delivery",
       "impact"
     ]
   },
   {
-    "quote": "Fight!",
-    "source": "Street Fighter",
+    "quote": "Go beyond the impossible and kick reason to the curb!",
+    "source": "Gurren Lagann",
     "category": "Delivery and focus",
     "description": "Empecé una tarea difícil sin dudar. A veces la mejor estrategia es entrar al ring y dejar de mirar el backlog.",
     "tags": [
@@ -623,7 +623,7 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Summoner's Rift - my second home.",
+    "quote": "Welcome to Summoner's Rift!",
     "source": "League of Legends",
     "category": "Delivery and focus",
     "description": "Pasé tantas horas resolviendo tickets, bugs y builds que el entorno de desarrollo ya parecía mi segundo mapa competitivo.",
@@ -633,8 +633,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "300 300 300 100 300 300 50 ...miss",
-    "source": "osu!",
+    "quote": "YOU DIED",
+    "source": "Dark Souls",
     "category": "Delivery and focus",
     "description": "Todo venía perfecto hasta que un detalle mínimo arruinó la racha. Dolió, pero dejó aprendizaje.",
     "tags": [
@@ -643,8 +643,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Mission start!",
-    "source": "Mega Man X",
+    "quote": "I'm going on an adventure!",
+    "source": "The Hobbit",
     "category": "Delivery and focus",
     "description": "Inicié un proyecto personal que venía postergando desde hace demasiadas versiones de mi mismo.",
     "tags": [
@@ -653,8 +653,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Return by Death - start over from zero.",
-    "source": "Re:Zero",
+    "quote": "You cannot give up just yet...",
+    "source": "Undertale",
     "category": "Persistence",
     "description": "Rehíce un proyecto desde cero, aprendí de cada intento fallido y volví con más contexto, menos miedo y mejores commits.",
     "tags": [
@@ -663,7 +663,7 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "You're filled with determination.",
+    "quote": "You are filled with determination.",
     "source": "Undertale",
     "category": "Persistence",
     "description": "Probé, fallé, ajuste y seguí hasta que funcionó.",
@@ -673,8 +673,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "I'm not done yet!",
-    "source": "Jujutsu Kaisen",
+    "quote": "I'm not gonna run away, I never go back on my word!",
+    "source": "Naruto",
     "category": "Persistence",
     "description": "Seguí iterando cuando la primera versión todavía pedía perdón.",
     "tags": [
@@ -693,8 +693,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Proceed.",
-    "source": "Deltarune",
+    "quote": "If you're always worried about crushing the ants beneath you... you won't be able to walk.",
+    "source": "Berserk",
     "category": "Persistence",
     "description": "Tomé una decisión técnica incomoda, pero necesaria. No era bonita, era correcta.",
     "tags": [
@@ -713,8 +713,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "A warrior's spirit never dies.",
-    "source": "Shonen vibes",
+    "quote": "Don't you dare go Hollow.",
+    "source": "Dark Souls",
     "category": "Persistence",
     "description": "Seguí intentando aunque la solución anterior hubiera caído en combate. El código puede fallar; la voluntad no debería.",
     "tags": [
@@ -743,8 +743,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Bojji nunca se rindió.",
-    "source": "Ousama Ranking",
+    "quote": "A true warrior doesn't need a sword.",
+    "source": "Vinland Saga",
     "category": "Team and clients",
     "description": "Seguí avanzando aunque la tarea parecía más grande que mis recursos iniciales.",
     "tags": [
@@ -753,8 +753,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Power of Friendship.",
-    "source": "Anime trope",
+    "quote": "Believe in the me that believes in you!",
+    "source": "Gurren Lagann",
     "category": "Team and clients",
     "description": "Hice pair programming sin invocar violencia interna. Dos cerebros, una pantalla y suficientes acuerdos para que el código sobreviviera.",
     "tags": [
@@ -773,8 +773,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Now it's our moment!",
-    "source": "Xenoblade Chronicles",
+    "quote": "You've got a friend in me.",
+    "source": "Toy Story",
     "category": "Team and clients",
     "description": "Colaboré con alguien y salió mejor de lo esperado. Compartir contexto si funciona.",
     "tags": [
@@ -786,14 +786,14 @@ export const devLoreEntries: DevLoreEntry[] = [
     "quote": "Objection! Take that!",
     "source": "Ace Attorney",
     "category": "Team and clients",
-    "description": "Defendí una decisión técnica con evidencia, datos y argumentos sólidos. No fue opinion: fue debugging del debate.",
+    "description": "Defendí una decisión técnica con evidencia, datos y argumentos sólidos. No fue opinión, fue debugging del debate.",
     "tags": [
       "debate",
       "evidence"
     ]
   },
   {
-    "quote": "Get in the robot, Shinji.",
+    "quote": "I mustn't run away.",
     "source": "Evangelion",
     "category": "Team and clients",
     "description": "Asumí esa tarea incomoda que venía pateando hace rato. No fue épico, pero fue necesario.",
@@ -823,7 +823,7 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Perfectly balanced.",
+    "quote": "Perfectly balanced, as all things should be.",
     "source": "Avengers",
     "category": "Team and clients",
     "description": "Ajuste una solución hasta equilibrar rendimiento, simplicidad y mantenibilidad.",
@@ -834,7 +834,7 @@ export const devLoreEntries: DevLoreEntry[] = [
   },
   {
     "quote": "Press F to pay respects.",
-    "source": "Call of Duty / Meme",
+    "source": "Call of Duty",
     "category": "Team and clients",
     "description": "Acepté que una idea no funcionaba y la descarté antes de perder más tiempo.",
     "tags": [
@@ -843,7 +843,7 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Build more farms. Wololo!",
+    "quote": "Wololo!",
     "source": "Age of Empires",
     "category": "Automation and tooling",
     "description": "Convertí a un cliente del Excel eterno a un sistema real. La resistencia fue fuerte, pero la automatización ganó la partida.",
@@ -863,8 +863,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Works in Docker.",
-    "source": "Docker",
+    "quote": "Close the world, open the nExt.",
+    "source": "Serial Experiments Lain",
     "category": "Automation and tooling",
     "description": "Encapsulé el caos hasta que dejó de depender del humor de mi máquina local.",
     "tags": [
@@ -873,8 +873,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "I use Linux, btw.",
-    "source": "Linux",
+    "quote": "I'm Commander Shepard, and this is my favorite store on the Citadel.",
+    "source": "Mass Effect 2",
     "category": "Automation and tooling",
     "description": "Configuré mi entorno hasta que funcionó exactamente como quería, con una cantidad cuestionable de orgullo.",
     "tags": [
@@ -883,8 +883,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Installing Arch, btw.",
-    "source": "Arch Linux",
+    "quote": "I will take the Ring to Mordor. Though... I do not know the way.",
+    "source": "The Lord of the Rings",
     "category": "Automation and tooling",
     "description": "Intenté instalar Linux sin leer nada y terminé aprendiendo más sobre particiones que cualquier humano debería.",
     "tags": [
@@ -893,8 +893,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "It compiled.",
-    "source": "Dev culture",
+    "quote": "It's alive! It's alive!",
+    "source": "Frankenstein",
     "category": "Automation and tooling",
     "description": "Después de varios errores crípticos, el proyecto compiló. No celebré mucho para no asustarlo.",
     "tags": [
@@ -903,8 +903,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Git commit -m 'final_final_v2'.",
-    "source": "Git",
+    "quote": "You keep using that word. I do not think it means what you think it means.",
+    "source": "The Princess Bride",
     "category": "Automation and tooling",
     "description": "Aprendí por las malas que nombrar bien los cambios también es parte del trabajo.",
     "tags": [
@@ -913,8 +913,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Ship it.",
-    "source": "Product and dev culture",
+    "quote": "Punch it, Chewie!",
+    "source": "Star Wars",
     "category": "Automation and tooling",
     "description": "Entregué una versión suficientemente buena, funcional y lista para generar feedback real.",
     "tags": [
@@ -923,18 +923,18 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Skill issue.",
-    "source": "Internet meme",
+    "quote": "Wax on, wax off.",
+    "source": "The Karate Kid",
     "category": "Automation and tooling",
-    "description": "Acepté que el problema no era la herramienta: era mi falta de contexto. Luego mejore.",
+    "description": "Acepté que el problema no era la herramienta sino mi falta de contexto. Luego mejore.",
     "tags": [
       "learning",
       "humility"
     ]
   },
   {
-    "quote": "Git gud.",
-    "source": "Gaming and dev meme",
+    "quote": "Hesitation is defeat.",
+    "source": "Sekiro",
     "category": "Automation and tooling",
     "description": "Me enfrente a una herramienta difícil hasta que dejó de parecer magia hostil.",
     "tags": [
@@ -943,8 +943,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Stack Overflow saved my life.",
-    "source": "Dev culture",
+    "quote": "Help me, Obi-Wan Kenobi. You're my only hope.",
+    "source": "Star Wars",
     "category": "Automation and tooling",
     "description": "Encontré una respuesta de hace once años que resolvió un problema de hoy. Patrimonio cultural de la humanidad.",
     "tags": [
@@ -966,14 +966,14 @@ export const devLoreEntries: DevLoreEntry[] = [
     "quote": "Equivalent exchange.",
     "source": "Fullmetal Alchemist",
     "category": "Anime and narrative",
-    "description": "Aprendí que toda solución tiene costo: rendimiento, tiempo, simplicidad o mantenibilidad. Nada sale gratis.",
+    "description": "Aprendí que toda solución cuesta algo, ya sea rendimiento, tiempo, simplicidad o mantenibilidad. Nada sale gratis.",
     "tags": [
       "tradeoffs",
       "architecture"
     ]
   },
   {
-    "quote": "The world is cruel, but also beautiful.",
+    "quote": "The world is cruel, but also very beautiful.",
     "source": "Attack on Titan",
     "category": "Anime and narrative",
     "description": "Trabajé con un sistema difícil, heredado y caótico, pero encontré valor real debajo del dolor.",
@@ -1013,8 +1013,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "The future rules.",
-    "source": "Chainsaw Man",
+    "quote": "Yare yare daze.",
+    "source": "JoJo's Bizarre Adventure",
     "category": "Anime and narrative",
     "description": "Acepté una solución rara, práctica y caótica porque resolvía el problema real.",
     "tags": [
@@ -1023,8 +1023,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "One punch.",
-    "source": "One Punch Man",
+    "quote": "Flawless victory.",
+    "source": "Mortal Kombat",
     "category": "Anime and narrative",
     "description": "Resolví un problema enorme con un cambio pequeño y ridículamente efectivo.",
     "tags": [
@@ -1033,8 +1033,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "It's the journey that matters.",
-    "source": "Frieren",
+    "quote": "All we have to decide is what to do with the time that is given us.",
+    "source": "The Lord of the Rings",
     "category": "Anime and narrative",
     "description": "Un proyecto largo me enseñó más por el camino que por el resultado final.",
     "tags": [
@@ -1043,8 +1043,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Let him cook.",
-    "source": "Dungeon Meshi / Meme",
+    "quote": "Anyone can cook.",
+    "source": "Ratatouille",
     "category": "Anime and narrative",
     "description": "Me dieron espacio para probar una solución y terminé sirviendo algo bastante decente.",
     "tags": [
@@ -1053,8 +1053,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Bocchi mode activated.",
-    "source": "Bocchi the Rock",
+    "quote": "No matter where you go, everyone's connected.",
+    "source": "Serial Experiments Lain",
     "category": "Anime and narrative",
     "description": "Me tocó salir de la zona de confort, comunicar mejor y sobrevivir socialmente al proceso.",
     "tags": [
@@ -1063,7 +1063,7 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "The world is mine.",
+    "quote": "Sekai de ichiban ohimesama.",
     "source": "Hatsune Miku / Vocaloid",
     "category": "Anime and narrative",
     "description": "Me apropié de una entrega con confianza, estilo y un poco de drama innecesario, como corresponde.",
@@ -1103,7 +1103,7 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "Order 66.",
+    "quote": "Execute Order 66.",
     "source": "Star Wars",
     "category": "Culture pop",
     "description": "Tuve que eliminar código viejo que traicionaba silenciosamente al sistema desde adentro.",
@@ -1133,8 +1133,8 @@ export const devLoreEntries: DevLoreEntry[] = [
     ]
   },
   {
-    "quote": "One does not simply.",
-    "source": "The Lord of the Rings / Meme",
+    "quote": "One does not simply walk into Mordor.",
+    "source": "The Lord of the Rings",
     "category": "Culture pop",
     "description": "Subestimé una tarea que parecía simple y terminé descubriendo tres capas de complejidad ancestral.",
     "tags": [
@@ -1190,6 +1190,355 @@ export const devLoreEntries: DevLoreEntry[] = [
     "tags": [
       "debugging",
       "learning"
+    ]
+  },
+  {
+    "quote": "I don't like sand. It's coarse and rough and irritating and it gets everywhere.",
+    "source": "Star Wars",
+    "category": "Debugging",
+    "description": "Un bug chiquito terminó apareciendo en todos los módulos. Áspero, molesto y en todas partes.",
+    "tags": [
+      "debugging",
+      "bugs"
+    ]
+  },
+  {
+    "quote": "Sir, finishing this fight.",
+    "source": "Halo",
+    "category": "Delivery and focus",
+    "description": "Llegué al último tramo del proyecto cansado, pero con la decisión tomada. Esto se termina.",
+    "tags": [
+      "delivery",
+      "focus"
+    ]
+  },
+  {
+    "quote": "Thought I'd try shooting my way out. Mix things up a little.",
+    "source": "Halo",
+    "category": "Debugging",
+    "description": "Cuando el plan elegante no funcionó, probé la solución directa. A veces fuerza bruta y un buen log alcanzan.",
+    "tags": [
+      "debugging",
+      "pragmatism"
+    ]
+  },
+  {
+    "quote": "I need a weapon.",
+    "source": "Halo",
+    "category": "Automation and tooling",
+    "description": "Antes de pelear con el problema, armé la herramienta correcta, ya fuera un script, un atajo o una automatización.",
+    "tags": [
+      "tooling",
+      "automation"
+    ]
+  },
+  {
+    "quote": "Were it so easy.",
+    "source": "Halo",
+    "category": "Architecture and refactor",
+    "description": "Alguien dijo que el cambio era de cinco minutos. Lo miré, suspiré y empecé a listar dependencias.",
+    "tags": [
+      "architecture",
+      "estimation"
+    ]
+  },
+  {
+    "quote": "Dawn of the first day.",
+    "source": "Zelda",
+    "category": "Delivery and focus",
+    "description": "Primer día de un sprint nuevo. Todo parece posible y el reloj todavía no da miedo.",
+    "tags": [
+      "delivery",
+      "planning"
+    ]
+  },
+  {
+    "quote": "Open your eyes... Wake up, Link.",
+    "source": "Zelda",
+    "category": "Start and learning",
+    "description": "Volví a un proyecto después de mucho tiempo y tuve que despertar de a poco, recordando dónde estaba cada cosa.",
+    "tags": [
+      "learning",
+      "legacy"
+    ]
+  },
+  {
+    "quote": "Courage need not be remembered, for it is never forgotten.",
+    "source": "Zelda",
+    "category": "Persistence",
+    "description": "Lo que aprendí en los proyectos difíciles no quedó en un documento. Quedó en cómo encaro los siguientes.",
+    "tags": [
+      "persistence",
+      "learning"
+    ]
+  },
+  {
+    "quote": "Pikachu, I choose you!",
+    "source": "Pokemon",
+    "category": "Architecture and refactor",
+    "description": "Elegí la herramienta para el proyecto por lo que el problema necesitaba, no por moda.",
+    "tags": [
+      "architecture",
+      "stack"
+    ]
+  },
+  {
+    "quote": "Team Rocket's blasting off again!",
+    "source": "Pokemon",
+    "category": "Debugging",
+    "description": "El mismo bug volvió por tercera vez y por tercera vez salió volando. Algún día va a aprender.",
+    "tags": [
+      "debugging",
+      "regressions"
+    ]
+  },
+  {
+    "quote": "There's a time and place for everything, but not now.",
+    "source": "Pokemon",
+    "category": "Delivery and focus",
+    "description": "Tuve una idea brillante en medio de una entrega y la anoté para después. Disciplina de entrenador.",
+    "tags": [
+      "focus",
+      "scope"
+    ]
+  },
+  {
+    "quote": "It's not very effective...",
+    "source": "Pokemon",
+    "category": "Debugging",
+    "description": "Probé una solución que en teoría era perfecta. En la práctica, no fue muy efectiva.",
+    "tags": [
+      "debugging"
+    ]
+  },
+  {
+    "quote": "Believe it!",
+    "source": "Naruto",
+    "category": "Persistence",
+    "description": "Me comprometí con una meta que parecía demasiado grande y la repetí hasta creérmela.",
+    "tags": [
+      "persistence",
+      "goals"
+    ]
+  },
+  {
+    "quote": "Those who break the rules are scum, but those who abandon their friends are worse than scum.",
+    "source": "Naruto",
+    "category": "Team and clients",
+    "description": "Preferí romper un plan antes que dejar a un compañero solo con un problema.",
+    "tags": [
+      "team",
+      "collaboration"
+    ]
+  },
+  {
+    "quote": "It's over 9000!",
+    "source": "Dragon Ball Z",
+    "category": "Data and optimization",
+    "description": "Vi la cantidad de registros de la tabla y entendí que esa consulta iba a necesitar un índice.",
+    "tags": [
+      "data",
+      "performance"
+    ]
+  },
+  {
+    "quote": "Kamehameha!",
+    "source": "Dragon Ball",
+    "category": "Delivery and focus",
+    "description": "Junté energía durante días y la descargué en un solo deploy.",
+    "tags": [
+      "delivery",
+      "deploy"
+    ]
+  },
+  {
+    "quote": "You should enjoy the little detours to the fullest. Because that's where you'll find the things more important than what you want.",
+    "source": "Hunter x Hunter",
+    "category": "Start and learning",
+    "description": "Los desvíos de un proyecto me enseñaron cosas que el plan original nunca hubiera cubierto.",
+    "tags": [
+      "learning",
+      "curiosity"
+    ]
+  },
+  {
+    "quote": "Dedicate your hearts!",
+    "source": "Attack on Titan",
+    "category": "Team and clients",
+    "description": "Un equipo chico, un objetivo claro y todos empujando para el mismo lado.",
+    "tags": [
+      "team",
+      "commitment"
+    ]
+  },
+  {
+    "quote": "If you win, you live. If you lose, you die. If you don't fight, you can't win!",
+    "source": "Attack on Titan",
+    "category": "Persistence",
+    "description": "Un problema que no se enfrenta no se resuelve solo. Hay que entrar.",
+    "tags": [
+      "persistence",
+      "courage"
+    ]
+  },
+  {
+    "quote": "A lesson without pain is meaningless.",
+    "source": "Fullmetal Alchemist",
+    "category": "Debugging",
+    "description": "El error en producción dolió, pero nunca más me olvidé de esa validación.",
+    "tags": [
+      "debugging",
+      "learning"
+    ]
+  },
+  {
+    "quote": "I am justice!",
+    "source": "Death Note",
+    "category": "Architecture and refactor",
+    "description": "Me sentí muy seguro de un refactor. Por suerte los tests me bajaron a tierra a tiempo.",
+    "tags": [
+      "refactor",
+      "tests"
+    ]
+  },
+  {
+    "quote": "Throughout Heaven and Earth, I alone am the honored one.",
+    "source": "Jujutsu Kaisen",
+    "category": "Debugging",
+    "description": "Encontré el bug que nadie encontraba. Me permití cinco minutos de arrogancia.",
+    "tags": [
+      "debugging",
+      "wins"
+    ]
+  },
+  {
+    "quote": "Stand proud. You're strong.",
+    "source": "Jujutsu Kaisen",
+    "category": "Team and clients",
+    "description": "Le dije a alguien del equipo que su trabajo estaba bien hecho. Hace falta decirlo más seguido.",
+    "tags": [
+      "team",
+      "feedback"
+    ]
+  },
+  {
+    "quote": "Set your heart ablaze.",
+    "source": "Demon Slayer",
+    "category": "Persistence",
+    "description": "Hubo días sin ganas en los que lo único que quedaba era empezar igual.",
+    "tags": [
+      "persistence",
+      "motivation"
+    ]
+  },
+  {
+    "quote": "Plus Ultra!",
+    "source": "My Hero Academia",
+    "category": "Delivery and focus",
+    "description": "Fui un poco más allá del requisito mínimo cuando valía la pena hacerlo.",
+    "tags": [
+      "delivery",
+      "quality"
+    ]
+  },
+  {
+    "quote": "Waku waku!",
+    "source": "Spy x Family",
+    "category": "Start and learning",
+    "description": "Abrí la documentación de una herramienta nueva con la emoción de un estreno.",
+    "tags": [
+      "learning",
+      "curiosity"
+    ]
+  },
+  {
+    "quote": "Whatever happens, happens.",
+    "source": "Cowboy Bebop",
+    "category": "Delivery and focus",
+    "description": "Hice todo lo que estaba en mis manos antes del deploy. Lo demás ya no dependía de mí.",
+    "tags": [
+      "delivery",
+      "calm"
+    ]
+  },
+  {
+    "quote": "Once you've met someone, you never really forget them.",
+    "source": "Spirited Away",
+    "category": "Team and clients",
+    "description": "Clientes y compañeros con los que trabajé siguen en mi forma de hacer las cosas.",
+    "tags": [
+      "team",
+      "clients"
+    ]
+  },
+  {
+    "quote": "Bankai!",
+    "source": "Bleach",
+    "category": "Automation and tooling",
+    "description": "Saqué la herramienta pesada que guardo para emergencias y el problema se rindió.",
+    "tags": [
+      "tooling",
+      "automation"
+    ]
+  },
+  {
+    "quote": "Lelouch vi Britannia commands you!",
+    "source": "Code Geass",
+    "category": "Automation and tooling",
+    "description": "Escribí un script que ejecuta todo con una sola orden. Absoluto, como un Geass.",
+    "tags": [
+      "automation",
+      "scripts"
+    ]
+  },
+  {
+    "quote": "This may be a game, but it isn't something you play.",
+    "source": "Sword Art Online",
+    "category": "Architecture and refactor",
+    "description": "Tratar producción como un entorno de pruebas es un juego. Uno que no conviene jugar.",
+    "tags": [
+      "architecture",
+      "production"
+    ]
+  },
+  {
+    "quote": "Stand up and walk. Keep moving forward. You've got two good legs.",
+    "source": "Fullmetal Alchemist",
+    "category": "Debugging",
+    "description": "Ejecuté un comando sin revisar el entorno y rompí algo. Me levanté, lo arreglé y seguí adelante.",
+    "tags": [
+      "debugging",
+      "production"
+    ]
+  },
+  {
+    "quote": "Believe in the heart of the cards.",
+    "source": "Yu-Gi-Oh!",
+    "category": "Persistence",
+    "description": "El plan tenía riesgo, pero confié en lo que había preparado y salió.",
+    "tags": [
+      "persistence",
+      "trust"
+    ]
+  },
+  {
+    "quote": "I am mad scientist. It's so cool! Sonuvabitch.",
+    "source": "Steins;Gate",
+    "category": "Automation and tooling",
+    "description": "Armé una automatización tan rebuscada como efectiva. Laboratorio de gadgets del futuro, versión oficina.",
+    "tags": [
+      "automation",
+      "experiments"
+    ]
+  },
+  {
+    "quote": "Congratulations!",
+    "source": "Evangelion",
+    "category": "Team and clients",
+    "description": "Cerramos un proyecto largo y todos aplaudieron. Sin explicaciones, solo alivio.",
+    "tags": [
+      "team",
+      "delivery"
     ]
   }
 ];

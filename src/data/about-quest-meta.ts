@@ -5,7 +5,7 @@ type BaseQuest = {
 };
 
 const questMetadata = [
-  { id: 'installing-arch', arc: 'Origin Tech Chaos', type: 'Tutorial Disaster', reward: '+2 Linux Trauma · +1 Partition Sense', statGain: 'INT +1 · PATIENCE +1', status: 'COMPLETED', mood: 'Ah sí, la clásica: tocar particiones sin entender particiones.' },
+  { id: 'installing-arch', arc: 'Origin Tech Chaos', type: 'Tutorial Disaster', reward: '+2 Linux Trauma · +1 Partition Sense', statGain: 'INT +1 · PATIENCE +1', status: 'COMPLETED', mood: 'Ah sí, la clásica. Tocar particiones sin entender particiones.' },
   { id: 'redstone-degree', arc: 'Origin Tech Chaos', type: 'Server Incident', reward: '+2 Systems Thinking · +1 Modpack Regret', statGain: 'SYS +2 · PATIENCE +1', status: 'COMPLETED', mood: 'Cinco minutos de uptime. Récord personal del reactor.' },
   { id: 'phoenix-down', arc: 'Origin Tech Chaos', type: 'Hardware Necromancy', reward: '+3 Recovery Luck · Sketchy USB Cable', statGain: 'LCK +3 · FAITH +1', status: 'COMPLETED?', mood: 'No debería haber funcionado. Eso es justamente lo hermoso.' },
   { id: 'mission-failed-successfully', arc: 'Builder Brain', type: 'Automation Goblin', reward: '+1 Automation Instinct · +10 Dopamine', statGain: 'AUTO +1 · MOOD +10', status: 'COMPLETED', mood: 'Diez segundos al día no cambian el mundo, pero cambian el alma.' },

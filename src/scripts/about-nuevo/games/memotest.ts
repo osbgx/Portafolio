@@ -1,8 +1,8 @@
-import { ICON_CROWN, ICON_DINO, ICON_MASK, ICON_PICKAXE, ICON_PILLS, ICON_RING, ICON_SABER, ICON_SWORD, spriteURL, type Sprite } from '../pixel';
+import { ICON_CROWN, ICON_DINO, ICON_MASK, ICON_PILLS, ICON_RING, ICON_SABER, ICON_SKULL, ICON_SWORD, spriteURL, type Sprite } from '../pixel';
 import type { GameApi } from '../types';
 
 /**
- * Memotest de referencias: 8 pares con obras que me marcaron. Cada par encontrado muestra
+ * Memotest de referencias: 8 pares con obras que me gustan. Cada par encontrado muestra
  * la frase y lo que significa para mí (sale del Dev Lore).
  */
 const ICONS: Record<string, Sprite> = {
@@ -12,7 +12,7 @@ const ICONS: Record<string, Sprite> = {
   got: ICON_CROWN,
   matrix: ICON_PILLS,
   persona: ICON_MASK,
-  minecraft: ICON_PICKAXE,
+  castlevania: ICON_SKULL,
   jurassic: ICON_DINO,
 };
 
@@ -95,10 +95,18 @@ export function start(api: GameApi) {
   root.addEventListener('click', onClick);
   hud();
   cards[0]?.focus();
+  // Marcapáginas (Mochila): todas las cartas a la vista durante un segundo.
+  let peekTimer = 0;
+  if (api.perk) {
+    lock = true;
+    cards.forEach((_, i) => show(i, true));
+    peekTimer = window.setTimeout(() => { cards.forEach((_, i) => show(i, false)); lock = false; }, reduceMotion ? 1400 : 1600);
+  }
 
   return () => {
     over = true;
     window.clearInterval(hudTimer);
+    window.clearTimeout(peekTimer);
     root.removeEventListener('click', onClick);
   };
 }

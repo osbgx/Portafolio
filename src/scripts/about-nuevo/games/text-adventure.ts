@@ -22,7 +22,7 @@ const EPISODES: Episode[] = [
         ],
       },
       wiki: { text: 'Leés todo. Dos veces. Instalás paso a paso y… funciona a la primera. Nadie en tu casa entiende la magnitud de lo que acaba de pasar.', ending: { id: 'sage', title: 'El camino del sabio' } },
-      forum: { text: 'Escribís "¿cómo instalo Arch?". La única respuesta dice: "leé la guía". Ganaste +1 humildad y ningún Linux.', ending: { id: 'rtfm', title: 'Leé la guía' } },
+      forum: { text: 'Escribís "¿cómo instalo Arch?". La única respuesta dice "leé la guía". Ganaste +1 humildad y ningún Linux.', ending: { id: 'rtfm', title: 'Leé la guía' } },
       boot: {
         text: 'Pantalla negra, cursor parpadeando. Encontrás una herramienta para particionar el disco. Ahí está Windows, con todos tus juegos guardados.',
         choices: [
@@ -39,7 +39,7 @@ const EPISODES: Episode[] = [
         ],
       },
       pray: { text: 'Al volver la luz, el menú de arranque muestra Windows y Arch. Nadie sabe cómo. No vuelvas a tocar nada nunca más.', ending: { id: 'miracle', title: 'Dual boot por milagro' } },
-      adult: { text: 'El adulto mira la pantalla, mira tu cara y dice "¿qué tocaste?". Soporte técnico familiar: nivel desbloqueado.', ending: { id: 'family', title: 'Soporte técnico familiar' } },
+      adult: { text: 'El adulto mira la pantalla, mira tu cara y dice "¿qué tocaste?". Soporte técnico familiar, nivel desbloqueado.', ending: { id: 'family', title: 'Soporte técnico familiar' } },
     },
   },
   {
@@ -48,7 +48,7 @@ const EPISODES: Episode[] = [
       start: {
         text: 'Tus amigos quieren un servidor de Minecraft. Tenés una PC vieja, internet de dudosa calidad y muchas ganas.',
         choices: [
-          { text: 'Vanilla: simple y estable', to: 'vanilla' },
+          { text: 'Vanilla, simple y estable', to: 'vanilla' },
           { text: 'Ponerle mods', to: 'mods' },
         ],
       },
@@ -64,7 +64,7 @@ const EPISODES: Episode[] = [
       all: {
         text: 'Arranca. Tarda once minutos en cargar. En el minuto tres, alguien construye un reactor nuclear al lado del spawn.',
         choices: [
-          { text: 'Dejarlo: es parte de la diversión', to: 'boom' },
+          { text: 'Dejarlo, es parte de la diversión', to: 'boom' },
           { text: 'Leer los logs del servidor', to: 'logs' },
         ],
       },
@@ -97,7 +97,7 @@ const EPISODES: Episode[] = [
         text: 'Backup hecho. Subís el cambio… y se rompe igual.',
         choices: [
           { text: 'Restaurar el backup', to: 'restore' },
-          { text: 'Insistir: ya casi sale', to: 'insist' },
+          { text: 'Insistir, ya casi sale', to: 'insist' },
         ],
       },
       restore: { text: 'Restaurás y en dos minutos todo vuelve a estar como antes. Por eso los dioses inventaron los backups.', ending: { id: 'gods', title: 'Bendito backup' } },

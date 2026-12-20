@@ -6,7 +6,7 @@ import type { GameApi } from '../types';
  * a producción. Los "features" dorados no se tocan. 30 segundos y 3 vidas.
  * Teclado: 1–9 (de izquierda a derecha, de arriba hacia abajo).
  */
-const DURATION = 30;
+const BASE_DURATION = 30;
 const LIVES = 3;
 
 const CODE = [
@@ -29,6 +29,8 @@ const cellOf = (k: number) => (2 - Math.floor((k - 1) / 3)) * 3 + ((k - 1) % 3);
 
 export function start(api: GameApi) {
   const { root, sfx, setHud, end, reduceMotion } = api;
+  // Café doble (Mochila): 5 segundos más.
+  const DURATION = BASE_DURATION + (api.perk ? 5 : 0);
   const bugA = spriteURL(BUG_A, 6);
   const bugB = spriteURL(BUG_B, 6);
   const feat = spriteURL(FEATURE, 6);

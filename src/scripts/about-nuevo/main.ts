@@ -1,6 +1,6 @@
 import { createSoundEngine } from './audio';
 import {
-  BIRD, CAT_ORANGE, DOG, ICON_GAMEPAD, POSSUM, spriteURL, type Sprite,
+  BIRD, CAT_ORANGE, DOG, ICON_CUP, ICON_GAMEPAD, ITEM_BOOKMARK, ITEM_DUCK, ITEM_KIT, ITEM_TREATS, ITEM_WAND, POSSUM, spriteURL, type Sprite,
 } from './pixel';
 import type { AboutNuevoData, GameApi, GameModule, GameResult } from './types';
 
@@ -11,7 +11,7 @@ const STORE_KEY = 'osbgx-about-nuevo-v1';
 const LEVELS = [
   { name: 'Desconocido', xp: 0, reward: '' },
   { name: 'Conocido', xp: 60, reward: 'Memotest desbloqueado en el Arcade.' },
-  { name: 'Amigo', xp: 220, reward: 'Modo noche del cuarto: probalo con el botón de la luna.' },
+  { name: 'Amigo', xp: 220, reward: 'Modo noche del cuarto. Probalo con el botón de la luna.' },
   { name: 'Party member', xp: 500, reward: 'Expresiones del avatar y Triaje veterinario desbloqueado.' },
   { name: 'Co-op', xp: 1000, reward: 'Nivel máximo. El final secreto pide el 100% explorado.' },
 ];
@@ -29,14 +29,14 @@ const GAMES: Record<GameId, { title: string; level: number; group?: 'michis'; ho
     group: 'michis',
     title: 'Rescue Run',
     level: 1,
-    how: 'Acercate a los animales para que te sigan (hasta 3) y llevalos a la caja. Los asustadizos se escapan si llegás corriendo. Cuatro niveles: Cuarto, Noche, Lluvia y Patio. Cada especie que rescatás se registra en la Rescue Dex. Flechas, WASD o tocando.',
+    how: 'Acercate a los animales para que te sigan (hasta 3) y llevalos a la caja. Los asustadizos se escapan si llegás corriendo. Hay cuatro niveles (Cuarto, Noche, Lluvia y Patio). Cada especie que rescatás se registra en la Rescue Dex. Flechas, WASD o tocando.',
     loader: () => import('./games/rescue-run'),
     maxXp: s => Math.min(60, Math.floor(s / 2)),
   },
   memo: {
     title: 'Memotest de referencias',
     level: 2,
-    how: 'Encontrá los 8 pares. Cada par muestra una frase que me marcó y lo que significa para mí.',
+    how: 'Encontrá los 8 pares. Cada par muestra una frase de algo que me gusta y lo que significa para mí.',
     loader: () => import('./games/memotest'),
     maxXp: s => Math.min(60, Math.floor(s / 3)),
   },
@@ -44,7 +44,7 @@ const GAMES: Record<GameId, { title: string; level: number; group?: 'michis'; ho
     group: 'michis',
     title: 'Hora de comer',
     level: 1,
-    how: 'Los gatos llegan a los platos y cada uno pide su comida: seca, húmeda o la que lleva la medicación. Elegí la comida (1 2 3) y servila (Q W E R o tocando) antes de que se les acabe la paciencia.',
+    how: 'Los gatos llegan a los platos y cada uno pide su comida, que puede ser seca, húmeda o la que lleva la medicación. Elegí la comida (1 2 3) y servila (Q W E R o tocando) antes de que se les acabe la paciencia.',
     loader: () => import('./games/feeding'),
     maxXp: s => Math.min(60, Math.floor(s / 5)),
   },
@@ -52,7 +52,7 @@ const GAMES: Record<GameId, { title: string; level: number; group?: 'michis'; ho
     group: 'michis',
     title: 'Gato en el teclado',
     level: 2,
-    how: 'Escribí la línea de código. Cuando un gato se sube al teclado te mete letras: apartalo con cariño (tocándolo o con Enter) y borrá lo que escribió.',
+    how: 'Escribí la línea de código. Cuando un gato se sube al teclado te mete letras. Apartalo con cariño (tocándolo o con Enter) y borrá lo que escribió.',
     loader: () => import('./games/keyboard-cat'),
     maxXp: s => Math.min(60, Math.floor(s / 6)),
   },
@@ -67,7 +67,7 @@ const GAMES: Record<GameId, { title: string; level: number; group?: 'michis'; ho
   quiz: {
     title: '¿De dónde es la frase?',
     level: 1,
-    how: 'Aparece una frase que me marcó y tenés que adivinar de qué obra es. 10 rondas, 4 opciones (1 2 3 4). Cada acierto suma una carta a tu álbum de Dev Lore.',
+    how: 'Aparece una frase de algo que me gusta (juegos, series, películas, anime) y tenés que adivinar de qué obra es. 10 rondas, 4 opciones (1 2 3 4). Cada acierto suma una carta a tu álbum de Dev Lore.',
     loader: () => import('./games/quote-quiz'),
     maxXp: s => Math.min(60, Math.floor(s / 3)),
   },
@@ -81,7 +81,7 @@ const GAMES: Record<GameId, { title: string; level: number; group?: 'michis'; ho
   adv: {
     title: 'Aventuras de texto',
     level: 2,
-    how: 'Tres side quests reales convertidas en aventuras cortas (con licencias creativas): Arch, el servidor de Minecraft y el primer deploy. Cada una tiene varios finales.',
+    how: 'Tres side quests reales convertidas en aventuras cortas (con licencias creativas) sobre Arch, el servidor de Minecraft y el primer deploy. Cada una tiene varios finales.',
     loader: () => import('./games/text-adventure'),
     maxXp: s => Math.min(60, Math.floor(s / 4)),
   },
@@ -102,14 +102,14 @@ const GAMES: Record<GameId, { title: string; level: number; group?: 'michis'; ho
   compat: {
     title: '¿Qué tipo de geek sos?',
     level: 1,
-    how: 'Test de personalidad friki: 16 preguntas sobre juegos, anime, código y gatos. Al final ves qué arquetipo sos, cuál soy yo y cuánto nos parecemos, con una tarjeta para descargar o compartir.',
+    how: 'Test de personalidad friki con 16 preguntas sobre juegos, anime, código y gatos. Al final ves qué arquetipo sos, cuál soy yo y cuánto nos parecemos, con una tarjeta para descargar o compartir.',
     loader: () => import('./games/compat'),
     maxXp: s => Math.min(40, Math.floor(s / 2.5)),
   },
   boss: {
     title: 'Boss Battle',
     level: 3,
-    how: 'Combate por turnos contra mis bosses reales. Tus acciones salen de mi ficha: Debuggear, Refactor, Paciencia, Rubber Duck (revela la debilidad), Café y Fragmento de Tranquilidad. Teclas 1–6.',
+    how: 'Combate por turnos contra mis bosses reales. Tus acciones salen de mi ficha (Debuggear, Refactor, Paciencia, Rubber Duck (revela la debilidad), Café y Fragmento de Tranquilidad). Teclas 1–6.',
     loader: () => import('./games/boss-battle'),
     maxXp: s => Math.min(60, Math.floor(s / 4)),
   },
@@ -158,12 +158,15 @@ type State = {
   /** Easter eggs encontrados (vienen del about original). */
   secrets: string[];
   retro: boolean;
+  /** Ítems de la Mochila conseguidos y el que está equipado (uno a la vez). */
+  items: string[];
+  equipped: string | null;
 };
 
 const emptySeen = (): State['seen'] => ({ quests: [], memories: [], bosses: [], facts: [], equip: [], lore: [] });
 const freshState = (muted = false): State => ({
   xp: 0, found: [], games: {}, stats: { bestRescued: 0, bestMoves: 0 }, missions: [], night: false, muted,
-  seen: emptySeen(), journal: false, mem: {}, dex: { cat: 0, dog: 0, possum: 0, bird: 0 }, secrets: [], retro: false,
+  seen: emptySeen(), journal: false, mem: {}, dex: { cat: 0, dog: 0, possum: 0, bird: 0 }, secrets: [], retro: false, items: [], equipped: null,
 });
 
 const MISSIONS: { id: string; text: string; done: (s: State, level: number) => boolean }[] = [
@@ -182,7 +185,7 @@ const MISSIONS: { id: string; text: string; done: (s: State, level: number) => b
   { id: 'memo14', text: 'Completá el Memotest en 14 movimientos o menos', done: s => s.stats.bestMoves > 0 && s.stats.bestMoves <= 14 },
   { id: 'memories', text: 'Mirá todos los recuerdos del CRT', done: s => s.seen.memories.length >= MEMORY_COUNT },
   { id: 'vet6', text: 'Atendé bien 6 casos en el Triaje veterinario', done: s => (s.mem['vet.bestCorrect'] ?? 0) >= 6 },
-  { id: 'dex', text: 'Completá la Rescue Dex: gato, perro, zarigüeya y pájaro', done: s => DEX_IDS.every(k => s.dex[k] > 0) },
+  { id: 'dex', text: 'Completá la Rescue Dex con gato, perro, zarigüeya y pájaro', done: s => DEX_IDS.every(k => s.dex[k] > 0) },
   { id: 'compat', text: 'Descubrí qué tipo de geek sos', done: s => (s.games.compat?.plays ?? 0) > 0 },
   { id: 'quiz5', text: 'Acertá 5 frases en ¿De dónde es la frase?', done: s => (s.mem['quiz.bestCorrect'] ?? 0) >= 5 },
   { id: 'pixel80', text: 'Pintá un sprite con 80% de precisión en Pixel Forge', done: s => (s.mem['pixel.best'] ?? 0) >= 80 },
@@ -196,13 +199,13 @@ const MISSIONS: { id: string; text: string; done: (s: State, level: number) => b
   { id: 'allgames', text: 'Jugá todos los juegos del Arcade', done: s => (Object.keys(GAMES) as GameId[]).every(g => (s.games[g]?.plays ?? 0) > 0) },
 ];
 let MEMORY_COUNT = 4;
-type JournalTab = 'sheet' | 'quests' | 'memories' | 'rescue' | 'bosses' | 'lore' | 'secrets';
-const JOURNAL_LABELS: Record<JournalTab, string> = { sheet: 'Ficha', quests: 'Quests', memories: 'Recuerdos', rescue: 'Rescue Dex', bosses: 'Bosses', lore: 'Dev Lore', secrets: 'Secretos' };
+type JournalTab = 'sheet' | 'quests' | 'memories' | 'rescue' | 'bosses' | 'lore' | 'secrets' | 'bag';
+const JOURNAL_LABELS: Record<JournalTab, string> = { sheet: 'Ficha', quests: 'Quests', memories: 'Recuerdos', rescue: 'Rescue Dex', bosses: 'Bosses', lore: 'Dev Lore', secrets: 'Secretos', bag: 'Mochila' };
 /** Easter eggs del about original, adaptados al cuarto. */
 const SECRETS: { id: string; title: string; text: string; hint: string }[] = [
   { id: 'retro', title: 'Modo retro', text: 'Scanlines, mood y decisiones estéticas cuestionables. Repetí el código para apagarlo.', hint: 'Un código que cualquier gamer de los 90 se sabe de memoria.' },
   { id: 'why', title: 'Pregunta existencial', text: 'No hay respuesta final, pero hay cafecito y seguimos.', hint: 'Una pregunta de tres letras, en inglés, escrita en cualquier lado.' },
-  { id: 'marcopolo', title: '¡Marco Polo!', text: 'Todos los objetos del cuarto se revelaron por un momento.', hint: 'Un juego de pileta: alguien grita un nombre y el otro responde.' },
+  { id: 'marcopolo', title: '¡Marco Polo!', text: 'Todos los objetos del cuarto se revelaron por un momento.', hint: 'Un juego de pileta. Alguien grita un nombre y el otro responde.' },
   { id: 'cat', title: 'Gato Bugueado', text: 'No se puede desequipar.', hint: 'Hay un gato que no se cansa de que lo molesten.' },
   { id: 'pet', title: 'Headpats', text: 'El avatar recibió cariño. Buff de calidez permanente.', hint: 'El avatar también necesita cariño. Mucho cariño.' },
   { id: 'quiet', title: 'Quiet Hours', text: 'La habitación bajó el volumen mientras no estabas. Cuando volviste, todo seguía en su lugar.', hint: 'Dejá el cuarto tranquilo un buen rato.' },
@@ -231,6 +234,22 @@ const NOTE_UNLOCKS: { need: string; done: (d: State['dex']) => boolean }[] = [
   { need: 'Rescatá 10 gatos en total.', done: d => d.cat >= 10 },
   { need: 'Rescatá 30 gatos en total.', done: d => d.cat >= 30 },
   { need: 'Encontrá a la zarigüeya.', done: d => d.possum > 0 },
+];
+/** Mochila: cada ítem sale de un juego y ayuda un poco en otro. Ninguno hace falta para terminar nada. */
+type ItemDef = { id: string; name: string; sprite: Sprite; from: GameId; to: GameId; need: string; fx: string; intro: string; got: (s: State) => boolean };
+const ITEMS: ItemDef[] = [
+  { id: 'coffee', name: 'Café doble', sprite: ICON_CUP, from: 'pipe', to: 'bug', need: 'Completá los 3 niveles de Data Pipeline.',
+    fx: 'Bug Hunt dura 5 segundos más.', intro: 'Esta partida dura 35 segundos en vez de 30.', got: s => (s.mem['pipe.bestSolved'] ?? 0) >= 3 },
+  { id: 'duck', name: 'Patito de goma', sprite: ITEM_DUCK, from: 'bug', to: 'pipe', need: 'Conseguí 150 puntos en Bug Hunt.',
+    fx: 'En Data Pipeline, una vez por nivel, te marca una pieza mal girada.', intro: 'Una vez por nivel podés pedirle al patito que te marque una pieza mal girada.', got: s => (s.games.bug?.best ?? 0) >= 150 },
+  { id: 'treats', name: 'Bolsa de premios', sprite: ITEM_TREATS, from: 'rescue', to: 'feed', need: 'Rescatá 8 animales en una partida de Rescue Run.',
+    fx: 'En Hora de comer los gatos tienen un 20% más de paciencia.', intro: 'Los gatos tienen un 20% más de paciencia.', got: s => s.stats.bestRescued >= 8 },
+  { id: 'wand', name: 'Varita con plumas', sprite: ITEM_WAND, from: 'feed', to: 'rescue', need: 'Alimentá 15 gatos en una partida de Hora de comer.',
+    fx: 'En Rescue Run los asustadizos no se escapan aunque llegues corriendo.', intro: 'Los asustadizos no se escapan aunque llegues corriendo.', got: s => (s.mem['feed.bestFed'] ?? 0) >= 15 },
+  { id: 'kit', name: 'Botiquín', sprite: ITEM_KIT, from: 'vet', to: 'boss', need: 'Atendé bien los 8 casos del Triaje veterinario.',
+    fx: 'En Boss Battle empezás con 5 HP más.', intro: 'Empezás el combate con 5 HP más.', got: s => (s.mem['vet.bestCorrect'] ?? 0) >= 8 },
+  { id: 'bookmark', name: 'Marcapáginas', sprite: ITEM_BOOKMARK, from: 'quiz', to: 'memo', need: 'Acertá 7 frases en ¿De dónde es la frase?',
+    fx: 'En el Memotest ves todas las cartas un segundo al empezar.', intro: 'Al empezar ves todas las cartas durante un segundo.', got: s => (s.mem['quiz.bestCorrect'] ?? 0) >= 7 },
 ];
 const MISSION_XP = 30;
 const QUEST_XP = 5;
@@ -267,8 +286,10 @@ const markSeen = (list: number[], i: number) => { if (!list.includes(i)) list.pu
 /* ══════════════ Página ══════════════ */
 
 document.addEventListener('astro:page-load', () => {
-  const root = $<HTMLElement>('[data-an]');
-  if (!root || root.dataset.ready) return;
+  const found = $<HTMLElement>('[data-an]');
+  if (!found || found.dataset.ready) return;
+  // Copia ya no nula: las funciones declaradas más abajo no heredan el estrechamiento del if.
+  const root: HTMLElement = found;
   root.dataset.ready = '1';
 
   const data: AboutNuevoData = JSON.parse(($('#an-data') as HTMLScriptElement).textContent || '{}');
@@ -405,6 +426,25 @@ document.addEventListener('astro:page-load', () => {
     return true;
   }
 
+  /* ── Mochila ── */
+  /** Entrega los ítems cuya meta ya se cumplió. Si no había nada equipado, equipa el primero nuevo. */
+  function awardItems() {
+    const fresh = ITEMS.filter(it => !state.items.includes(it.id) && it.got(state));
+    fresh.forEach(it => state.items.push(it.id));
+    if (fresh.length && !state.equipped) state.equipped = fresh[0].id;
+    return fresh;
+  }
+  const itemFor = (game: GameId) => ITEMS.find(it => it.to === game);
+  const itemImg = (it: ItemDef, size = 40) => `<img src="${spriteURL(it.sprite, 4)}" alt="" width="${size}" height="${size}" style="object-fit:contain;image-rendering:pixelated" />`;
+  /** Línea de la pantalla de inicio de un juego cuando el visitante tiene el ítem que lo ayuda. */
+  function itemIntroHtml(id: GameId) {
+    const it = itemFor(id);
+    if (!it || !state.items.includes(it.id)) return '';
+    return state.equipped === it.id
+      ? `<p class="an-best an-item-line">${itemImg(it, 24)} Llevás <strong>${esc(it.name)}</strong>. ${esc(it.intro)} <button type="button" class="an-btn an-btn-sm" data-an-item-off="${id}">Quitar</button></p>`
+      : `<p class="an-best an-item-line">${itemImg(it, 24)} Tenés <strong>${esc(it.name)}</strong> en la Mochila. ${esc(it.intro)} <button type="button" class="an-btn an-btn-sm" data-an-item-on="${it.id}" data-an-item-game="${id}">Equipar</button></p>`;
+  }
+
   /* ── Progreso total (el final secreto pide el 100%) ── */
   function journalCounts(): Record<JournalTab, [number, number]> {
     return {
@@ -415,6 +455,7 @@ document.addEventListener('astro:page-load', () => {
       bosses: [state.seen.bosses.length, data.bosses.length],
       lore: [state.seen.lore.length, data.lore.length],
       secrets: [state.secrets.length, SECRETS.length],
+      bag: [state.items.length, ITEMS.length],
     };
   }
   function completion() {
@@ -423,7 +464,8 @@ document.addEventListener('astro:page-load', () => {
       ['Objetos con historia del cuarto', state.found.length, STORY_IDS.length],
       ['Juegos del Arcade jugados', gameIds.filter(g => (state.games[g]?.plays ?? 0) > 0).length, gameIds.length],
       ['Misiones', state.missions.length, MISSIONS.length],
-      ...Object.entries(journalCounts()).map(([k, [n, m]]) => (k === 'lore'
+      // La Mochila es opcional: no cuenta para el final secreto.
+      ...Object.entries(journalCounts()).filter(([k]) => k !== 'bag').map(([k, [n, m]]) => (k === 'lore'
         ? ['Diario · Dev Lore (la mitad del álbum)', n, Math.ceil(m / 2)]
         : [`Diario · ${JOURNAL_LABELS[k as JournalTab]}`, n, m]) as [string, number, number]),
     ];
@@ -542,7 +584,7 @@ document.addEventListener('astro:page-load', () => {
       case 'chair':
         return { title: '', html: '', frame: 'determined' };
       case 'tower':
-        return { title: 'Modo trabajo', html: `<p>Acá el hobby se vuelve trabajo: integraciones de datos, reportes, automatizaciones y sitios web para clientes reales. Las mismas ganas de entender cómo funcionan las cosas, pero con entregas y fechas.</p><p class="an-end-actions"><a class="an-btn an-btn-primary" href="${data.projectsUrl}">Ver proyectos</a><a class="an-btn" href="${data.contactUrl}">Contactar</a></p>`, frame: 'detective' };
+        return { title: 'Modo trabajo', html: `<p>Acá el hobby se vuelve trabajo, con integraciones de datos, reportes, automatizaciones y sitios web para clientes reales. Las mismas ganas de entender cómo funcionan las cosas, pero con entregas y fechas.</p><p class="an-end-actions"><a class="an-btn an-btn-primary" href="${data.projectsUrl}">Ver proyectos</a><a class="an-btn" href="${data.contactUrl}">Contactar</a></p>`, frame: 'detective' };
     }
   }
 
@@ -592,6 +634,7 @@ document.addEventListener('astro:page-load', () => {
       <div class="an-game-intro">
         <p>${esc(g.how)}</p>
         <p class="an-best">Tu récord: <strong>${best}</strong> pts${state.games[id] ? '' : ' · Primera partida: +' + FIRST_PLAY_XP + ' XP'}</p>
+        ${itemIntroHtml(id)}
         ${id === 'rhythm' && state.muted
           ? '<p class="an-lock">🔇 El sonido está apagado y este juego va con música.</p><p class="an-end-actions"><button type="button" class="an-btn an-btn-primary" data-an-play="rhythm" data-an-unmute>🔊 Activar sonido y jugar</button><button type="button" class="an-btn" data-an-play="rhythm">Jugar sin sonido</button></p>'
           : `<button type="button" class="an-btn an-btn-primary" data-an-play="${id}">▶ Jugar</button>`}
@@ -624,6 +667,7 @@ document.addEventListener('astro:page-load', () => {
       end: result => finishGame(id, result),
       progress: result => { pendingResult = { id, result }; },
       muted: state.muted,
+      perk: !!state.equipped && itemFor(id)?.id === state.equipped,
       unlockLore,
       loreSeen: () => [...state.seen.lore],
       bossesSeen: () => [...state.seen.bosses],
@@ -667,6 +711,7 @@ document.addEventListener('astro:page-load', () => {
     if (id === 'boss' && result.stats.won) markSeen(state.seen.bosses, result.stats.boss);
     if (id === 'memo') data.memo.forEach(m => unlockLore(m.lore));
     if (id === 'memo' && result.stats.moves) state.stats.bestMoves = state.stats.bestMoves ? Math.min(state.stats.bestMoves, result.stats.moves) : result.stats.moves;
+    const newItems = awardItems();
     const gained = (first ? FIRST_PLAY_XP : 0) + Math.max(0, g.maxXp(result.score) - g.maxXp(oldBest));
 
     let revealHtml = '';
@@ -686,13 +731,13 @@ document.addEventListener('astro:page-load', () => {
         revealHtml = `<p class="an-reveal-title">Dato real de la guild</p><p>${esc(pick(data.rescueFacts))}</p>`;
       }
     } else if (id === 'feed') {
-      revealHtml = `<p class="an-reveal-title">Así es la rutina de cuidado de verdad</p><ol class="an-route">${data.rescue.careRoute.map(r => `<li>${esc(r)}</li>`).join('')}</ol><p>Con 17 gatos y 2 perros, la hora de comer es literalmente así: cada uno con su plato, su comida y alguno con su medicación.</p>`;
+      revealHtml = `<p class="an-reveal-title">Así es la rutina de cuidado de verdad</p><ol class="an-route">${data.rescue.careRoute.map(r => `<li>${esc(r)}</li>`).join('')}</ol><p>Con 17 gatos y 2 perros, la hora de comer es literalmente así, cada uno con su plato, su comida y alguno con su medicación.</p>`;
     } else if (id === 'keys') {
       revealHtml = loreCard('Delivery and focus');
     } else if (id === 'quiz') {
       revealHtml = `<p class="an-reveal-title">Álbum de Dev Lore</p><p>Tenés ${state.seen.lore.length} de ${data.lore.length} cartas. Miralas en el Diario, pestaña Dev Lore.</p>`;
     } else if (id === 'pipe') {
-      revealHtml = `<p class="an-reveal-title">Lo que hago de verdad</p><p>Esto es, en versión juego, lo que hago como ingeniero de datos: conectar fuentes, limpiar lo que llega y que la información termine en un dashboard que alguien pueda usar.</p><p>Tenés ${state.seen.lore.length} de ${data.lore.length} cartas de Dev Lore.</p>`;
+      revealHtml = `<p class="an-reveal-title">Lo que hago de verdad</p><p>Esto es, en versión juego, lo que hago como ingeniero de datos. Conectar fuentes, limpiar lo que llega y que la información termine en un dashboard que alguien pueda usar.</p><p>Tenés ${state.seen.lore.length} de ${data.lore.length} cartas de Dev Lore.</p>`;
     } else if (id === 'rhythm') {
       revealHtml = `<p class="an-reveal-title">Modo Levan Polkka</p><p>Mi playlist es 50% OST que te deja triste pero en paz y 50% vocaloid a volumen cuestionable. La melodía de este juego es original, compuesta para el cuarto con aire de RPG de 8 bits.</p><p><a href="https://www.youtube.com/watch?v=k3KAYAgfSuM" target="_blank" rel="noopener noreferrer">Escuchar Levan Polkka ↗</a></p>`;
     } else if (id === 'boss') {
@@ -710,7 +755,7 @@ document.addEventListener('astro:page-load', () => {
     } else if (id === 'vet') {
       revealHtml = `<p class="an-reveal-title">Lo difícil y lo lindo</p>${data.rescue.hardPart.map(t => `<p>${esc(t)}</p>`).join('')}<p class="an-card-quote">${esc(data.rescue.shiny)}</p>`;
     } else {
-      revealHtml = `<p class="an-reveal-title">Referencias que me marcaron</p><p>${data.memo.map(m => esc(m.source)).join(' · ')}</p>`;
+      revealHtml = `<p class="an-reveal-title">Cosas que me gustan</p><p>${data.memo.map(m => esc(m.source)).join(' · ')}</p>`;
     }
 
     if (dialogBody) {
@@ -719,6 +764,7 @@ document.addEventListener('astro:page-load', () => {
           <p class="an-end-score">${result.score} <small>pts</small></p>
           <p class="an-end-summary">${esc(result.summary)}</p>
           <p class="an-end-best">${record ? '★ ¡Nuevo récord!' : `Récord: ${state.games[id]?.best} pts`}${gained ? ` · +${gained} XP` : ''}</p>
+          ${newItems.map(it => `<div class="an-reveal an-item-new">${itemImg(it, 48)}<div><p class="an-reveal-title">Ítem nuevo para la Mochila · ${esc(it.name)}</p><p>${esc(it.fx)}${state.equipped === it.id ? ' Ya lo llevás equipado.' : ' Equipalo desde el Diario, pestaña Mochila.'}</p></div></div>`).join('')}
           <div class="an-reveal">${revealHtml}</div>
           <div class="an-end-actions">
             <button type="button" class="an-btn an-btn-primary" data-an-play="${id}">↻ Jugar de nuevo</button>
@@ -730,6 +776,7 @@ document.addEventListener('astro:page-load', () => {
     if (dialogHud) dialogHud.textContent = '';
     react(record ? 'eureka' : 'happy', 2000);
     say(record ? `¡Nuevo récord en ${g.title}! ${result.score} puntos.` : `${result.score} puntos en ${g.title}. ¿Revancha?`);
+    newItems.forEach(it => toast('Ítem nuevo', `${it.name} · ${GAMES[it.to].title}`));
     if (gained) addXp(gained, `${g.title}${record ? ' · récord' : ''}`);
     else { checkMissions(); save(); render(); }
   }
@@ -822,12 +869,12 @@ document.addEventListener('astro:page-load', () => {
     let body = '';
     if (tab === 'sheet') {
       body = state.found.includes('chair')
-        ? `<p>Stats, inventario y estados: la ficha completa está en la silla gamer.</p><p><button type="button" class="an-btn an-btn-primary" data-an-sheet-open>Abrir hoja de personaje</button></p>`
+        ? `<p>Stats, inventario y estados. La ficha completa está en la silla gamer.</p><p><button type="button" class="an-btn an-btn-primary" data-an-sheet-open>Abrir hoja de personaje</button></p>`
         : `<ul class="an-j-list">${locked('Tocá la silla gamer del cuarto.')}</ul>`;
     } else if (tab === 'quests') {
       body = `<ul class="an-j-list">${data.quests.map(q => state.seen.quests.includes(q.id)
         ? `<li><button type="button" class="an-j-link" data-an-quest="${q.id}"><strong>${esc(q.title)}</strong><span>${esc(q.sub)}</span></button></li>`
-        : locked('Side quest sin leer: buscala en la notebook.')).join('')}</ul>`;
+        : locked('Side quest sin leer. Buscala en la notebook.')).join('')}</ul>`;
     } else if (tab === 'memories') {
       body = `<ul class="an-j-list an-j-memories">${data.memories.map((m, i) => state.seen.memories.includes(i)
         ? `<li><img src="${m.image}" alt="" width="96" height="96" loading="lazy" /><div><strong>${esc(m.title)}</strong>${memoryHtml(m)}</div></li>`
@@ -839,7 +886,7 @@ document.addEventListener('astro:page-load', () => {
           const open = n > 0;
           return `<li class="${open ? '' : 'is-locked'}"><img src="${spriteURL(DEX_SPRITES[d.id], 6)}" alt="" width="72" height="48" />
             <strong>${open ? esc(d.name) : '???'}</strong>
-            <span>${open ? `${esc(d.rate)} · ${esc(d.status)}` : 'Sin registrar: buscalo en Rescue Run.'}</span>
+            <span>${open ? `${esc(d.rate)} · ${esc(d.status)}` : 'Sin registrar. Buscalo en Rescue Run.'}</span>
             ${open ? `<p>${esc(d.notes)}</p><em>Rescatados por vos: ${n}</em>` : ''}</li>`;
         }).join('')}</ul>
         <h3 class="an-board-arc">Notas de campo</h3>
@@ -865,15 +912,36 @@ document.addEventListener('astro:page-load', () => {
             ? `<li><strong>${esc(l.source)}</strong><blockquote>“${esc(l.quote)}”</blockquote><p>${esc(l.description)}</p></li>`
             : '<li class="is-locked" aria-label="Carta sin descubrir"><span>?</span></li>').join('')}</ul>`;
       }).join('') + '<p class="an-card-hint">Las cartas salen de ¿De dónde es la frase?, Bug Hunt, Gato en el teclado, Data Pipeline y el Memotest. Para el final secreto alcanza con la mitad del álbum.</p>';
-      if (state.seen.lore.length >= data.lore.length) body = '<div class="an-reveal"><p class="an-reveal-title">★ Álbum completo</p><p>Juntaste las 119 cartas. Oficialmente sabés más referencias mías que yo.</p></div>' + body;
+      if (state.seen.lore.length >= data.lore.length) body = `<div class="an-reveal"><p class="an-reveal-title">★ Álbum completo</p><p>Juntaste las ${data.lore.length} cartas. Oficialmente sabés más referencias mías que yo.</p></div>` + body;
+    } else if (tab === 'bag') {
+      const sel = ITEMS.find(it => it.id === bagSel && state.items.includes(it.id)) ?? ITEMS.find(it => it.id === state.equipped) ?? ITEMS.find(it => state.items.includes(it.id));
+      const eq = ITEMS.find(it => it.id === state.equipped);
+      const missing = ITEMS.filter(it => !state.items.includes(it.id));
+      body = `<p class="an-card-hint">Algunos juegos te dan un ítem que ayuda en otro. Llevás uno a la vez y ningún juego lo necesita para terminarse.</p>
+        <p class="an-best">${eq ? `Llevás <strong>${esc(eq.name)}</strong> para ${esc(GAMES[eq.to].title)}.` : 'No llevás nada equipado.'}</p>
+        <div class="an-inv">
+          <ul class="an-inv-grid">${ITEMS.map(it => state.items.includes(it.id)
+            ? `<li><button type="button" class="an-inv-slot is-seen${it.id === sel?.id ? ' is-active' : ''}" data-an-bag="${it.id}" aria-label="${esc(it.name)}${it.id === state.equipped ? ', equipado' : ''}" aria-pressed="${it.id === sel?.id}">${itemImg(it, 36)}</button></li>`
+            : '<li><span class="an-inv-slot is-locked" role="img" aria-label="Ítem sin conseguir">?</span></li>').join('')}</ul>
+          <div class="an-inv-detail" aria-live="polite">${sel
+            ? `<p class="an-card-sub">${esc(sel.name)}${sel.id === state.equipped ? ' · equipado' : ''}</p>
+              <p class="an-inv-stats">Sale de ${esc(GAMES[sel.from].title)}</p>
+              <p>${esc(sel.fx)}</p>
+              <p>${sel.id === state.equipped
+                ? '<button type="button" class="an-btn" data-an-item-off>Quitar</button>'
+                : `<button type="button" class="an-btn an-btn-primary" data-an-item-on="${sel.id}">Equipar</button>`}</p>`
+            : '<p class="an-card-hint">Todavía no tenés ítems. Cada uno sale de cumplir una meta en un juego.</p>'}</div>
+        </div>
+        ${missing.length ? `<h3 class="an-board-arc">Por conseguir</h3><ul class="an-j-list">${missing.map(it => locked(it.need)).join('')}</ul>` : ''}`;
     } else if (tab === 'secrets') {
       body = `<p class="an-card-hint">Easter eggs escondidos en el cuarto. Las pistas son a propósito vagas.</p>
         <ul class="an-j-list">${SECRETS.map(x => state.secrets.includes(x.id)
           ? `<li><strong>★ ${esc(x.title)}</strong><p>${esc(x.text)}</p></li>`
           : locked(x.hint)).join('')}</ul>`;
     }
-    const total = Object.values(counts).reduce((a, [n]) => a + n, 0);
-    const max = Object.values(counts).reduce((a, [, m]) => a + m, 0);
+    const main = Object.entries(counts).filter(([k]) => k !== 'bag').map(([, v]) => v);
+    const total = main.reduce((a, [n]) => a + n, 0);
+    const max = main.reduce((a, [, m]) => a + m, 0);
     return `<div class="an-journal-top">
         <p>Descubierto: <strong>${total}/${max}</strong></p>
       </div>
@@ -881,6 +949,7 @@ document.addEventListener('astro:page-load', () => {
       <div class="an-journal-body">${body}</div>`;
   }
   let journalTab: JournalTab = 'quests';
+  let bagSel = '';
   function openJournal(tab: JournalTab = journalTab) {
     journalTab = tab;
     openDialog('Diario', journalHtml(tab), true);
@@ -922,7 +991,7 @@ document.addEventListener('astro:page-load', () => {
     track('final_secret');
     openDialog('Final secreto · Save file completo', `
       <div class="an-secret">
-        <p>Exploraste el 100% del cuarto. Eso significa que lo recorriste entero, jugaste todo, rescataste gatitos y descubriste mis referencias: ya sabés más de mí que mucha gente que me ve todos los días.</p>
+        <p>Exploraste el 100% del cuarto. Eso significa que lo recorriste entero, jugaste todo, rescataste gatitos y descubriste mis referencias. Ya sabés más de mí que mucha gente que me ve todos los días.</p>
         <p>Si algo de esto te sacó una sonrisa, o si tenés una quest en mente (un proyecto, una idea o simplemente ganas de charlar de anime o de datos), escribime. Prometo responder con menos bugs que Bug Hunt.</p>
         <a class="an-btn an-btn-primary" href="${data.contactUrl}">Empezar una quest juntos</a>
       </div>`);
@@ -950,6 +1019,18 @@ document.addEventListener('astro:page-load', () => {
     }
     const jTab = t.closest<HTMLElement>('[data-an-journal-tab]');
     if (jTab) { journalTab = jTab.dataset.anJournalTab as JournalTab; refreshJournal(); sfx.select(); return; }
+    const bag = t.closest<HTMLElement>('[data-an-bag]');
+    if (bag) { bagSel = bag.dataset.anBag as string; refreshJournal(); $<HTMLElement>(`[data-an-bag="${bagSel}"]`, dialogBody ?? undefined)?.focus(); sfx.select(); return; }
+    const itemOn = t.closest<HTMLElement>('[data-an-item-on]');
+    const itemOff = t.closest<HTMLElement>('[data-an-item-off]');
+    if (itemOn || itemOff) {
+      state.equipped = itemOn ? itemOn.dataset.anItemOn as string : null;
+      if (itemOn) bagSel = state.equipped as string;
+      save(); sfx.select();
+      const from = (itemOn?.dataset.anItemGame || itemOff?.dataset.anItemOff) as GameId | undefined;
+      if (from) gameIntro(from); else refreshJournal();
+      return;
+    }
     if (t.closest('[data-an-sheet-open]')) return openSheet();
     const sTab = t.closest<HTMLElement>('[data-an-sheet-tab]');
     if (sTab && dialogBody) { dialogBody.innerHTML = sheetHtml(sTab.dataset.anSheetTab as SheetTab); sfx.select(); return; }
@@ -1069,10 +1150,12 @@ document.addEventListener('astro:page-load', () => {
     state.xp += FIRST_PLAY_XP + GAMES.adv.maxXp(advEndings * 25);
   }
 
+  // Partidas guardadas de antes de la Mochila: se entregan los ítems ya ganados.
+  awardItems();
   checkMissions();
   save();
   render();
-  say(state.xp ? `¡Volviste! Nivel ${levelOf(state.xp)}. Seguimos donde quedamos.` : 'Bienvenido a mi cuarto. Tocá los objetos que brillan: algunos cuentan algo de mí y otros son juegos.');
+  say(state.xp ? `¡Volviste! Nivel ${levelOf(state.xp)}. Seguimos donde quedamos.` : 'Bienvenido a mi cuarto. Tocá los objetos que brillan. Algunos cuentan algo de mí y otros son juegos.');
 });
 
 export {};

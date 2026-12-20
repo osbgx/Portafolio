@@ -429,3 +429,78 @@ export const ICON_CROSS: Sprite = {
   ],
   pal: { R: '#e84a4a' },
 };
+
+/* ── Mochila: ítems que un juego da para otro ── */
+export const ITEM_DUCK: Sprite = {
+  rows: [
+    '...YYY....',
+    '..YYYYY...',
+    '..YYkYYoo.',
+    '..YYYYYoo.',
+    '...YYY....',
+    'YYYYYYYY..',
+    'YYYYYYYYY.',
+    '.YYYYYYYY.',
+    '..YYYYYY..',
+  ],
+  pal: { Y: '#f0cb40', k: '#1a1206', o: '#e8893a' },
+};
+export const ITEM_TREATS: Sprite = {
+  rows: [
+    '...T..T...',
+    '..BBBBBB..',
+    '.BBbbbbBB.',
+    'BBbbbbbbBB',
+    'BBbFbbFbBB',
+    'BBbbFFbbBB',
+    'BBbbFFbbBB',
+    'BBbbbbbbBB',
+    '.BBBBBBBB.',
+  ],
+  pal: { B: '#c86a3a', b: '#e8a060', F: '#6a3e1e', T: '#e84a4a' },
+};
+export const ITEM_WAND: Sprite = {
+  rows: [
+    '.......PPp',
+    '......PPpP',
+    '.......pPP',
+    '......s.P.',
+    '.....s....',
+    '....s.....',
+    '...s......',
+    '..s.......',
+    '.s........',
+    's.........',
+  ],
+  pal: { P: '#d8b0ec', p: '#8a5ab0', s: GOLD_D },
+};
+export const ITEM_KIT: Sprite = {
+  rows: [
+    '...MMMM...',
+    '...M..M...',
+    'WWWWWWWWWW',
+    'WWWWRRWWWW',
+    'WWWWRRWWWW',
+    'WWRRRRRRWW',
+    'WWRRRRRRWW',
+    'WWWWRRWWWW',
+    'WWWWRRWWWW',
+    'WWWWWWWWWW',
+  ],
+  pal: { W: '#f1ece0', R: '#e84a4a', M: '#8a8a8a' },
+};
+export const ITEM_BOOKMARK: Sprite = {
+  rows: [
+    '.GGGGGGGG.',
+    'GBBBBBBBBG',
+    'GBBBBBBBBG',
+    'GBByyyyBBG',
+    'GBBBBBBBBG',
+    'GBBBBBBBBG',
+    'GwwwwwwwwG',
+    '.GGGrGGGG.',
+    '....r.....',
+    '....rr....',
+  ],
+  pal: { B: '#4a8a4a', G: '#2a4a2a', y: GOLD, w: '#e8e2d4', r: '#e84a4a' },
+};

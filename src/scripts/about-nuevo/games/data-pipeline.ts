@@ -32,6 +32,10 @@ export function start(api: GameApi) {
   let busy = false;
   const startAt = performance.now();
   let tick = 0;
+  // Patito de goma (Mochila): una pista por nivel que marca una pieza del camino mal girada.
+  let solution = new Map<number, number>();
+  let hintUsed = false;
+  let hintCell = -1;
   const timers: number[] = [];
 
   const left = () => Math.max(0, Math.ceil(DURATION - (performance.now() - startAt) / 1000));
@@ -40,6 +44,9 @@ export function start(api: GameApi) {
   function generate() {
     ({ cols, rows } = LEVELS[level]);
     srcRow = Math.floor(Math.random() * rows);
+    solution = new Map();
+    hintUsed = false;
+    hintCell = -1;
     sinkRow = Math.floor(Math.random() * rows);
     // Camino aleatorio (DFS con retroceso) de la fuente al dashboard.
     const key = (x: number, y: number) => y * cols + x;
@@ -75,6 +82,7 @@ export function start(api: GameApi) {
       link(path[i + 1]);
       if (i === 0) m |= W;
       if (i === path.length - 1) m |= E;
+      solution.set(key(x, y), m);
       // Codos/rectas de 2 brazos; si quedó con 1 solo brazo (no pasa), se completa.
       for (let r = Math.floor(Math.random() * 4); r > 0; r--) m = rotate(m);
       cells[key(x, y)] = m;
@@ -114,11 +122,12 @@ export function start(api: GameApi) {
         <div class="dp-board" style="--cols:${cols}">
           <div class="dp-ends">${Array.from({ length: rows }, (_, y) => `<span class="${y === srcRow ? 'is-src' : ''}">${y === srcRow ? 'DB' : ''}</span>`).join('')}</div>
           <div class="dp-grid" role="group" aria-label="Tuberías: girá las piezas para conectar la base de datos con el dashboard">
-            ${cells.map((m, i) => `<button type="button" class="dp-cell${reached.has(i) ? ' is-flow' : ''}" data-cell="${i}" aria-label="Pieza ${i + 1}${reached.has(i) ? ', con datos' : ''}">
+            ${cells.map((m, i) => `<button type="button" class="dp-cell${reached.has(i) ? ' is-flow' : ''}${i === hintCell && cells[i] !== solution.get(i) ? ' is-hint' : ''}" data-cell="${i}" aria-label="Pieza ${i + 1}${reached.has(i) ? ', con datos' : ''}">
               ${DIRS.map(d => (m & d.bit ? `<i class="dp-arm dp-${['n', 'e', 's', 'w'][DIRS.indexOf(d)]}"></i>` : '')).join('')}<i class="dp-core"></i></button>`).join('')}
           </div>
           <div class="dp-ends">${Array.from({ length: rows }, (_, y) => `<span class="${y === sinkRow ? 'is-sink' : ''}${y === sinkRow && done ? ' is-on' : ''}">${y === sinkRow ? '📊' : ''}</span>`).join('')}</div>
         </div>
+        ${api.perk ? `<p class="dp-tools"><button type="button" class="an-btn an-btn-sm" data-duck${hintUsed ? ' disabled' : ''}>Preguntarle al patito${hintUsed ? ' (ya usado en este nivel)' : ''}</button></p>` : ''}
         <p class="dp-msg" aria-live="polite"></p>
         <p class="rr-help">Tocá una pieza para girarla (o Enter). Flechas para moverte. Los datos fluyen en dorado.</p>
       </div>`;
@@ -137,7 +146,7 @@ export function start(api: GameApi) {
     if (pick) {
       const isNew = unlockLore(pick.i);
       if (isNew) newCards += 1;
-      msg += ` ${isNew ? 'Carta nueva' : 'Carta'}: “${pick.l.quote}” (${pick.l.source}).`;
+      msg += ` ${isNew ? 'Carta nueva' : 'Carta'} “${pick.l.quote}” (${pick.l.source}).`;
     }
     (root.querySelector('.dp-msg') as HTMLElement).textContent = msg;
     timers.push(window.setTimeout(() => {
@@ -163,6 +172,17 @@ export function start(api: GameApi) {
   }
 
   const onClick = (e: Event) => {
+    if ((e.target as Element).closest('[data-duck]')) {
+      if (busy || over || hintUsed) return;
+      hintUsed = true;
+      hintCell = [...solution.keys()].find(i => cells[i] !== solution.get(i)) ?? -1;
+      render(hintCell);
+      (root.querySelector('.dp-msg') as HTMLElement).textContent = hintCell >= 0
+        ? `El patito mira la pieza ${hintCell + 1} con desconfianza. Esa está mal girada.`
+        : 'El patito no ve nada raro en el camino.';
+      sfx.hit();
+      return;
+    }
     const b = (e.target as Element).closest<HTMLElement>('[data-cell]');
     if (!b || busy || over) return;
     const i = Number(b.dataset.cell);

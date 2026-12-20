@@ -17,23 +17,23 @@ import bosses from '../data/about-bosses.json';
 
 const frame = (name: string) => withBase(`/pixel/frames/${name}.webp`);
 
-// Memotest: una frase por obra (sale del Dev Lore).
-const MEMO_SOURCES: [string, string][] = [
-  ['zelda', 'Zelda'], ['starwars', 'Star Wars'], ['lotr', 'The Lord of the Rings'], ['got', 'Game of Thrones'],
-  ['matrix', 'The Matrix'], ['persona', 'Persona'], ['minecraft', 'Minecraft'], ['jurassic', 'Jurassic Park'],
+// Memotest: una frase real por obra (sale del Dev Lore; las cartas de memes no entran).
+const MEMO_SOURCES: [string, string, string?][] = [
+  ['zelda', 'Zelda'], ['starwars', 'Star Wars'], ['lotr', 'The Lord of the Rings', 'Not all those who wander are lost.'], ['got', 'Game of Thrones'],
+  ['matrix', 'The Matrix'], ['persona', 'Persona'], ['castlevania', 'Castlevania II'], ['jurassic', 'Jurassic Park'],
 ];
-const memo = MEMO_SOURCES.map(([id, source]) => {
-  const e = devLoreEntries.find(d => d.source === source);
+const memo = MEMO_SOURCES.map(([id, source, quote]) => {
+  const e = devLoreEntries.find(d => d.source === source && d.quiz !== false && (!quote || d.quote === quote));
   return e ? { id, source, quote: e.quote, description: e.description, lore: devLoreEntries.indexOf(e) } : null;
 }).filter(Boolean);
 
 
 const rescueFacts = [
   'Hoy hay 17 gatos en la guild. El tamaño recomendado fue superado hace rato.',
-  'Más de 100 animales ayudados: rescatados, alimentados, trasladados o llevados al veterinario.',
-  '2 perros en la casa: unidades de caos leal, siempre online.',
+  'Más de 100 animales ayudados entre rescatados, alimentados, trasladados o llevados al veterinario.',
+  '2 perros en la casa, unidades de caos leal siempre online.',
   '2 zarigüeyas registradas. Encuentros raros, pero inolvidables.',
-  'Siempre hay algún caso médico activo: comida, medicación, veterinaria y cola de castraciones.',
+  'Siempre hay algún caso médico activo, entre comida, medicación, veterinaria y cola de castraciones.',
   ...rescueIntro,
 ];
 
@@ -57,10 +57,10 @@ const data = {
   quests: createQuestMeta(quests).map(q => ({ id: q.id, title: q.quest, sub: q.sub, text: q.text, arc: q.arc, type: q.type, reward: q.reward, statGain: q.statGain, status: q.status, mood: q.mood })),
   sheet: { stats, equipment, status: statusEffects },
   bosses: bosses.map(b => ({ name: b.name, desc: b.desc, status: b.status, rank: b.rank, domain: b.domain, reward: b.reward })),
-  lore: devLoreEntries.map(d => ({ quote: d.quote, source: d.source, category: d.category, description: d.description })),
+  lore: devLoreEntries.map(d => ({ quote: d.quote, source: d.source, category: d.category, description: d.description, quiz: d.quiz !== false })),
   memories: memoryLogs.map(m => ({
     title: m.title, tag: m.tag, subtitle: m.subtitle, summary: m.summary, text: m.text, reward: m.reward,
-    fragments: ('fragments' in m ? m.fragments : []).map(f => ({ label: f.label, text: f.text })),
+    fragments: ('fragments' in m && m.fragments ? m.fragments : []).map(f => ({ label: f.label, text: f.text })),
     image: m.image.replace('/pixel/checkpoint', '/pixel/memories/checkpoint'),
   })),
   frames: {
@@ -95,13 +95,13 @@ const objects = [
 ];
 ---
 
-<AboutLayout title="Sobre mí" description="Conocé a Osmar Bogarín, ingeniero de datos y desarrollador web, explorando su cuarto en pixel art: historias, minijuegos y gatos rescatados.">
+<AboutLayout title="Sobre mí" description="Conocé a Osmar Bogarín, ingeniero de datos y desarrollador web, explorando su cuarto en pixel art, con historias, minijuegos y gatos rescatados.">
   <div class="an" data-an>
     <div class="an-shell">
       <!-- Panel del jugador -->
       <aside class="an-player" aria-label="Tu progreso">
         <div class="an-companion">
-          <button type="button" class="an-avatar" data-an-avatar aria-label="Avatar de Osmar: tocalo">
+          <button type="button" class="an-avatar" data-an-avatar aria-label="Avatar de Osmar, tocalo">
             <img data-an-avatar-img src={data.frames.base} alt="Osmar en pixel art con sus gatos, un pájaro y una zarigüeya" width="336" height="336" fetchpriority="high" />
           </button>
           <p class="an-bubble" data-an-bubble aria-live="polite">Bienvenido a mi cuarto.</p>
@@ -136,7 +136,7 @@ const objects = [
             <div>
               <p>Soy Osmar Bogarín, ingeniero de datos, consultor y desarrollador web desde Paraguay. Trabajo con integraciones de datos, reportes, automatizaciones y sitios web para clientes reales.</p>
               <p>Empecé frente a un CRT que hacía “tac”, con un emulador de Nintendo 64, Minecraft y mis primeros juegos en GameMaker. Ahí descubrí que entender cómo funcionan las cosas por dentro era más divertido que solo usarlas, y esa curiosidad terminó convertida en trabajo.</p>
-              <p>Fuera del trabajo: más de 100 animales ayudados (hoy hay 17 gatos en casa), anime, videojuegos y OST de fondo mientras programo.</p>
+              <p>Fuera del trabajo me encontrás ayudando animales (más de 100, hoy hay 17 gatos en casa), viendo anime, jugando y con OST de fondo mientras programo.</p>
               <p class="an-tldr-links"><a href={data.projectsUrl} data-an-track="tldr_projects">Ver proyectos</a><a href={data.contactUrl} data-an-track="tldr_contact">Contactar</a></p>
             </div>
           </details>
@@ -146,7 +146,7 @@ const objects = [
           <p class="an-room-hint" aria-hidden="true">◀ Deslizá para recorrer el cuarto ▶</p>
           <div class="an-room-scroll">
           <div class="an-room">
-            <img class="an-room-img" src={withBase('/pixel/room.webp')} srcset={`${withBase('/pixel/room-800.webp')} 800w, ${withBase('/pixel/room.webp')} 1672w`} sizes="(min-width: 1024px) 820px, 780px" alt="Mi cuarto en pixel art: escritorio con monitores, estantes con figuras, pósters, plantas y gatos durmiendo" width="1672" height="941" fetchpriority="high" />
+            <img class="an-room-img" src={withBase('/pixel/room.webp')} srcset={`${withBase('/pixel/room-800.webp')} 800w, ${withBase('/pixel/room.webp')} 1672w`} sizes="(min-width: 1024px) 820px, 780px" alt="Mi cuarto en pixel art con escritorio, monitores, estantes con figuras, pósters, plantas y gatos durmiendo" width="1672" height="941" fetchpriority="high" />
             <div class="an-night-layer" aria-hidden="true"></div>
             {objects.map(o => (
               <button type="button" class:list={['an-spot', { 'is-game': o.game }]} style={`left:${o.x}%;top:${o.y}%`} data-an-object={o.id} aria-label={o.label}>

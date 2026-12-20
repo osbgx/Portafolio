@@ -1,9 +1,9 @@
 import type { GameApi } from '../types';
 
 /**
- * ¿De dónde es la frase?: aparece una frase del Dev Lore y hay que adivinar de qué obra viene.
- * 10 rondas, 4 opciones (teclas 1–4). Cada acierto agrega la carta al álbum de Dev Lore
- * y muestra qué significa para Osmar. Prioriza las cartas que todavía no tenés.
+ * ¿De dónde es la frase?: aparece una cita real de una obra (juego, serie, película, anime) y hay
+ * que adivinar de cuál viene. 10 rondas, 4 opciones (teclas 1–4). Cada acierto agrega la carta al
+ * álbum de Dev Lore. Prioriza las cartas que todavía no tenés.
  */
 const ROUNDS = 10;
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
@@ -11,10 +11,11 @@ const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;
 export function start(api: GameApi) {
   const { root, data, sfx, setHud, end, unlockLore, loreSeen, progress } = api;
   const lore = data.lore;
-  const sources = [...new Set(lore.map(l => l.source))];
+  const quizIds = lore.map((_, i) => i).filter(i => lore[i].quiz);
+  const sources = [...new Set(quizIds.map(i => lore[i].source))];
   const seen = new Set(loreSeen());
-  const pending = lore.map((_, i) => i).filter(i => !seen.has(i)).sort(() => Math.random() - 0.5);
-  const rest = lore.map((_, i) => i).filter(i => seen.has(i)).sort(() => Math.random() - 0.5);
+  const pending = quizIds.filter(i => !seen.has(i)).sort(() => Math.random() - 0.5);
+  const rest = quizIds.filter(i => seen.has(i)).sort(() => Math.random() - 0.5);
   const order = [...pending, ...rest].slice(0, ROUNDS);
 
   let round = 0;

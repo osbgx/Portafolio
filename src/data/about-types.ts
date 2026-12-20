@@ -67,6 +67,8 @@ export interface DevLoreEntry {
   category: string;
   description: string;
   tags: string[];
+  /** false: la frase no es una cita real de una obra (meme, cultura dev): queda en el álbum pero no entra en el quiz de frases. */
+  quiz?: false;
 }
 
 export interface BossEntry {

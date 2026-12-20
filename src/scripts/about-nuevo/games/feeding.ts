@@ -100,7 +100,8 @@ export function start(api: GameApi) {
     if (!free.length) return;
     const i = free[Math.floor(Math.random() * free.length)];
     const t = elapsed();
-    const max = Math.max(3.2, 6.5 - t * 0.07);
+    // Bolsa de premios (Mochila): 20% más de paciencia.
+    const max = Math.max(3.2, 6.5 - t * 0.07) * (api.perk ? 1.2 : 1);
     const r = Math.random();
     slots[i] = { cat: Math.floor(Math.random() * CATS.length), want: r < 0.16 ? 2 : r < 0.58 ? 0 : 1, patience: max, max, leaving: 0 };
     renderSlot(i);

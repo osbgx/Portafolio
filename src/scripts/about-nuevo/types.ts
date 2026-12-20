@@ -21,6 +21,8 @@ export interface GameApi {
   memory: { get: (key: string) => number; set: (key: string, value: number) => void };
   /** Sonido apagado por el visitante. */
   muted: boolean;
+  /** El visitante lleva equipado el ítem de la Mochila que ayuda en este juego. */
+  perk: boolean;
   /** Agrega una carta de Dev Lore al álbum. Devuelve true si era nueva. */
   unlockLore: (index: number) => boolean;
   /** Cartas de Dev Lore ya desbloqueadas (índices). */
@@ -59,7 +61,7 @@ export interface AboutNuevoData {
     status: { icon: string; label: string; type: string; stats: string; desc: string; color: string }[];
   };
   bosses: { name: string; desc: string; status: string; rank: string; domain: string; reward: string }[];
-  lore: (LoreEntry & { category: string })[];
+  lore: (LoreEntry & { category: string; quiz: boolean })[];
   memories: { title: string; tag: string; subtitle: string; summary: string; text: string; reward: string; fragments: { label: string; text: string }[]; image: string }[];
   frames: Record<string, string>;
   contactUrl: string;

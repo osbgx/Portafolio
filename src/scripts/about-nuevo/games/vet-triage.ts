@@ -25,7 +25,7 @@ const CASES: { text: string; level: 3 | 2 | 1 }[] = [
   { text: 'Uñas largas, nada más', level: 1 },
 ];
 const WHY: Record<number, string> = {
-  3: 'Era una urgencia: hay riesgo de vida si espera.',
+  3: 'Era una urgencia, hay riesgo de vida si espera.',
   2: 'Necesitaba atención hoy, pero podía esperar unos minutos.',
   1: 'Es importante, pero se puede programar.',
 };

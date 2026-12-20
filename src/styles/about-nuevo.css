@@ -626,3 +626,17 @@ html.an-retro .an-shell { filter: sepia(0.55) saturate(1.4) contrast(1.12) hue-r
 .gq-pct { margin: 0; text-align: center; font-family: var(--pixel); font-size: 16px; color: #8ecf84; }
 .gq-note { margin: 0; text-align: center; font-size: 0.95rem; color: rgba(241, 229, 206, 0.8); }
 .gq .pf-sheet { justify-self: center; }
+
+/* ── Mochila ── */
+.an-btn-sm { font-size: 10px; padding: 0.25rem 0.55rem; vertical-align: middle; }
+.an-item-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem; }
+.an-item-line img { flex: none; }
+.an-item-new { display: flex; gap: 0.8rem; align-items: center; text-align: left; }
+.an-item-new img { flex: none; }
+.an-inv-slot.is-locked { cursor: default; opacity: 0.45; font-family: var(--pixel); font-size: 14px; color: rgba(241, 229, 206, 0.6); }
+.an-inv-slot.is-locked::after { content: none; }
+.an-inv-slot.is-locked:hover { border-color: #3c2918; }
+.dp-cell.is-hint { outline: 2px dashed #f0cb40; outline-offset: -3px; z-index: 1; animation: dp-hint 0.9s ease-in-out infinite alternate; }
+@keyframes dp-hint { to { background: rgba(240, 203, 64, 0.22); } }
+@media (prefers-reduced-motion: reduce) { .dp-cell.is-hint { animation: none; background: rgba(240, 203, 64, 0.18); } }
+.dp-tools { display: flex; justify-content: center; margin: 0.5rem 0 0; }
