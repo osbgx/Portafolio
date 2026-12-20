@@ -4,8 +4,29 @@ function getFocusable(el: HTMLElement) {
   );
 }
 
+/** Botón de tema claro/oscuro: solo existe en páginas de lectura (ver BaseLayout). */
+function setupThemeToggle() {
+  const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  if (!btn || btn.dataset.ready) return;
+  btn.dataset.ready = '1';
+  const root = document.documentElement;
+  const sync = () => {
+    const light = root.classList.contains('theme-light');
+    btn.setAttribute('aria-label', light ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#F7F5F0' : '#0B0B0C');
+  };
+  btn.addEventListener('click', () => {
+    const light = !root.classList.contains('theme-light');
+    root.classList.toggle('theme-light', light);
+    try { localStorage.setItem('osbgx-theme', light ? 'light' : 'dark'); } catch { /* modo privado */ }
+    sync();
+  });
+  sync();
+}
+
 export function setupHeader() {
   document.addEventListener('astro:page-load', () => {
+    setupThemeToggle();
     const toggle = document.getElementById('menu-toggle');
     const overlay = document.getElementById('mobile-overlay');
     const menu = document.getElementById('mobile-menu');

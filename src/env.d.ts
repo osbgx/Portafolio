@@ -6,6 +6,8 @@ declare global {
     __osb_headerEscape?: boolean;
     /** Evita inicializar dos veces las animaciones de aparición. */
     __osb_revealInit?: boolean;
+    /** Evita registrar dos veces el cambio de tema entre navegaciones. */
+    __osbThemeSwap?: boolean;
   }
 }
 

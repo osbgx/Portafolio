@@ -6,9 +6,11 @@ import { withBase } from '../../utils/paths';
 
 interface Props {
   theme?: string;
+  /** Muestra el botón de tema claro/oscuro (solo páginas de lectura). */
+  lightable?: boolean;
 }
 
-const { theme = 'default' } = Astro.props;
+const { theme = 'default', lightable = false } = Astro.props;
 
 const t = headerThemes[theme] || headerThemes.default;
 
@@ -52,6 +54,12 @@ const mobileSubLinkClass = 'menu-link block text-white/50 hover:text-white py-2.
     </div>
 
     <div class="flex items-center gap-3">
+      {lightable && (
+        <button type="button" class="theme-toggle w-9 h-9 flex items-center justify-center rounded-lg border border-white/10 text-white/70 hover:text-white hover:bg-white/5 transition" data-theme-toggle aria-label="Cambiar a tema claro" data-umami-event="theme_toggle">
+          <Icon name="heroicons:sun" size={18} class="theme-icon-sun" aria-hidden="true" />
+          <Icon name="heroicons:moon" size={18} class="theme-icon-moon" aria-hidden="true" />
+        </button>
+      )}
       <a href={withBase('/contacto')} class={`hidden sm:inline-flex ${t.cta} text-sm font-semibold px-5 py-2 transition`} data-umami-event="nav_contact_cta">
         Contáctame
       </a>

@@ -10,7 +10,8 @@ import { withBase } from '../utils/paths';
 import experience from '../data/experience.json';
 import '../styles/global.css';
 
-const { title, description, theme = 'default', noindex = false } = Astro.props;
+// lightable: páginas de lectura (blog, casos de estudio, legales) que ofrecen tema claro.
+const { title, description, theme = 'default', noindex = false, lightable = false } = Astro.props;
 
 const dockColor = dockColors[theme];
 
@@ -60,11 +61,29 @@ const ldGraph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ld
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-lightable={lightable ? '' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content={lightable ? 'dark light' : 'dark'} />
+    <script is:inline>
+      // Tema claro solo en páginas de lectura. Se aplica antes de pintar para evitar el destello,
+      // y también en cada navegación del ClientRouter (que reemplaza los atributos de <html>).
+      (() => {
+        const apply = (root) => {
+          let saved = null;
+          try { saved = localStorage.getItem('osbgx-theme'); } catch { /* modo privado */ }
+          const light = root.hasAttribute('data-lightable')
+            && (saved ? saved === 'light' : matchMedia('(prefers-color-scheme: light)').matches);
+          root.classList.toggle('theme-light', light);
+        };
+        apply(document.documentElement);
+        if (!window.__osbThemeSwap) {
+          window.__osbThemeSwap = true;
+          document.addEventListener('astro:before-swap', (e) => apply(e.newDocument.documentElement));
+        }
+      })();
+    </script>
     <meta name="theme-color" content="#0B0B0C" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32.png')} />
@@ -135,7 +154,7 @@ const ldGraph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ld
   </head>
   <body class="pt-16" data-theme={theme}>
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
-    <Header theme={theme} />
+    <Header theme={theme} lightable={lightable} />
     <main id="main-content">
       <slot />
     </main>
