@@ -1,9 +1,9 @@
 ---
-// Filas del stack por categoría, sin cajas ni carrusel. Todas las tecnologías visibles;
-// el nivel aparece al pasar el mouse o al tocar (y siempre para lectores de pantalla).
+// Filas del stack por área de trabajo, sin cajas ni carrusel. Todas las tecnologías visibles,
+// sin niveles de dominio.
 // variant="data" usa el lenguaje visual de /data (terminal, verde, esquinas rectas).
 import TechIcon from './TechIcon.astro';
-import { techStack, type TechCategory } from '../../data/tech-icons';
+import { TECH_CATEGORIES, techStack, type TechCategory } from '../../data/tech-icons';
 
 interface Props {
   categories?: TechCategory[];
@@ -11,11 +11,9 @@ interface Props {
 }
 
 const {
-  categories = ['Lenguajes', 'Frameworks', 'Testing', 'Data & Bases de Datos', 'Herramientas', 'DevOps & Cloud'],
+  categories = TECH_CATEGORIES,
   variant = 'default',
 } = Astro.props;
-const levelLabel = (level: number) =>
-  level === 0 ? 'Aprendiendo' : level <= 30 ? 'Básico' : level <= 60 ? 'Intermedio' : level <= 80 ? 'Avanzado' : 'Experto';
 ---
 
 <div class="stack-list" data-variant={variant} data-mv-stagger>
@@ -27,11 +25,9 @@ const levelLabel = (level: number) =>
         <h3 class="stack-list-cat">{variant === 'data' ? <><span aria-hidden="true">// </span>{cat.toLowerCase()}</> : cat}</h3>
         <ul class="stack-list-items">
           {items.map((t) => (
-            <li class="stack-list-item" tabindex="0">
+            <li class="stack-list-item">
               <TechIcon name={t.name} icon={t.icon} size={18} />
               <span>{t.name}</span>
-              <span class="sr-only">, nivel {levelLabel(t.level).toLowerCase()}</span>
-              <span class="stack-list-level" aria-hidden="true">{variant === 'data' ? `[${levelLabel(t.level).toLowerCase()}]` : levelLabel(t.level)}</span>
             </li>
           ))}
         </ul>
@@ -68,39 +64,11 @@ const levelLabel = (level: number) =>
     color: rgba(255, 255, 255, 0.72);
     font-size: 0.9rem;
     line-height: 1.9;
-    cursor: default;
-    outline: none;
     transition: color 150ms ease;
   }
-  .stack-list-item:hover,
-  .stack-list-item:focus-visible { color: #fff; }
-  .stack-list-item:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
-  .stack-list-level {
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 2px);
-    transform: translate(-50%, 4px);
-    padding: 0.15rem 0.5rem;
-    border-radius: 0.35rem;
-    background: #f59e0b;
-    color: #0d0d0d;
-    font-size: 0.68rem;
-    font-weight: 600;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 150ms ease, transform 150ms ease;
-    z-index: 5;
-  }
-  /* :focus (no solo :focus-visible) para que al tocar en el celular también aparezca. */
-  .stack-list-item:hover .stack-list-level,
-  .stack-list-item:focus .stack-list-level { opacity: 1; transform: translate(-50%, 0); }
-
+  .stack-list-item:hover { color: #fff; }
   @media (min-width: 768px) {
-    .stack-list-row { grid-template-columns: 9rem 1fr; gap: 2rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .stack-list-level { transition: none; }
+    .stack-list-row { grid-template-columns: 12rem 1fr; gap: 2rem; }
   }
 
   /* Variante /data: terminal, verde hylian, esquinas rectas. */
@@ -109,9 +77,7 @@ const levelLabel = (level: number) =>
   .stack-list[data-variant="data"] .stack-list-cat { color: rgba(63, 175, 108, 0.85); }
   .stack-list[data-variant="data"] .stack-list-cat span { color: rgba(255, 255, 255, 0.35); }
   .stack-list[data-variant="data"] .stack-list-item { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
-  .stack-list[data-variant="data"] .stack-list-item:hover,
-  .stack-list[data-variant="data"] .stack-list-item:focus-visible { color: #3FAF6C; }
-  .stack-list[data-variant="data"] .stack-list-level { background: #3FAF6C; border-radius: 0; font-family: 'JetBrains Mono', monospace; }
+  .stack-list[data-variant="data"] .stack-list-item:hover { color: #3FAF6C; }
 
   @media (min-width: 768px) {
     .stack-list[data-variant="data"] .stack-list-row { grid-template-columns: 14rem 1fr; }

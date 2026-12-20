@@ -23,7 +23,7 @@ const secondaryDataProjects = allProjects
   .filter((p: ProjectWithId) => (p.featuredIn ?? []).includes('data'))
   .filter((p: ProjectWithId) => p.id !== mainDataProject?.id)
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-const dataCategories: TechCategory[] = ['Lenguajes', 'Data & Bases de Datos', 'Herramientas', 'DevOps & Cloud'];
+const dataCategories: TechCategory[] = ['Datos y bases de datos', 'BI y reporting', 'Infraestructura y DevOps', 'Automatización e integración'];
 import TagLinks from '../components/global/TagLinks.astro';
 import { thumbSrcset, FEATURED_SIZES } from '../utils/images';
 ---
@@ -216,7 +216,7 @@ import { thumbSrcset, FEATURED_SIZES } from '../utils/images';
       <div class="mb-12">
         <span data-mv-type class="text-xs text-hylian/80 font-mono tracking-[0.2em] uppercase">// 03 — stack</span>
         <h2 class="text-3xl md:text-4xl font-bold text-white mt-3">Mi stack de datos</h2>
-        <p class="text-white/50 text-lg mt-3 max-w-2xl font-mono">Tecnologías que uso para construir infraestructura de datos sólida.</p>
+        <p class="text-white/50 text-lg mt-3 max-w-2xl font-mono">Tecnologías que uso en proyectos de datos, reporting e infraestructura.</p>
       </div>
       <StackRows categories={dataCategories} variant="data" />
     </div>

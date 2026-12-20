@@ -1,93 +1,95 @@
+// Stack tecnológico, agrupado por área de trabajo. Sin niveles ni porcentajes: cada tecnología
+// figura porque se usó en proyectos, en el trabajo o en la universidad. Dentro de cada grupo,
+// el orden va de lo más usado a lo menos usado.
+
 export interface TechItem {
   name: string;
   icon: string;
   category: TechCategory;
-  level: number;
 }
 
 export type TechCategory =
-  | 'Lenguajes'
-  | 'Frameworks'
-  | 'Testing'
-  | 'Data & Bases de Datos'
-  | 'Herramientas'
-  | 'DevOps & Cloud';
+  | 'Datos y bases de datos'
+  | 'BI y reporting'
+  | 'Backend y desarrollo'
+  | 'Frontend, web y móvil'
+  | 'Infraestructura y DevOps'
+  | 'Automatización e integración';
 
-function byLevel(a: TechItem, b: TechItem) {
-  return b.level - a.level;
-}
-
-const techList: TechItem[] = [
-  { name: 'SQL', icon: 'local:sql', category: 'Lenguajes', level: 100 },
-  { name: 'Python', icon: 'simple-icons:python', category: 'Lenguajes', level: 100 },
-  { name: 'R', icon: 'simple-icons:r', category: 'Lenguajes', level: 100 },
-  { name: 'HTML5', icon: 'simple-icons:html5', category: 'Lenguajes', level: 100 },
-  { name: 'CSS3', icon: 'simple-icons:css3', category: 'Lenguajes', level: 100 },
-  { name: 'Bash', icon: 'simple-icons:gnubash', category: 'Lenguajes', level: 80 },
-  { name: 'JavaScript', icon: 'simple-icons:javascript', category: 'Lenguajes', level: 80 },
-  { name: 'TypeScript', icon: 'simple-icons:typescript', category: 'Lenguajes', level: 80 },
-  { name: 'PowerShell', icon: 'simple-icons:powershell', category: 'Lenguajes', level: 75 },
-  { name: 'Kotlin', icon: 'simple-icons:kotlin', category: 'Lenguajes', level: 30 },
-  { name: 'PHP', icon: 'simple-icons:php', category: 'Lenguajes', level: 15 },
-  { name: 'Java', icon: 'simple-icons:openjdk', category: 'Lenguajes', level: 15 },
-  { name: 'C', icon: 'simple-icons:c', category: 'Lenguajes', level: 15 },
-  { name: 'C++', icon: 'simple-icons:cplusplus', category: 'Lenguajes', level: 15 },
-  { name: 'GO', icon: 'simple-icons:go', category: 'Lenguajes', level: 0 },
-  { name: 'Rust', icon: 'simple-icons:rust', category: 'Lenguajes', level: 0 },
-  { name: 'C#', icon: 'simple-icons:csharp', category: 'Lenguajes', level: 0 },
-
-  { name: 'FastAPI', icon: 'simple-icons:fastapi', category: 'Frameworks', level: 100 },
-  { name: 'Flask', icon: 'simple-icons:flask', category: 'Frameworks', level: 80 },
-  { name: 'Django', icon: 'simple-icons:django', category: 'Frameworks', level: 60 },
-  { name: 'Astro', icon: 'simple-icons:astro', category: 'Frameworks', level: 100 },
-  { name: 'Tailwind', icon: 'simple-icons:tailwindcss', category: 'Frameworks', level: 100 },
-  { name: 'React', icon: 'simple-icons:react', category: 'Frameworks', level: 80 },
-  { name: 'Node.js', icon: 'simple-icons:nodedotjs', category: 'Frameworks', level: 80 },
-  { name: 'Next.js', icon: 'simple-icons:nextdotjs', category: 'Frameworks', level: 80 },
-  { name: 'Nuxt.js', icon: 'simple-icons:nuxtdotjs', category: 'Frameworks', level: 60 },
-  { name: 'Vue.js', icon: 'simple-icons:vuedotjs', category: 'Frameworks', level: 60 },
-  { name: 'Express', icon: 'simple-icons:express', category: 'Frameworks', level: 30 },
-  { name: 'Svelte', icon: 'simple-icons:svelte', category: 'Frameworks', level: 0 },
-
-
-  { name: 'Bootstrap', icon: 'simple-icons:bootstrap', category: 'Frameworks', level: 100 },
-  { name: 'Vite', icon: 'simple-icons:vite', category: 'Frameworks', level: 60 },
-  { name: '.NET', icon: 'simple-icons:dotnet', category: 'Frameworks', level: 60 },
-
-  { name: 'Pytest', icon: 'simple-icons:pytest', category: 'Testing', level: 80 },
-  { name: 'Playwright', icon: 'simple-icons:playwright', category: 'Testing', level: 80 },
-  { name: 'Jest', icon: 'simple-icons:jest', category: 'Testing', level: 30 },
-  { name: 'Vitest', icon: 'simple-icons:vitest', category: 'Testing', level: 0 },
-  { name: 'JUnit', icon: 'simple-icons:junit5', category: 'Testing', level: 0 },
- 
-  { name: 'MS SQL Server', icon: 'simple-icons:microsoftsqlserver', category: 'Data & Bases de Datos', level: 100 },
-  { name: 'SQLite', icon: 'simple-icons:sqlite', category: 'Data & Bases de Datos', level: 100 },
-  { name: 'PostgreSQL', icon: 'simple-icons:postgresql', category: 'Data & Bases de Datos', level: 100 },
-  { name: 'MySQL', icon: 'simple-icons:mysql', category: 'Data & Bases de Datos', level: 100 },
-  { name: 'Power BI', icon: 'simple-icons:powerbi', category: 'Data & Bases de Datos', level: 100 },
-  { name: 'Apache Superset', icon: 'simple-icons:apachesuperset', category: 'Data & Bases de Datos', level: 100 },
-  { name: 'Metabase', icon: 'simple-icons:metabase', category: 'Data & Bases de Datos', level: 60 },
-  { name: 'Snowflake', icon: 'simple-icons:snowflake', category: 'Data & Bases de Datos', level: 30 },
-  { name: 'MongoDB', icon: 'simple-icons:mongodb', category: 'Data & Bases de Datos', level: 30 },
-  { name: 'Redis', icon: 'simple-icons:redis', category: 'Data & Bases de Datos', level: 0 },
-
-  { name: 'Power Apps', icon: 'simple-icons:powerapps', category: 'Herramientas', level: 80 },
-  { name: 'Power Automate', icon: 'simple-icons:powerautomate', category: 'Herramientas', level: 60 },
-  { name: 'Git', icon: 'simple-icons:git', category: 'Herramientas', level: 80 },
-  { name: 'GitHub', icon: 'simple-icons:github', category: 'Herramientas', level: 80 },
-  { name: 'Docker', icon: 'simple-icons:docker', category: 'Herramientas', level: 80 },
-  { name: 'Power Platform', icon: 'simple-icons:powerapps', category: 'Herramientas', level: 60 },
-  { name: 'Figma', icon: 'simple-icons:figma', category: 'Herramientas', level: 30 },
-  { name: 'Linux', icon: 'simple-icons:linux', category: 'Herramientas', level: 60 },
-  { name: 'Ubuntu Server', icon: 'simple-icons:ubuntu', category: 'Herramientas', level: 60 },
-  { name: 'Postman', icon: 'simple-icons:postman', category: 'Herramientas', level: 60 },
-  { name: 'Nginx', icon: 'simple-icons:nginx', category: 'Herramientas', level: 60 },
-  { name: 'VS Code', icon: 'simple-icons:visualstudiocode', category: 'Herramientas', level: 80 },
-  
-
-  { name: 'GitHub Actions', icon: 'simple-icons:githubactions', category: 'DevOps & Cloud', level: 60 },
-  { name: 'Terraform', icon: 'simple-icons:terraform', category: 'DevOps & Cloud', level: 0 },
-  { name: 'Kubernetes', icon: 'simple-icons:kubernetes', category: 'DevOps & Cloud', level: 0 },
+export const TECH_CATEGORIES: readonly TechCategory[] = [
+  'Datos y bases de datos',
+  'BI y reporting',
+  'Backend y desarrollo',
+  'Frontend, web y móvil',
+  'Infraestructura y DevOps',
+  'Automatización e integración',
 ];
 
-export const techStack: TechItem[] = techList.sort(byLevel);
+export const techStack: readonly TechItem[] = [
+  { name: 'SQL', icon: 'local:sql', category: 'Datos y bases de datos' },
+  { name: 'SQL Server', icon: 'simple-icons:microsoftsqlserver', category: 'Datos y bases de datos' },
+  { name: 'PostgreSQL', icon: 'simple-icons:postgresql', category: 'Datos y bases de datos' },
+  { name: 'MySQL', icon: 'simple-icons:mysql', category: 'Datos y bases de datos' },
+  { name: 'Oracle · PL/SQL', icon: 'simple-icons:oracle', category: 'Datos y bases de datos' },
+  { name: 'SQLite', icon: 'simple-icons:sqlite', category: 'Datos y bases de datos' },
+  { name: 'Snowflake', icon: 'simple-icons:snowflake', category: 'Datos y bases de datos' },
+  { name: 'MongoDB', icon: 'simple-icons:mongodb', category: 'Datos y bases de datos' },
+
+  { name: 'Power BI', icon: 'simple-icons:powerbi', category: 'BI y reporting' },
+  { name: 'SSRS', icon: 'simple-icons:microsoftsqlserver', category: 'BI y reporting' },
+  { name: 'Excel', icon: 'simple-icons:microsoftexcel', category: 'BI y reporting' },
+  { name: 'Apache Superset', icon: 'simple-icons:apachesuperset', category: 'BI y reporting' },
+  { name: 'Metabase', icon: 'simple-icons:metabase', category: 'BI y reporting' },
+  { name: 'Tableau', icon: 'simple-icons:tableau', category: 'BI y reporting' },
+
+  { name: 'C#', icon: 'simple-icons:csharp', category: 'Backend y desarrollo' },
+  { name: '.NET', icon: 'simple-icons:dotnet', category: 'Backend y desarrollo' },
+  { name: 'Python', icon: 'simple-icons:python', category: 'Backend y desarrollo' },
+  { name: 'R', icon: 'simple-icons:r', category: 'Backend y desarrollo' },
+  { name: 'JavaScript', icon: 'simple-icons:javascript', category: 'Backend y desarrollo' },
+  { name: 'TypeScript', icon: 'simple-icons:typescript', category: 'Backend y desarrollo' },
+  { name: 'FastAPI', icon: 'simple-icons:fastapi', category: 'Backend y desarrollo' },
+  { name: 'Flask', icon: 'simple-icons:flask', category: 'Backend y desarrollo' },
+  { name: 'Django', icon: 'simple-icons:django', category: 'Backend y desarrollo' },
+  { name: 'Node.js', icon: 'simple-icons:nodedotjs', category: 'Backend y desarrollo' },
+  { name: 'Express', icon: 'simple-icons:express', category: 'Backend y desarrollo' },
+  { name: 'PHP', icon: 'simple-icons:php', category: 'Backend y desarrollo' },
+  { name: 'Java', icon: 'simple-icons:openjdk', category: 'Backend y desarrollo' },
+  { name: 'C', icon: 'simple-icons:c', category: 'Backend y desarrollo' },
+  { name: 'C++', icon: 'simple-icons:cplusplus', category: 'Backend y desarrollo' },
+  { name: 'Pytest', icon: 'simple-icons:pytest', category: 'Backend y desarrollo' },
+
+  { name: 'HTML5', icon: 'simple-icons:html5', category: 'Frontend, web y móvil' },
+  { name: 'CSS3', icon: 'simple-icons:css3', category: 'Frontend, web y móvil' },
+  { name: 'Astro', icon: 'simple-icons:astro', category: 'Frontend, web y móvil' },
+  { name: 'Tailwind', icon: 'simple-icons:tailwindcss', category: 'Frontend, web y móvil' },
+  { name: 'Vue.js', icon: 'simple-icons:vuedotjs', category: 'Frontend, web y móvil' },
+  { name: 'Nuxt.js', icon: 'simple-icons:nuxtdotjs', category: 'Frontend, web y móvil' },
+  { name: 'React', icon: 'simple-icons:react', category: 'Frontend, web y móvil' },
+  { name: 'Next.js', icon: 'simple-icons:nextdotjs', category: 'Frontend, web y móvil' },
+  { name: 'Bootstrap', icon: 'simple-icons:bootstrap', category: 'Frontend, web y móvil' },
+  { name: 'Vite', icon: 'simple-icons:vite', category: 'Frontend, web y móvil' },
+  { name: 'Jest', icon: 'simple-icons:jest', category: 'Frontend, web y móvil' },
+  { name: 'Figma', icon: 'simple-icons:figma', category: 'Frontend, web y móvil' },
+  { name: 'React Native', icon: 'simple-icons:react', category: 'Frontend, web y móvil' },
+  { name: 'Kotlin', icon: 'simple-icons:kotlin', category: 'Frontend, web y móvil' },
+  { name: 'Firebase', icon: 'simple-icons:firebase', category: 'Frontend, web y móvil' },
+
+  { name: 'Linux', icon: 'simple-icons:linux', category: 'Infraestructura y DevOps' },
+  { name: 'Ubuntu Server', icon: 'simple-icons:ubuntu', category: 'Infraestructura y DevOps' },
+  { name: 'Docker', icon: 'simple-icons:docker', category: 'Infraestructura y DevOps' },
+  { name: 'Nginx', icon: 'simple-icons:nginx', category: 'Infraestructura y DevOps' },
+  { name: 'SSL/TLS', icon: 'heroicons:lock-closed', category: 'Infraestructura y DevOps' },
+  { name: 'Active Directory', icon: 'simple-icons:windows', category: 'Infraestructura y DevOps' },
+  { name: 'Git', icon: 'simple-icons:git', category: 'Infraestructura y DevOps' },
+  { name: 'GitHub', icon: 'simple-icons:github', category: 'Infraestructura y DevOps' },
+  { name: 'GitHub Actions', icon: 'simple-icons:githubactions', category: 'Infraestructura y DevOps' },
+  { name: 'Bash', icon: 'simple-icons:gnubash', category: 'Infraestructura y DevOps' },
+  { name: 'PowerShell', icon: 'simple-icons:powershell', category: 'Infraestructura y DevOps' },
+
+  { name: 'Power Automate', icon: 'simple-icons:powerautomate', category: 'Automatización e integración' },
+  { name: 'Power Apps', icon: 'simple-icons:powerapps', category: 'Automatización e integración' },
+  { name: 'SharePoint', icon: 'simple-icons:microsoftsharepoint', category: 'Automatización e integración' },
+  { name: 'Playwright', icon: 'simple-icons:playwright', category: 'Automatización e integración' },
+  { name: 'Postman', icon: 'simple-icons:postman', category: 'Automatización e integración' },
+];
