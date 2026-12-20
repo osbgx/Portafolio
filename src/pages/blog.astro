@@ -80,8 +80,9 @@ const kindLabel: Record<string, string> = { article: 'Artículo', 'case-study': 
 
 <script>
   document.addEventListener('astro:page-load', () => {
-    const root = document.querySelector<HTMLElement>('[data-blog]');
-    if (!root || root.dataset.ready) return;
+    const found = document.querySelector<HTMLElement>('[data-blog]');
+    if (!found || found.dataset.ready) return;
+    const root: HTMLElement = found;
     root.dataset.ready = '1';
 
     const pageSize = Number(root.dataset.pageSize) || 6;

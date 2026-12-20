@@ -84,12 +84,14 @@ const headingClass = accent === 'purple' ? 'text-purple-light/90' : accent === '
 
 <script>
   document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll('[data-stack-scroll]').forEach((container) => {
+    document.querySelectorAll<HTMLElement>('[data-stack-scroll]').forEach((container) => {
     if (container.dataset.stackGuard) return;
     container.dataset.stackGuard = '1';
-    const prev = container.parentElement.querySelector('[data-stack-scroll-left]');
-    const next = container.parentElement.querySelector('[data-stack-scroll-right]');
-    if (!prev || !next) return;
+    const prevEl = container.parentElement?.querySelector('[data-stack-scroll-left]');
+    const nextEl = container.parentElement?.querySelector('[data-stack-scroll-right]');
+    if (!prevEl || !nextEl) return;
+    const prev: Element = prevEl;
+    const next: Element = nextEl;
 
     function updateArrows() {
       const hasOverflow = container.scrollWidth > container.clientWidth + 2;
@@ -120,7 +122,7 @@ const headingClass = accent === 'purple' ? 'text-purple-light/90' : accent === '
     new ResizeObserver(updateArrows).observe(container);
     updateArrows();
 
-    container.addEventListener('keydown', (e) => {
+    container.addEventListener('keydown', (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') { container.scrollBy({ left: 150 }); e.preventDefault(); }
       if (e.key === 'ArrowLeft') { container.scrollBy({ left: -150 }); e.preventDefault(); }
     });

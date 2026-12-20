@@ -1,12 +1,12 @@
 ---
 interface Props {
-  type?: string;
+  type?: astroHTML.JSX.InputHTMLAttributes['type'];
   id: string;
   name: string;
   placeholder?: string;
   required?: boolean;
   autocomplete?: string;
-  inputmode?: string;
+  inputmode?: astroHTML.JSX.HTMLAttributes['inputmode'];
 }
 
 const { type = 'text', id, name, placeholder, required = false, autocomplete: ac, inputmode } = Astro.props;

@@ -6,28 +6,14 @@ import InlineCTA from '../components/consulting/InlineCTA.astro';
 import Autodiagnostico from '../components/consulting/Autodiagnostico.astro';
 import ProjectCard from '../components/global/ProjectCard.astro';
 import { Icon } from 'astro-icon/components';
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { approachSteps, automationItems, implSystems, results } from '../data/consulting';
 import '../styles/consulting.css';
 import { withBase } from '../utils/paths';
 
-type ProjectData = {
-  title: string;
-  description: string;
-  category: string;
-  date: Date;
-  tags?: string[];
-  pages?: Array<'data' | 'consultoria' | 'web' | 'movil'>;
-  featuredIn?: Array<'index' | 'data' | 'consultoria' | 'web' | 'movil'>;
-  featured?: boolean;
-  hidden?: boolean;
-  client?: string;
-  type?: 'empleado' | 'freelance' | 'hobby';
-  images?: Array<{ label: string; color: string; src?: string }>;
-  id: string;
-};
+type ProjectData = CollectionEntry<'projects'>['data'] & { id: string };
 
-const allProjects = (await getCollection('projects')).map((p: { data: ProjectData; id: string }) => ({ ...p.data, id: p.id }));
+const allProjects = (await getCollection('projects')).map((p): ProjectData => ({ ...p.data, id: p.id }));
 const consultingProjects = allProjects
   .filter((p: ProjectData) => !p.hidden)
   .filter((p: ProjectData) => (p.pages ?? []).includes('consultoria'))

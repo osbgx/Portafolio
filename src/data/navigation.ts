@@ -3,12 +3,9 @@ export interface NavLink {
   label: string;
 }
 
-export interface NavSection {
-  type: 'link' | 'dropdown';
-  label?: string;
-  links?: NavLink[];
-  href?: string;
-}
+export type NavSection =
+  | { type: 'link'; href: string; label: string }
+  | { type: 'dropdown'; label: string; links: NavLink[] };
 
 export const mainNav: readonly NavSection[] = [
   { type: 'link', href: '/', label: 'Inicio' },

@@ -17,7 +17,7 @@ function byLevel(a: TechItem, b: TechItem) {
   return b.level - a.level;
 }
 
-export const techStack: TechItem[] = [
+const techList: TechItem[] = [
   { name: 'SQL', icon: 'local:sql', category: 'Lenguajes', level: 100 },
   { name: 'Python', icon: 'simple-icons:python', category: 'Lenguajes', level: 100 },
   { name: 'R', icon: 'simple-icons:r', category: 'Lenguajes', level: 100 },
@@ -88,4 +88,6 @@ export const techStack: TechItem[] = [
   { name: 'GitHub Actions', icon: 'simple-icons:githubactions', category: 'DevOps & Cloud', level: 60 },
   { name: 'Terraform', icon: 'simple-icons:terraform', category: 'DevOps & Cloud', level: 0 },
   { name: 'Kubernetes', icon: 'simple-icons:kubernetes', category: 'DevOps & Cloud', level: 0 },
-].sort(byLevel);
+];
+
+export const techStack: TechItem[] = techList.sort(byLevel);

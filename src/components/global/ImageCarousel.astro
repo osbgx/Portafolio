@@ -1,6 +1,11 @@
 ---
 import { withBase } from '../../utils/paths';
 
+interface Props {
+  images: { label: string; color: string; src?: string }[];
+  id?: string;
+}
+
 const { images, id } = Astro.props;
 const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
 ---
@@ -52,12 +57,12 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
 <style></style>
 
 <script>
-  function openLightbox(index, slides) {
+  function openLightbox(index: number, slides: NodeListOf<HTMLElement>) {
     const existing = document.querySelector('[data-lightbox]');
     if (existing) existing.remove();
 
     const slidesWithSrc = Array.from(slides).filter(s => s.querySelector('img'));
-    const imgs = slidesWithSrc.map(s => s.querySelector('img'));
+    const imgs = slidesWithSrc.map(s => s.querySelector('img') as HTMLImageElement);
     if (!imgs[index]) return;
 
     const overlay = document.createElement('div');
@@ -112,8 +117,8 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
     let dragPanY = 0;
     let isPanning = false;
     let didDrag = false;
-    const cleanup = [];
-    const zoomButtons = Array.from(controls.querySelectorAll('[data-zoom]'));
+    const cleanup: (() => void)[] = [];
+    const zoomButtons = Array.from(controls.querySelectorAll<HTMLButtonElement>('[data-zoom]'));
     const zoomLevel = controls.querySelector('[data-zoom-level]');
 
     function clampPan() {
@@ -145,13 +150,13 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
       });
     }
 
-    function getZoomOrigin(e) {
+    function getZoomOrigin(e?: Event) {
       const rect = viewport.getBoundingClientRect();
-      if (e && 'clientX' in e && e.clientX > 0) return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      if (e instanceof MouseEvent && e.clientX > 0) return { x: e.clientX - rect.left, y: e.clientY - rect.top };
       return { x: rect.width * 0.5, y: rect.height * 0.5 };
     }
 
-    function setZoom(nextIndex, e) {
+    function setZoom(nextIndex: number, e?: Event) {
       const oldZoom = zoomLevels[zoomIndex];
       const origin = getZoomOrigin(e);
       const contentX = (origin.x - panX) / oldZoom;
@@ -170,7 +175,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
       applyZoom();
     }
 
-    function movePan(dx, dy) {
+    function movePan(dx: number, dy: number) {
       if (zoomLevels[zoomIndex] <= 1) return false;
       panX += dx;
       panY += dy;
@@ -189,7 +194,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
     });
 
     viewport.addEventListener('dblclick', (e) => {
-      if (e.target.closest('[data-zoom]')) return;
+      if ((e.target as Element).closest('[data-zoom]')) return;
       e.preventDefault();
       setZoom(zoomIndex >= 2 ? 0 : zoomIndex + 1, e);
     });
@@ -201,7 +206,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
     }, { passive: false });
 
     viewport.addEventListener('pointerdown', (e) => {
-      if (zoomLevels[zoomIndex] <= 1 || e.target.closest('[data-zoom]')) return;
+      if (zoomLevels[zoomIndex] <= 1 || (e.target as Element).closest('[data-zoom]')) return;
       isPanning = true;
       didDrag = false;
       dragStartX = e.clientX;
@@ -222,7 +227,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
       applyZoom();
     });
 
-    function stopPanning(e) {
+    function stopPanning(e: PointerEvent) {
       if (!isPanning) return;
       isPanning = false;
       viewport.classList.remove('cursor-grabbing');
@@ -253,7 +258,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
       overlay.appendChild(nextBtn);
 
       let lightboxIndex = index;
-      function updateLightbox(i) {
+      function updateLightbox(i: number) {
         if (i < 0) i = imgs.length - 1;
         if (i >= imgs.length) i = 0;
         lightboxIndex = i;
@@ -264,7 +269,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
 
       prevBtn.addEventListener('click', (e) => { e.stopPropagation(); updateLightbox(lightboxIndex - 1); });
       nextBtn.addEventListener('click', (e) => { e.stopPropagation(); updateLightbox(lightboxIndex + 1); });
-      function lbKey(e) {
+      function lbKey(e: KeyboardEvent) {
         if (e.key === 'ArrowLeft') { if (!movePan(48, 0)) updateLightbox(lightboxIndex - 1); }
         if (e.key === 'ArrowRight') { if (!movePan(-48, 0)) updateLightbox(lightboxIndex + 1); }
       }
@@ -272,7 +277,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
       cleanup.push(() => document.removeEventListener('keydown', lbKey));
     }
 
-    function lbZoomKey(e) {
+    function lbZoomKey(e: KeyboardEvent) {
       if (e.key === '+' || e.key === '=') { e.preventDefault(); setZoom(zoomIndex + 1, e); }
       if (e.key === '-' || e.key === '_') { e.preventDefault(); setZoom(zoomIndex - 1, e); }
       if (e.key === '0') { e.preventDefault(); resetZoom(); }
@@ -280,7 +285,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
       if (e.key === 'ArrowDown') { if (movePan(0, -48)) e.preventDefault(); }
     }
 
-    function lbClose(e) {
+    function lbClose(e: KeyboardEvent) {
       if (e.key === 'Escape') closeLightbox();
     }
 
@@ -305,12 +310,12 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
   }
 
   document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll('[data-carousel]').forEach((el) => {
+    document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((el) => {
       const uid = el.dataset.carousel;
-      const slides = el.querySelectorAll(`[data-carousel-slide="${uid}"]`);
+      const slides = el.querySelectorAll<HTMLElement>(`[data-carousel-slide="${uid}"]`);
       const prev = el.querySelector(`[data-carousel-prev="${uid}"]`);
       const next = el.querySelector(`[data-carousel-next="${uid}"]`);
-      const dots = el.querySelectorAll(`[data-carousel-dot="${uid}"]`);
+      const dots = el.querySelectorAll<HTMLElement>(`[data-carousel-dot="${uid}"]`);
       const triggers = el.querySelectorAll(`[data-lightbox-trigger="${uid}"]`);
       const total = slides.length;
       let current = 0;
@@ -319,7 +324,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
 
       if (!slides || total <= 1) return;
 
-      function goTo(index) {
+      function goTo(index: number) {
         if (index < 0) index = total - 1;
         if (index >= total) index = 0;
         slides[current].style.display = 'none';
@@ -338,7 +343,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
 
       if (prev) prev.addEventListener('click', () => goTo(current - 1));
       if (next) next.addEventListener('click', () => goTo(current + 1));
-      dots.forEach((dot) => dot.addEventListener('click', () => goTo(parseInt(dot.dataset.index))));
+      dots.forEach((dot) => dot.addEventListener('click', () => goTo(Number(dot.dataset.index))));
 
       goTo(0);
     });

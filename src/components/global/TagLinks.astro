@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { tags, max, class: className = '', from = 'card' } = Astro.props;
-const linkable = new Set(
+const linkable = new Set<string>(
   (await getCollection('projects')).filter((p) => !p.data.hidden).flatMap((p) => p.data.tags)
 );
 const shown = max ? tags.slice(0, max) : tags;

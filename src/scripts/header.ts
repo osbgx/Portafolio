@@ -26,7 +26,7 @@ export function setupHeader() {
     servicesChevron.classList.remove('rotate-180');
     servicesToggle.setAttribute('aria-expanded', 'false');
 
-    function openMobile() {
+    const openMobile = () => {
       overlay.classList.remove('hidden');
       overlay.removeAttribute('aria-hidden');
       document.body.style.overflow = 'hidden';
@@ -35,9 +35,9 @@ export function setupHeader() {
       closeIcon!.classList.remove('hidden');
       const first = getFocusable(menu)[0];
       if (first) first.focus();
-    }
+    };
 
-    function closeMobile() {
+    const closeMobile = () => {
       overlay.classList.add('hidden');
       overlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
@@ -48,7 +48,7 @@ export function setupHeader() {
       servicesChevron.classList.remove('rotate-180');
       servicesToggle.setAttribute('aria-expanded', 'false');
       toggle!.focus();
-    }
+    };
 
     if (!toggle.dataset.hListener) {
       toggle.dataset.hListener = '1';
