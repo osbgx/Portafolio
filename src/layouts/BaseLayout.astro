@@ -1,4 +1,5 @@
 ---
+import { descripcionMeta, tituloPagina } from '../utils/meta';
 import Header from '../components/global/Header.astro';
 import Footer from '../components/global/Footer.astro';
 import SocialDock from '../components/global/SocialDock.astro';
@@ -22,6 +23,8 @@ const pagePath = normalizedBasePath && Astro.url.pathname.startsWith(normalizedB
   ? Astro.url.pathname.slice(normalizedBasePath.length) || '/'
   : Astro.url.pathname;
 const canonicalUrl = pagePath === '/' ? `${siteUrl}/` : `${siteUrl}${pagePath}`;
+const metaTitle = tituloPagina(title);
+const metaDescription = descripcionMeta(description);
 const umamiScriptSrc = 'https://cloud.umami.is/script.js';
 const umamiWebsiteId = '6e3a6b76-7d7b-4d38-94f4-dfd2e65fe86e';
 const fullName = 'Osmar Bogarín';
@@ -101,13 +104,13 @@ const ldGraph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ld
         <noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&display=optional" rel="stylesheet"></noscript>
       </>
     )}
-    <title>{title} | Osmar Bogarín</title>
-    <meta name="description" content={description} />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={`${title} | Osmar Bogarín`} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
     <meta property="og:image:secure_url" content={`${siteUrl}/og-image.jpg`} />
@@ -116,8 +119,8 @@ const ldGraph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ld
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} | Osmar Bogarín`} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={metaTitle} />
+    <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={`${siteUrl}/og-image.jpg`} />
     <meta name="twitter:site" content={contactInfo.xHandle} />
     <meta name="twitter:creator" content={contactInfo.xHandle} />

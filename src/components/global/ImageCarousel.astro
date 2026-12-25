@@ -1,4 +1,7 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
+import { imageMetadata } from 'astro/assets/utils';
 import { withBase } from '../../utils/paths';
 
 interface Props {
@@ -6,7 +9,14 @@ interface Props {
   id?: string;
 }
 
-const { images, id } = Astro.props;
+const { id } = Astro.props;
+// Medidas reales de cada captura, para reservar el espacio antes de que cargue.
+const images = await Promise.all(Astro.props.images.map(async (img) => {
+  const file = img.src && path.join(process.cwd(), 'public', img.src);
+  if (!file || !fs.existsSync(file)) return { ...img, width: undefined, height: undefined };
+  const { width, height } = await imageMetadata(fs.readFileSync(file), file);
+  return { ...img, width, height };
+}));
 const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
 ---
 
@@ -16,7 +26,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
       {images.map((img, i) => (
         <div data-carousel-slide={uid} role="group" aria-roledescription="slide" aria-label={`Imagen ${i + 1} de ${images.length}`} class={'flex items-center justify-center rounded-xl border border-white/5 overflow-hidden w-full h-[420px]'} style={`background: ${img.color}15; display: ${i === 0 ? 'flex' : 'none'}`}>
           {img.src ? (
-            <img src={withBase(img.src)} alt={img.label} class="w-full h-full object-cover cursor-pointer rounded-xl" style={`background: ${img.color}10`} data-lightbox-trigger={uid} data-index={i} data-umami-event="project_image_lightbox_open" data-umami-event-carousel={uid} />
+            <img src={withBase(img.src)} alt={img.label} width={img.width} height={img.height} class="w-full h-full object-cover cursor-pointer rounded-xl" style={`background: ${img.color}10`} data-lightbox-trigger={uid} data-index={i} data-umami-event="project_image_lightbox_open" data-umami-event-carousel={uid} />
           ) : (
             <div class="flex flex-col items-center justify-center w-full h-full">
               <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center" style={`background: ${img.color}20; border: 1px solid ${img.color}30`}>

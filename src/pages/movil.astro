@@ -352,9 +352,10 @@ import { thumbSrcset, FEATURED_SIZES } from '../utils/images';
     <div class="absolute bottom-0 left-0 right-0 h-24 lg:h-32 bg-gradient-to-t from-dark-surface to-transparent pointer-events-none"></div>
     <div class="container-section">
       <SectionTitle title="Cómo lo hago" description="De la idea a la tienda de aplicaciones." />
-      <ol class="relative mt-16 grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-6" data-mv-stagger>
+      <div class="relative mt-16">
         <div data-mv-grow class="md:hidden absolute top-5 bottom-5 left-[1.2rem] w-[3px] rounded-full bg-purple-400/50" aria-hidden="true"></div>
         <div data-mv-grow="x" class="hidden md:block absolute top-5 left-5 right-5 h-[3px] rounded-full bg-purple-400/50" aria-hidden="true"></div>
+        <ol class="relative grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-6" data-mv-stagger>
         {workflow.map((w) => (
           <li class="relative pl-14 md:pl-0">
             <span class="absolute md:relative left-0 top-0 z-10 flex w-10 h-10 rounded-full bg-dark-surface border-2 border-purple-400 items-center justify-center">
@@ -364,7 +365,8 @@ import { thumbSrcset, FEATURED_SIZES } from '../utils/images';
             <p class="mt-1.5 text-sm text-white/60 leading-relaxed">{w.desc}</p>
           </li>
         ))}
-      </ol>
+        </ol>
+      </div>
     </div>
   </section>
 

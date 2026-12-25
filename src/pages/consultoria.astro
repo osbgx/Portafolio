@@ -127,8 +127,9 @@ import { thumbSrcset, FEATURED_SIZES } from '../utils/images';
     <div class="container-section">
       <SectionTitle title="Cómo trabajo" description="Tres etapas para pasar del problema a la solución." />
 
-      <ol class="relative grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 mt-16" data-mv-stagger>
+      <div class="relative mt-16">
         <div data-mv-grow="x" class="hidden md:block absolute top-5 left-0 right-0 h-px bg-gradient-to-r from-hero/50 via-hero/25 to-transparent" aria-hidden="true"></div>
+        <ol class="relative grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12" data-mv-stagger>
         {approachSteps.map((item) => (
           <li class="relative pl-14 md:pl-0">
             <div class="md:hidden absolute left-5 top-10 bottom-[-2.5rem] w-px bg-hero/20" aria-hidden="true"></div>
@@ -140,7 +141,8 @@ import { thumbSrcset, FEATURED_SIZES } from '../utils/images';
             <p class="text-white/55 text-sm leading-relaxed max-w-sm">{item.desc}</p>
           </li>
         ))}
-      </ol>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -356,7 +358,7 @@ import { thumbSrcset, FEATURED_SIZES } from '../utils/images';
         </p>
       </div>
       <div data-mv style="--i:2">
-        <a data-mv-loop href={withBase('/contacto?motivo=consultoria')} class="mv-shine group inline-flex items-center gap-2 bg-hero text-carbon font-semibold px-8 py-4 rounded-xl hover:bg-hero/90 transition hover:shadow-xl hover:shadow-hero/20 hover:scale-105 active:scale-100" aria-label="Contactar para consultoría" data-umami-event="consulting_final_contact_cta">
+        <a data-mv-loop href={withBase('/contacto?motivo=consultoria')} class="mv-shine group inline-flex items-center gap-2 bg-hero text-carbon font-semibold px-8 py-4 rounded-xl hover:bg-hero/90 transition hover:shadow-xl hover:shadow-hero/20 hover:scale-105 active:scale-100" data-umami-event="consulting_final_contact_cta">
           Contactarme
         </a>
       </div>

@@ -52,11 +52,11 @@ const priceLabel = (amount: number) => (amount > 0 ? `+ ${formatGs(amount)}` : '
                   <span class="quote-card flex flex-col h-full">
                     <span class="text-lg font-semibold text-white">{t.label}</span>
                     <span class="mt-1 text-sm text-white/60 leading-relaxed">{t.desc}</span>
-                    <ul class="mt-4 space-y-1.5 text-sm text-white/75">
+                    <span class="mt-4 flex flex-col gap-1.5 text-sm text-white/75">
                       {t.includes.map((inc) => (
-                        <li class="flex gap-2"><Icon name="heroicons:check-circle" size={16} class="text-hylian shrink-0 mt-0.5" />{inc}</li>
+                        <span class="flex gap-2"><Icon name="heroicons:check-circle" size={16} class="text-hylian shrink-0 mt-0.5" />{inc}</span>
                       ))}
-                    </ul>
+                    </span>
                     <span class="mt-auto pt-5 font-mono text-sm text-cyan-300">Desde {formatGs(t.price)}</span>
                   </span>
                 </label>
