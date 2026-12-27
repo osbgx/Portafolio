@@ -1,0 +1,33 @@
+Tipografías bajo SIL Open Font License 1.1 (https://openfontlicense.org). Se pueden usar en trabajos pagos. No se venden sueltas.
+
+alegreya-sans: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
+bagel-fat-one: Copyright 2022 The Bagel Fat Project Authors (https://github.com/JAMO-TYPEFACE/BagelFat)
+bodoni-moda: Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni) BodoniModa-Italic[opsz,wght].ttf: Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+chango: Copyright (c) 2011 Fontstage (info@fontstage.com), with Reserved Font Name "Chango"
+chonburi: Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)
+eb-garamond: Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12) EBGaramond-Italic[wght].ttf: Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+federo: Copyright (c) 2011 by Olexa M. Volochay | Cyreal.org. All rights reserved.
+figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree) Figtree-Italic[wght].ttf: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+forum: Copyright (c) 2011, Denis Masharov <denis.masharov@gmail.com>. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+gilda-display: Copyright 2012 The Gilda Display Project Authors (https://github.com/etunni/gilda-display) with Reserved Font Name 'Gilda'.
+gloock: Copyright 2022 The Gloock Project Authors (https://github.com/duartp/gloock)
+great-vibes: Copyright 2010 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+imperial-script: Copyright 2008 The Imperial Script Project Authors (https://github.com/googlefonts/imperial-script)
+italiana: Copyright (c) 2011 by Santiago Orozco (hi@typemade.mx) with reserved name Italiana
+josefin-sans: Copyright 2010 The Josefin Sans Project Authors (https://github.com/ThomasJockin/JosefinSansFont-master), with Reserved Font Name "Josefin Sans". JosefinSans-Italic[wght].ttf: Copyright 2010 The Josefin Sans Project Authors (https://github.com/ThomasJockin/JosefinSansFont-master), with Reserved Font Name "Josefin Sans".
+jost: Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost) Jost-Italic[wght].ttf: Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+karla: Copyright 2019 The Karla Project Authors (https://github.com/googlefonts/karla) Karla-Italic[wght].ttf: Copyright 2019 The Karla Project Authors (https://github.com/googlefonts/karla)
+limelight: Copyright (c) 2010 by Sorkin Type Co (eben@eyebytes.com) with Reserved Font Name Limelight. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+lora: Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora". Lora-Italic[wght].ttf: Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+marcellus: Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Name "Marcellus"
+monsieur-la-doulaise: Copyright (c) 2011 Alejandro Paul (sudtipos@sudtipos.com), 
+nunito: Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito) Nunito-Italic[wght].ttf: Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+parisienne: Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Name "Parisienne"
+petit-formal-script: Copyright (c) 2011, Pablo Impallari (www.impallari.com|impallari@gmail.com), Copyright (c) 2011, Brenda Gallo. (gbrenda1987@gmail.com), Copyright (c) 2011, Rodrigo Fuenzalida (www.rfuenzalida.com|hello@rfuenzalida.com), with Reserved Font Name Petit Formal Script.
+pinyon-script: Copyright 2022 The PinyonScript Project Authors (https://github.com/SorkinType/Pinyon)
+poiret-one: Copyright 2011 The Poiret One Project Authors (https://github.com/alexeiva/poiretone)
+rouge-script: Copyright (c) 2011 Typesenses (typesenses@live.com.ar), 
+rozha-one: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
+shrikhand: Copyright (c) 2015 Jonny Pinhorn (jonpinhorn.typedesign@gmail.com)
+tangerine: Copyright (c) 2010 by Toshi Omagari. All rights reserved. Tangerine-Bold.ttf: Copyright (c) 2010 by Toshi Omagari. All rights reserved.
+yeseva-one: Copyright 2012 The Yeseva One Project Authors (lemonad@jovanny.ru), with Reserved Font Name "Yeseva".

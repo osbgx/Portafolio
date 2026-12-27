@@ -1,0 +1,173 @@
+---
+import ProjectsLayout from '../layouts/ProjectsLayout.astro';
+import SectionTitle from '../components/global/SectionTitle.astro';
+import EmptyState from '../components/global/EmptyState.astro';
+import { Icon } from 'astro-icon/components';
+import { offers, cardPrice, optionPrice, offerMessage, type Offer, type OfferOption } from '../data/otros-servicios';
+import { contactInfo } from '../data/social';
+import { withBase } from '../utils/paths';
+import { thumbSrcset, CARD_SIZES } from '../utils/images';
+
+const visible = offers.filter((o) => !o.hidden);
+const categories = [...new Set(visible.map((o) => o.category))];
+const wa = (o: Offer, opt?: OfferOption) => `https://wa.me/${contactInfo.whatsapp}?text=${encodeURIComponent(offerMessage(o, opt))}`;
+const img = (o: Offer) => `/otros-servicios/${o.id}.webp`;
+---
+
+<ProjectsLayout title="Otros servicios" description="Invitaciones web, álbumes de fotos, planillas de Excel, avisos para clientes, códigos QR, ficha de Google y correos sin spam, con precios en guaraníes.">
+  <section class="pt-32 pb-24">
+    <div class="max-w-7xl mx-auto px-6 md:px-8">
+      <SectionTitle title="Otros servicios" description="Cosas más chicas, con precio cerrado, para tu negocio o tu evento." centered={false} level="h1" />
+
+      <div class="mt-10" data-offer-filters>
+        <label class="relative block">
+          <span class="sr-only">Buscar en otros servicios</span>
+          <Icon name="heroicons:magnifying-glass" size={18} class="absolute left-0 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" aria-hidden="true" />
+          <input data-offer-search type="search" autocomplete="off" placeholder="Buscar invitaciones, planillas, carteles…" class="w-full h-12 bg-transparent border-0 border-b border-white/15 pl-8 pr-2 text-base text-white placeholder:text-white/45 outline-none focus:border-amber-400/60 transition" data-umami-event="offers_search_focus" />
+        </label>
+        <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1" role="group" aria-label="Filtrar por categoría">
+          {['', ...categories].map((c) => (
+            <button type="button" class="offer-filter" data-offer-category={c} aria-pressed={c === '' ? 'true' : 'false'} data-umami-event="offers_filter" data-umami-event-filter={c || 'todos'}>{c || 'Todos'}</button>
+          ))}
+        </div>
+        <p class="mt-3 text-xs text-white/55" aria-live="polite"><span data-offer-count>{visible.length}</span> resultado(s)</p>
+      </div>
+
+      <h2 class="sr-only">Listado de servicios</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+        {visible.map((o, i) => (
+          <article
+            class="group relative h-full flex flex-col p-6 bg-white/[0.02] border border-white/5 rounded-2xl transition card-glow-amber focus-within:border-white/20"
+            data-offer-card data-category={o.category}
+            data-search={[o.title, o.category, o.desc, o.keywords, ...o.includes].filter(Boolean).join(' ')}
+          >
+            <div class="aspect-video bg-white/[0.03] border border-white/5 mb-5 overflow-hidden shrink-0 rounded-xl">
+              <img src={withBase(img(o))} srcset={thumbSrcset(img(o))} sizes={CARD_SIZES} alt={o.imageAlt} width="1672" height="940" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" class="w-full h-full object-cover" />
+            </div>
+            <span class="text-xs font-semibold tracking-widest text-amber-400 uppercase shrink-0">{o.category}</span>
+            <h3 class="text-lg font-semibold text-white group-hover:text-amber-400 transition-colors mt-3 mb-2 shrink-0">
+              <button type="button" class="stretched-link text-left cursor-pointer" data-offer-open={o.id} aria-haspopup="dialog" data-umami-event="offer_open" data-umami-event-offer={o.id}>{o.title}</button>
+            </h3>
+            <p class="text-white/50 text-sm leading-relaxed">{o.desc}</p>
+            <p class="mt-auto pt-4 text-sm font-semibold text-white">{cardPrice(o)}</p>
+          </article>
+        ))}
+      </div>
+
+      <div data-offer-empty class="hidden mt-10">
+        <EmptyState title="No hay nada con esa búsqueda." description="Probá con otra palabra o escribime y lo vemos." icon="heroicons:magnifying-glass" />
+      </div>
+
+      <p class="mt-14 max-w-2xl text-white/55 leading-relaxed">
+        ¿Buscás un sitio web? Podés <a href={withBase('/web#cotizar')} class="text-amber-400 underline underline-offset-4 hover:text-amber-300">calcular el precio en la página de Web</a>. Los precios de esta página incluyen IVA.
+      </p>
+    </div>
+  </section>
+
+  {visible.map((o) => (
+    <dialog id={`servicio-${o.id}`} class="offer-dialog" closedby="any" aria-labelledby={`titulo-${o.id}`} data-offer-dialog={o.id}>
+      <div class="relative">
+        <img src={withBase(img(o))} srcset={thumbSrcset(img(o))} sizes="(min-width: 768px) 720px, 100vw" alt="" width="1672" height="940" loading="lazy" decoding="async" class="w-full h-auto aspect-video object-cover" />
+        <form method="dialog">
+          <button class="absolute top-3 right-3 w-11 h-11 rounded-lg bg-carbon/85 text-white text-xl leading-none hover:bg-carbon transition cursor-pointer" aria-label="Cerrar">×</button>
+        </form>
+      </div>
+      <div class="p-6 md:p-8">
+        <h2 id={`titulo-${o.id}`} class="text-2xl font-bold text-white">{o.title}</h2>
+        <p class="mt-2 text-white/65 leading-relaxed">{o.desc}</p>
+        <ul class="mt-5 space-y-2 text-white/80">
+          {o.includes.map((x) => (
+            <li class="flex gap-3"><Icon name="heroicons:check" size={18} class="mt-1 shrink-0 text-amber-400" aria-hidden="true" /><span>{x}</span></li>
+          ))}
+        </ul>
+        {o.demo && (
+          <a href={withBase(o.demo.href)} target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-1.5 min-h-11 font-semibold text-amber-400 hover:text-amber-300 transition-colors" data-umami-event="offer_demo" data-umami-event-offer={o.id}>
+            {o.demo.label}<span class="sr-only"> (se abre en otra pestaña)</span>
+            <Icon name="heroicons:arrow-top-right-on-square" size={16} aria-hidden="true" />
+          </a>
+        )}
+        <ul class="mt-6 border-t border-white/10">
+          {o.options.map((opt) => (
+            <li class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4 border-b border-white/10">
+              <div class="min-w-0 flex-1 basis-64">
+                {o.options.length > 1 && <p class="font-semibold text-white">{opt.label}</p>}
+                <p class={o.options.length > 1 ? 'text-white/80' : 'text-lg font-semibold text-white'}>{optionPrice(opt)}</p>
+                {opt.desc && <p class="mt-1 text-sm text-white/55">{opt.desc}</p>}
+              </div>
+              <a href={wa(o, opt)} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-xl bg-amber-400 text-carbon text-sm font-semibold hover:bg-amber-300 transition" data-umami-event="offer_whatsapp" data-umami-event-offer={o.id} data-umami-event-option={opt.label}>
+                <Icon name="simple-icons:whatsapp" size={16} aria-hidden="true" />Pedir<span class="sr-only"> {o.title}{o.options.length > 1 ? `, ${opt.label}` : ''} por WhatsApp (se abre en otra pestaña)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {o.note && <p class="mt-4 text-sm text-white/55">{o.note}</p>}
+      </div>
+    </dialog>
+  ))}
+</ProjectsLayout>
+
+<style>
+  .offer-filter { min-height: 44px; font-size: .9rem; color: rgba(255,255,255,.75); border-bottom: 1px solid transparent; cursor: pointer; transition: color .15s, border-color .15s; }
+  .offer-filter:hover { color: #fff; border-bottom-color: rgba(255,255,255,.3); }
+  .offer-filter[aria-pressed="true"] { color: #FBBF24; border-bottom-color: #FBBF24; }
+  [data-offer-search]:focus-visible { outline: none; }
+  [data-offer-search]:focus { border-bottom-color: #FBBF24; box-shadow: inset 0 -1px 0 #FBBF24; }
+
+  .offer-dialog { width: min(720px, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; overflow-y: auto; background: var(--color-carbon); color: #fff; border: 1px solid rgba(255,255,255,.1); border-radius: 1rem; }
+  /* La página de atrás no se mueve al llegar al final del detalle. */
+  .offer-dialog:modal { overscroll-behavior: contain; }
+  .offer-dialog::backdrop { background: rgba(0,0,0,.75); overflow: hidden; overscroll-behavior: contain; }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-offer-card]'));
+    if (!cards.length) return;
+    const search = document.querySelector<HTMLInputElement>('[data-offer-search]')!;
+    const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-offer-category]'));
+    const count = document.querySelector('[data-offer-count]')!;
+    const empty = document.querySelector('[data-offer-empty]')!;
+    const dialogs = Array.from(document.querySelectorAll<HTMLDialogElement>('[data-offer-dialog]'));
+    let category = '';
+
+    const normalize = (v = '') => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    function apply() {
+      const words = normalize(search.value).split(/\s+/).filter(Boolean);
+      let shown = 0;
+      cards.forEach((card) => {
+        const text = normalize(card.dataset.search);
+        const show = (!category || card.dataset.category === category) && words.every((w) => text.includes(w));
+        card.classList.toggle('hidden', !show);
+        if (show) shown += 1;
+      });
+      filters.forEach((f) => f.setAttribute('aria-pressed', String(f.dataset.offerCategory === category)));
+      count.textContent = String(shown);
+      empty.classList.toggle('hidden', shown > 0);
+    }
+
+    // Cada servicio tiene su enlace (/otros-servicios#qr) para compartirlo ya abierto.
+    const setHash = (id: string) => history.replaceState(history.state, '', `${location.pathname}${location.search}${id ? `#${id}` : ''}`);
+    function open(id: string) {
+      const dialog = dialogs.find((d) => d.dataset.offerDialog === id);
+      if (!dialog || dialog.open) return;
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      setHash(id);
+    }
+
+    search.addEventListener('input', apply);
+    filters.forEach((f) => f.addEventListener('click', () => { category = f.dataset.offerCategory ?? ''; apply(); }));
+    document.querySelectorAll<HTMLElement>('[data-offer-open]').forEach((b) => b.addEventListener('click', () => open(b.dataset.offerOpen!)));
+    dialogs.forEach((dialog) => {
+      dialog.addEventListener('close', () => setHash(''));
+      // Safari todavía no tiene closedby: se cierra a mano al tocar afuera.
+      if (!('closedBy' in HTMLDialogElement.prototype)) dialog.addEventListener('click', (e) => {
+        if (e.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+      });
+    });
+    if (location.hash) open(decodeURIComponent(location.hash.slice(1)));
+  });
+</script>
