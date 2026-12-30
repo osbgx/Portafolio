@@ -4,12 +4,23 @@
 
 export interface OfferOption {
   label: string;
-  price: number;
+  /** Sin precio: se cotiza por WhatsApp. */
+  price?: number;
   /** Abono mensual, además del precio inicial. */
   monthly?: number;
   /** El precio mismo es mensual. */
   perMonth?: boolean;
+  /** Se suma a otra opción: va al final y no cuenta para el «Desde» de la tarjeta. */
+  extra?: boolean;
   desc?: string;
+}
+
+export interface FreeSheet {
+  title: string;
+  desc: string;
+  /** Enlaces de Google Drive a la planilla vacía y a la versión con datos de ejemplo. */
+  blank?: string;
+  example?: string;
 }
 
 export interface Offer {
@@ -21,30 +32,35 @@ export interface Offer {
   /** Lo que se recibe. */
   includes: string[];
   options: OfferOption[];
+  /** Planillas gratis que se listan en el detalle. Solo aparecen las que tienen enlace. */
+  freeSheets?: FreeSheet[];
   /** Aclaración que conviene leer antes de pedirlo. */
   note?: string;
   imageAlt: string;
-  /** Ejemplo que se puede abrir. */
-  demo?: { href: string; label: string };
+  /** Ejemplos que se pueden abrir. */
+  demos?: { href: string; label: string }[];
   /** Palabras que la gente puede buscar y no están en los textos. */
   keywords?: string;
   hidden?: boolean;
 }
 
-const excel = 'Se abre con Excel en computadora. Es un pago único, no una suscripción.';
-
 export const offers: readonly Offer[] = [
   {
     id: 'invitaciones', title: 'Invitaciones web', category: 'Eventos',
-    desc: 'Para bodas, quince años, cumpleaños y bautismos. Se abre desde un enlace y los invitados confirman por WhatsApp.',
-    includes: ['Diseño a elección, con tus colores', 'Mapa, calendario, programa y cuenta regresiva', 'Confirmación por WhatsApp', 'Publicada hasta 60 días después del evento'],
+    desc: 'Para bodas, quince años, cumpleaños y bautismos. Cada familia recibe su enlace con su nombre y confirma por WhatsApp.',
+    includes: ['Doce diseños para elegir y dos rondas de cambios', 'Dibujos únicos, también con ñandutí', 'En los diseños de noche, la luna que va a haber esa fecha', 'Mapa, calendario, programa y cuenta regresiva', 'Botón para copiar el alias de los regalos', 'Publicada hasta 60 días después del evento'],
     options: [
-      { label: 'Imagen para estados', price: 60_000, desc: 'Con los nombres, la fecha y el lugar, para WhatsApp e Instagram.' },
-      { label: 'Invitación web', price: 180_000, desc: 'La página completa y también la imagen para estados.' },
+      { label: 'Invitación web', price: 180_000, desc: 'La página completa y la imagen para estados de WhatsApp e Instagram.' },
       { label: 'Invitación completa', price: 280_000, desc: 'Suma galería de fotos, música y un enlace con el nombre de cada familia.' },
+      { label: 'Solo la imagen para estados', price: 60_000, extra: true, desc: 'Con los nombres, la fecha y el lugar, sin la página.' },
+      { label: 'Entrega en 24 horas', price: 80_000, extra: true, desc: 'Se suma a cualquiera de las anteriores.' },
     ],
-    imageAlt: 'Tres diseños de invitación: flores para una boda, noche con luna para unos quince y globos para un cumpleaños',
-    demo: { href: '/demos/invitacion/index.html', label: 'Ver una invitación de ejemplo' },
+    imageAlt: 'Tres invitaciones en celulares, una boda con ñandutí, unos quince con la luna y un cumple con globos',
+    demos: [
+      { href: 'https://osbgx.github.io/invitaciones-demo/boda/?f=Familia%20Ortiz&l=4', label: 'Ver una boda' },
+      { href: 'https://osbgx.github.io/invitaciones-demo/quince/?f=Familia%20Ortiz&l=4', label: 'Ver unos quince' },
+      { href: 'https://osbgx.github.io/invitaciones-demo/infantil/?f=Familia%20Ortiz&l=4', label: 'Ver un cumple infantil' },
+    ],
     keywords: 'casamiento matrimonio 15 años fiesta infantil tarjeta digital',
   },
   {
@@ -72,72 +88,43 @@ export const offers: readonly Offer[] = [
     keywords: 'reventa revender salón de eventos fotógrafo wedding planner',
   },
   {
-    id: 'planilla-cuotas', title: 'Cuotas y cobranzas', category: 'Planillas de Excel',
-    desc: 'Para negocios que venden a crédito propio. Muestra quién debe, cuánto y hace cuántos días.',
-    includes: ['Saldo y atraso de cada cliente', 'Recordatorio de WhatsApp ya escrito', 'Atrasos ordenados por antigüedad'],
-    options: [{ label: 'Planilla', price: 60_000 }], note: excel,
-    imageAlt: 'Resumen de cobranzas con el total por cobrar y lo atrasado', keywords: 'crédito deudores morosos fiado',
+    id: 'planilla-a-medida', title: 'Planilla para tu negocio', category: 'Planillas de Excel',
+    desc: 'Armo una planilla con tus productos, tus clientes y tu forma de trabajar.',
+    includes: ['Una charla para entender cómo trabajás', 'La planilla con los cálculos y resúmenes que necesitás', 'La carga inicial de tus datos', 'Una explicación de cómo usarla'],
+    options: [{ label: 'Planilla a medida' }],
+    freeSheets: [
+      { title: 'Cuotas y cobranzas', desc: 'Quién debe, cuánto y hace cuántos días, para negocios que venden a crédito.' },
+      { title: 'Alquileres', desc: 'Cobros, gastos y contratos por renovar de cada inmueble.' },
+      { title: 'Presupuesto de obra', desc: 'Materiales, mano de obra y una hoja para el cliente sin tus costos.' },
+      { title: 'Stock y ventas', desc: 'Qué reponer, cuánto se vendió y cuánto se ganó.' },
+      { title: 'Caja diaria', desc: 'Entradas, salidas y el arqueo del cierre.' },
+      { title: 'Aguinaldo y liquidación', desc: 'Una estimación para cada empleado, a confirmar con un contador.' },
+    ],
+    note: 'El precio depende de lo que tenga que hacer la planilla. Contame qué necesitás y te paso un presupuesto.',
+    imageAlt: 'Varias planillas de Excel abiertas, una al lado de la otra', keywords: 'personalizada excel google sheets hoja de cálculo control gratis plantilla crédito fiado inquilinos construcción inventario arqueo empleados',
   },
   {
-    id: 'planilla-alquileres', title: 'Alquileres', category: 'Planillas de Excel',
-    desc: 'Para propietarios y administradores. Muestra quién debe, qué contrato vence y cuánto queda por mes.',
-    includes: ['Contratos, cobros y gastos de cada inmueble', 'Aviso de contratos por renovar', 'Recordatorio de WhatsApp ya escrito'],
-    options: [{ label: 'Planilla', price: 60_000 }], note: excel,
-    imageAlt: 'Resumen de alquileres con lo cobrado, lo pendiente y los contratos', keywords: 'inquilinos inmobiliaria departamentos',
-  },
-  {
-    id: 'planilla-obra', title: 'Presupuesto de obra', category: 'Planillas de Excel',
-    desc: 'Para constructores y oficios. Calcula el precio y arma una hoja lista para entregar al cliente.',
-    includes: ['Materiales y mano de obra por rubro', 'Imprevistos, ganancia e IVA', 'Hoja para el cliente, sin mostrar tus costos'],
-    options: [{ label: 'Planilla', price: 60_000 }], note: excel,
-    imageAlt: 'Presupuesto para el cliente, con los rubros y el total con IVA', keywords: 'construcción albañil electricista cotización',
-  },
-  {
-    id: 'planilla-stock', title: 'Stock y ventas', category: 'Planillas de Excel',
-    desc: 'Para almacenes y tiendas. Avisa qué reponer y calcula cuánto se vendió y cuánto se ganó.',
-    includes: ['Entradas, salidas y ajustes', 'Aviso de productos por reponer', 'Margen y los cinco más vendidos del mes'],
-    options: [{ label: 'Planilla', price: 50_000 }], note: excel,
-    imageAlt: 'Resumen de ventas del mes, con la ganancia y los productos más vendidos', keywords: 'inventario despensa productos',
-  },
-  {
-    id: 'planilla-caja', title: 'Caja diaria', category: 'Planillas de Excel',
-    desc: 'Para cualquier negocio con caja. Registra entradas y salidas, y avisa si falta plata al cierre.',
-    includes: ['Ingresos y egresos por categoría', 'Efectivo, transferencia, tarjeta y billetera', 'Arqueo con la diferencia del día'],
-    options: [{ label: 'Planilla', price: 40_000 }], note: excel,
-    imageAlt: 'Resumen de caja del mes, con ingresos, egresos y resultado', keywords: 'arqueo gastos ingresos',
-  },
-  {
-    id: 'planilla-aguinaldo', title: 'Aguinaldo y liquidación', category: 'Planillas de Excel',
-    desc: 'Para quien tiene empleados. Calcula el aguinaldo de cada persona y estima una liquidación.',
-    includes: ['Sueldos del año, mes por mes', 'Aguinaldo de cada persona', 'Estimación de la liquidación'],
-    options: [{ label: 'Planilla', price: 40_000 }], note: `Es una estimación: conviene confirmarla con un contador. ${excel}`,
-    imageAlt: 'Liquidación estimada, con el aguinaldo, las vacaciones y el total', keywords: 'salarios empleados despido',
-  },
-  {
-    id: 'planillas-pack', title: 'Las seis planillas', category: 'Planillas de Excel',
-    desc: 'Cuotas, alquileres, obra, stock, caja y aguinaldo, en un solo pago.',
-    includes: ['Las seis planillas vacías, listas para usar', 'Una versión de cada una con datos de ejemplo', 'Instrucciones en la primera hoja'],
-    options: [{ label: 'Las seis', price: 180_000 }], note: excel,
-    imageAlt: 'Las seis planillas de Excel, una al lado de la otra', keywords: 'pack combo',
-  },
-  {
-    id: 'qr', hidden: true, title: 'Códigos QR que se actualizan', category: 'Para tu local',
-    desc: 'Lo imprimís una vez y cambiás a dónde lleva cuando quieras: el menú, WhatsApp, las reseñas o el wifi.',
-    includes: ['Panel para cambiar destinos y precios', 'Destinos distintos según el día y la hora', 'Cuánta gente lo escanea y a qué hora', 'Códigos listos para imprimir'],
+    id: 'qr', title: 'Menú con QR para tu local', category: 'Para tu local',
+    desc: 'La carta con precios, el wifi y los datos para transferir, cada uno en su QR. Los cambios los hacés vos, sin reimprimir.',
+    includes: ['Carta con fotos, precios y platos agotados', 'Pedidos por WhatsApp con el número de mesa', 'QR del wifi y de los datos para transferir', 'Un QR por mesa, listo para imprimir', 'Cuánta gente escanea y a qué hora'],
     options: [
       { label: 'Un código', price: 150_000, monthly: 40_000 },
       { label: 'Menú', price: 350_000, monthly: 90_000, desc: 'Hasta 10 códigos y un menú con pedidos por WhatsApp.' },
       { label: 'Local completo', price: 600_000, monthly: 150_000, desc: 'Hasta 40 códigos, uno por mesa, y los cambios que pidas.' },
     ],
     note: 'Los códigos funcionan mientras el abono esté activo.',
-    imageAlt: 'Menú de una lomitería abierto en el celular, junto al panel del código QR', keywords: 'carta digital restaurante bar mesas dinámico',
+    imageAlt: 'Tres carteles con QR, para conectarse al wifi, ver el menú y pagar por transferencia', keywords: 'carta digital restaurante bar mesas dinámico',
   },
   {
     id: 'carteles', title: 'Carteles para tu local', category: 'Para tu local',
-    desc: 'Horarios, wifi con QR, datos para transferencias, reseñas y precios, todos con el mismo diseño.',
-    includes: ['Hasta cinco carteles en PDF', 'Seis estilos, con los colores del negocio', 'Tamaño A4, para imprimir donde quieras'],
-    options: [{ label: 'El paquete', price: 80_000 }], note: 'La impresión no está incluida.',
-    imageAlt: 'Tres carteles del mismo negocio: horario, wifi con código QR y pagos por transferencia', keywords: 'afiche letrero imprimir',
+    desc: 'Carteles con QR para que tus clientes te califiquen en Google, te sigan en Instagram o te escriban por WhatsApp.',
+    includes: ['Cartel de reseñas con el QR de tu ficha de Google', 'Carteles para Instagram y WhatsApp', 'Seis estilos para elegir', 'En A4 y en 10 × 10 cm, para pegar en el mostrador'],
+    options: [
+      { label: 'En PDF', price: 80_000, desc: 'Los imprimís donde quieras.' },
+      { label: 'Impresos y laminados', desc: 'Listos para pegar, con un laminado que aguanta el trapo húmedo. El precio depende de la cantidad.' },
+    ],
+    note: 'El QR de reseñas lleva directo a tu ficha de Google, así que funciona siempre, sin abonos.',
+    imageAlt: 'Tres carteles con QR, para seguir en Instagram, calificar en Google y escribir por WhatsApp', keywords: 'afiche letrero imprimir adhesivo sticker reseñas google opiniones calificaciones',
   },
   {
     id: 'avisos', hidden: true, title: 'Avisos para que tus clientes vuelvan', category: 'Para tu negocio',
@@ -160,12 +147,12 @@ export const offers: readonly Offer[] = [
     imageAlt: 'Formulario de compra con razón social, RUC, departamento y ciudad', keywords: 'wordpress tienda online plugin ruc guaraníes sifen',
   },
   {
-    id: 'google', title: 'Tu negocio en Google Maps', category: 'Google y correo',
-    desc: 'La ficha completa, con horario, fotos y descripción, más un cartel para que tus clientes dejen reseñas.',
-    includes: ['Alta o recuperación de la ficha', 'Datos, categorías, descripción y fotos', 'Cartel con QR para pedir reseñas', 'La ficha queda a nombre de tu negocio'],
-    options: [{ label: 'Puesta en marcha', price: 350_000 }, { label: 'Cuidado mensual', price: 120_000, perMonth: true, desc: 'Opcional, con novedades, reseñas y un informe.' }],
-    note: 'La verificación la decide Google, y nadie puede asegurar un lugar en los resultados.',
-    imageAlt: 'Cartel con código QR para que los clientes dejen una reseña en Google', keywords: 'google my business perfil de empresa reseñas ubicación',
+    id: 'google', title: 'Tu negocio en los mapas', category: 'Google y correo',
+    desc: 'Pongo tu negocio en Google Maps y en OpenStreetMap, con horario, fotos y cómo llegar, para que te encuentren desde cualquier app.',
+    includes: ['Alta o recuperación de la ficha en Google Maps', 'Tu local en OpenStreetMap, el mapa que usan Bolt y otras apps', 'Categorías, horario, teléfono, sitio web y descripción', 'Fotos del local y de lo que vendés', 'Enlace para pedir reseñas, listo para compartir', 'La ficha queda a nombre de tu negocio'],
+    options: [{ label: 'Puesta en marcha', price: 200_000 }, { label: 'Mantenimiento', price: 30_000, perMonth: true, desc: 'Opcional. Cambios de horario, fotos y datos cuando los necesites.' }],
+    note: 'La verificación la decide Google, y nadie puede asegurar un lugar en los resultados. Google tampoco permite dar descuentos ni premios a cambio de reseñas.',
+    imageAlt: 'Ficha de un negocio en Google Maps, con calificación, horario, botones para llegar y llamar, y fotos del local', keywords: 'google maps my business perfil de empresa reseñas ubicación mapa ficha openstreetmap osm bolt',
   },
   {
     id: 'correo', title: 'Correos que no lleguen a spam', category: 'Google y correo',
@@ -180,13 +167,17 @@ export const offers: readonly Offer[] = [
 export const gs = (n: number) => `Gs. ${n.toLocaleString('es-PY').replace(/[\s,]/g, '.')}`;
 
 export const optionPrice = (o: OfferOption) =>
-  `${gs(o.price)}${o.perMonth ? ' por mes' : ''}${o.monthly ? `, más ${gs(o.monthly)} por mes` : ''}`;
+  o.price === undefined ? 'A cotizar'
+    : `${gs(o.price)}${o.perMonth ? ' por mes' : ''}${o.monthly ? `, más ${gs(o.monthly)} por mes` : ''}`;
 
 /** Precio de la tarjeta: «Desde» si hay más de una opción. */
 export const cardPrice = (o: Offer) => {
-  const min = o.options.reduce((a, b) => (b.price < a.price && !(b.perMonth && !a.perMonth) ? b : a));
-  return `${o.options.length > 1 ? 'Desde ' : ''}${optionPrice(min)}`;
+  const base = o.options.filter((x) => !x.extra);
+  const min = base.reduce((a, b) => (b.price !== undefined && (a.price === undefined || b.price < a.price) && !(b.perMonth && !a.perMonth) ? b : a));
+  return `${base.length > 1 ? 'Desde ' : ''}${optionPrice(min)}`;
 };
 
-export const offerMessage = (o: Offer, opt?: OfferOption) =>
-  `Hola, me interesa «${o.title}»${opt && o.options.length > 1 ? `, opción «${opt.label}»` : ''} (${opt ? optionPrice(opt) : cardPrice(o)}).`;
+export const offerMessage = (o: Offer, opt?: OfferOption) => {
+  const price = opt ? optionPrice(opt) : cardPrice(o);
+  return `Hola, me interesa «${o.title}»${opt && o.options.length > 1 ? `, opción «${opt.label}»` : ''}${price === 'A cotizar' ? '' : ` (${price})`}.`;
+};

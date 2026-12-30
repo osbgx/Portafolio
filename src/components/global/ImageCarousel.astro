@@ -24,7 +24,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
   <div class="relative">
     <div class="flex justify-center" data-carousel-track={uid}>
       {images.map((img, i) => (
-        <div data-carousel-slide={uid} role="group" aria-roledescription="slide" aria-label={`Imagen ${i + 1} de ${images.length}`} class={'flex items-center justify-center rounded-xl border border-white/5 overflow-hidden w-full h-[420px]'} style={`background: ${img.color}15; display: ${i === 0 ? 'flex' : 'none'}`}>
+        <div data-carousel-slide={uid} role="group" aria-roledescription="slide" aria-label={`Imagen ${i + 1} de ${images.length}`} class={`flex items-center justify-center rounded-xl border border-white/5 overflow-hidden w-full ${img.width ? 'aspect-(--ar) md:aspect-auto md:h-[420px]' : 'h-[420px]'}`} style={`background: ${img.color}15; display: ${i === 0 ? 'flex' : 'none'};${img.width ? ` --ar: ${img.width} / ${img.height};` : ''}`}>
           {img.src ? (
             <img src={withBase(img.src)} alt={img.label} width={img.width} height={img.height} class="w-full h-full object-cover cursor-pointer rounded-xl" style={`background: ${img.color}10`} data-lightbox-trigger={uid} data-index={i} data-umami-event="project_image_lightbox_open" data-umami-event-carousel={uid} />
           ) : (
@@ -94,7 +94,8 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
     img.draggable = false;
 
     const controls = document.createElement('div');
-    controls.className = 'absolute left-4 top-1/2 z-10 flex -translate-y-1/2 flex-col items-center gap-2 rounded-2xl border border-white/10 bg-black/45 p-2 backdrop-blur-md shadow-xl shadow-black/30';
+    // En el celular los controles van en una fila abajo, para no tapar la imagen.
+    controls.className = 'absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 flex-row items-center gap-1.5 rounded-2xl border border-white/10 bg-black/45 p-1.5 backdrop-blur-md shadow-xl shadow-black/30 md:bottom-auto md:left-4 md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:flex-col md:gap-2 md:p-2';
     controls.innerHTML = `
       <button type="button" data-zoom="in" class="w-9 h-9 rounded-xl bg-white/10 text-lg leading-none text-white/65 hover:text-white hover:bg-white/20 transition" aria-label="Acercar">+</button>
       <span data-zoom-level class="w-12 rounded-lg border border-white/5 bg-white/5 px-1.5 py-1.5 text-center text-[10px] text-white/55 font-mono">100%</span>
@@ -103,7 +104,7 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
     `;
 
     const hint = document.createElement('div');
-    hint.className = 'absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-black/40 px-3 py-1.5 text-[11px] text-white/55 backdrop-blur-md pointer-events-none';
+    hint.className = 'absolute bottom-4 left-1/2 -translate-x-1/2 hidden md:block rounded-full border border-white/10 bg-black/40 px-3 py-1.5 text-[11px] text-white/55 backdrop-blur-md pointer-events-none';
     hint.textContent = 'CTRL+WHEEL · DBL CLICK · DRAG';
 
     const closeBtn = document.createElement('button');
@@ -316,7 +317,8 @@ const uid = `carousel-${id || Math.random().toString(36).slice(2, 8)}`;
 
     document.body.appendChild(overlay);
     applyZoom();
-    viewport.focus();
+    // Sin el borde de foco al abrir con el dedo o el mouse; con teclado se sigue viendo.
+    viewport.focus({ focusVisible: false } as FocusOptions);
   }
 
   document.addEventListener('astro:page-load', () => {

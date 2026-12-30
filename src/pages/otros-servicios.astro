@@ -11,10 +11,11 @@ import { thumbSrcset, CARD_SIZES } from '../utils/images';
 const visible = offers.filter((o) => !o.hidden);
 const categories = [...new Set(visible.map((o) => o.category))];
 const wa = (o: Offer, opt?: OfferOption) => `https://wa.me/${contactInfo.whatsapp}?text=${encodeURIComponent(offerMessage(o, opt))}`;
+const sheetsWithLink = (o: Offer) => (o.freeSheets ?? []).filter((sh) => sh.blank || sh.example);
 const img = (o: Offer) => `/otros-servicios/${o.id}.webp`;
 ---
 
-<ProjectsLayout title="Otros servicios" description="Invitaciones web, planillas de Excel, carteles, WooCommerce para Paraguay, ficha de Google y correos sin spam, con precios en guaraníes.">
+<ProjectsLayout title="Otros servicios" description="Invitaciones web, planillas de Excel a medida, carteles, WooCommerce para Paraguay, tu negocio en los mapas y correos sin spam, con precios en guaraníes.">
   <section class="pt-32 pb-24">
     <div class="max-w-7xl mx-auto px-6 md:px-8">
       <SectionTitle title="Otros servicios" description="Cosas más chicas, con precio cerrado, para tu negocio o tu evento." centered={false} level="h1" />
@@ -39,7 +40,7 @@ const img = (o: Offer) => `/otros-servicios/${o.id}.webp`;
           <article
             class="group relative h-full flex flex-col p-6 bg-white/[0.02] border border-white/5 rounded-2xl transition card-glow-amber focus-within:border-white/20"
             data-offer-card data-category={o.category}
-            data-search={[o.title, o.category, o.desc, o.keywords, ...o.includes].filter(Boolean).join(' ')}
+            data-search={[o.title, o.category, o.desc, o.keywords, ...o.includes, ...(o.freeSheets ?? []).map((sh) => sh.title)].filter(Boolean).join(' ')}
           >
             <div class="aspect-video bg-white/[0.03] border border-white/5 mb-5 overflow-hidden shrink-0 rounded-xl">
               <img src={withBase(img(o))} srcset={thumbSrcset(img(o))} sizes={CARD_SIZES} alt={o.imageAlt} width="1672" height="940" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" class="w-full h-full object-cover" />
@@ -80,11 +81,17 @@ const img = (o: Offer) => `/otros-servicios/${o.id}.webp`;
             <li class="flex gap-3"><Icon name="heroicons:check" size={18} class="mt-1 shrink-0 text-amber-400" aria-hidden="true" /><span>{x}</span></li>
           ))}
         </ul>
-        {o.demo && (
-          <a href={withBase(o.demo.href)} target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-1.5 min-h-11 font-semibold text-amber-400 hover:text-amber-300 transition-colors" data-umami-event="offer_demo" data-umami-event-offer={o.id}>
-            {o.demo.label}<span class="sr-only"> (se abre en otra pestaña)</span>
-            <Icon name="heroicons:arrow-top-right-on-square" size={16} aria-hidden="true" />
-          </a>
+        {o.demos && (
+          <ul class="mt-5 flex flex-wrap gap-x-6">
+            {o.demos.map((d) => (
+              <li>
+                <a href={d.href.startsWith('http') ? d.href : withBase(d.href)} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 min-h-11 font-semibold text-amber-400 hover:text-amber-300 transition-colors" data-umami-event="offer_demo" data-umami-event-offer={o.id} data-umami-event-demo={d.label}>
+                  {d.label}<span class="sr-only"> (se abre en otra pestaña)</span>
+                  <Icon name="heroicons:arrow-top-right-on-square" size={16} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         )}
         <ul class="mt-6 border-t border-white/10">
           {o.options.map((opt) => (
@@ -101,6 +108,27 @@ const img = (o: Offer) => `/otros-servicios/${o.id}.webp`;
           ))}
         </ul>
         {o.note && <p class="mt-4 text-sm text-white/55">{o.note}</p>}
+        {sheetsWithLink(o).length > 0 && (
+          <div class="mt-8">
+            <h3 class="font-semibold text-white">Planillas de ejemplo, gratis</h3>
+            <p class="mt-1 text-sm text-white/55">Se abren con Excel en computadora. La primera hoja explica cómo se usa.</p>
+            <ul class="mt-3 border-t border-white/10">
+              {sheetsWithLink(o).map((sh) => (
+                <li class="py-4 border-b border-white/10">
+                  <p class="font-semibold text-white">{sh.title}</p>
+                  <p class="mt-1 text-sm text-white/55">{sh.desc}</p>
+                  <p class="mt-2 flex flex-wrap gap-x-6">
+                    {[{ label: 'Vacía', href: sh.blank, kind: 'vacia' }, { label: 'Con datos de ejemplo', href: sh.example, kind: 'ejemplo' }].filter((l) => l.href).map((l) => (
+                      <a href={l.href} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors" data-umami-event="offer_download" data-umami-event-offer={sh.title} data-umami-event-option={l.kind}>
+                        <Icon name="heroicons:arrow-down-tray" size={16} aria-hidden="true" />{l.label}<span class="sr-only"> ({sh.title}, se abre en otra pestaña)</span>
+                      </a>
+                    ))}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </dialog>
   ))}
