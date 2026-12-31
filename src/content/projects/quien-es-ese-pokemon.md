@@ -9,11 +9,14 @@ featured: false
 url: "https://osbgx-dev.github.io/quien-es-ese-pokemon/"
 images:
   - label: "Menú del juego"
-    color: "#1E2457"
+    color: "#2C519F"
     src: "/projects/quien-es-ese-pokemon-home.webp"
   - label: "Ronda de siluetas"
-    color: "#3B7FE0"
+    color: "#3F83EA"
     src: "/projects/quien-es-ese-pokemon-juego.webp"
+  - label: "Revelación"
+    color: "#5FA0FF"
+    src: "/projects/quien-es-ese-pokemon-revelado.webp"
 ---
 
 ## Resumen
@@ -27,6 +30,7 @@ Es un proyecto fan sin fines de lucro. Pokémon es marca de Nintendo, Game Freak
 - Control inclinando el teléfono, con el sensor de movimiento y calibración automática, o con toques y flechas del teclado.
 - La pantalla no se apaga durante la partida y se bloquea en horizontal donde el navegador lo permite.
 - Funciona sin conexión después de la primera visita.
+- Interfaz en pixel art con letra Pixelify Sans, el menú en un solo panel y las opciones avanzadas plegadas.
 - Sonidos generados en el navegador e íconos pixel art propios, sin recursos de terceros.
 
 ## Tecnologías utilizadas
