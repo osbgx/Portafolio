@@ -5,7 +5,7 @@ export interface SocialLink {
 }
 
 export const contactInfo = {
-  email: 'osbgx.dev@gmail.com',
+  email: 'osmar.bogarin@osbgx.dev',
   linkedin: 'https://www.linkedin.com/in/osbgx/',
   github: 'https://github.com/osbgx',
   instagram: 'https://www.instagram.com/osbgx.dev/',
