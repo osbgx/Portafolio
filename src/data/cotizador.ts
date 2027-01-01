@@ -109,7 +109,7 @@ export const timingOptions: Choice[] = [
 /** Recargo por urgencia, sobre el subtotal. */
 export const urgentSurcharge = 0.2;
 
-export const maintenance = { label: 'Mantenimiento mensual', desc: 'Cambios chicos, actualizaciones y copias de seguridad.', price: 100_000 };
+export const maintenance = { label: 'Mantenimiento mensual', desc: 'Cambios chicos, actualizaciones y copias de seguridad.', price: 150_000 };
 
 export const quoteNotes = [
   'Forma de pago: 50 % al confirmar el trabajo y 50 % al publicar el sitio.',
