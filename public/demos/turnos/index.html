@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turnos en línea: demostración</title><meta name="description" content="Pruebe cómo reservan sus clientes y cómo ve la agenda el negocio. Los datos son de ejemplo.">
+<meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:title" content="Turnos en línea: demostración"><meta property="og:description" content="Pruebe cómo reservan sus clientes y cómo ve la agenda el negocio.">
+<meta name="theme-color" content="#f6f7f5"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23176154'/%3E%3Cpath d='M18 33l10 10 18-21' stroke='%23fff' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--acento:#176154;--fondo:#f6f7f5;--tinta:#16201d;--panel:#fff;--linea:#d3d9d5;--suave:#52605b;--claro:#e2efeb;accent-color:var(--acento)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.5 "Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif}
+h1,h2,h3,p,ul,fieldset,dl,dd{margin:0;padding:0}fieldset{border:0;min-width:0}ul{list-style:none}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.demo{background:var(--tinta);color:#fff;font-size:14px;padding:7px 16px;text-align:center}
+header,main,footer{width:min(1080px,100% - 32px);margin-inline:auto}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px 0}
+.marca{font-size:21px;font-weight:700}
+.vistas{display:flex;background:#e6eae7;border-radius:10px;padding:4px}
+.vistas button{border:0;background:none;min-height:44px;padding:8px 16px;border-radius:7px;font-weight:600;cursor:pointer}.vistas [aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px #0002}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+.intro{padding:clamp(20px,4vw,44px) 0 28px}.intro p{margin-top:12px;color:var(--suave);max-width:36em}
+.cuerpo{display:grid;gap:36px;align-items:start}@media (min-width:900px){.cuerpo{grid-template-columns:minmax(0,1fr) 320px;gap:56px}}
+form{display:grid;gap:34px}legend,h2{font-size:21px;font-weight:650;padding:0;margin-bottom:12px}
+.opciones{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}.opciones.horas{grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}.opciones.dias{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.op{position:relative}.op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.op span{display:grid;align-content:center;min-height:48px;padding:10px 14px;border:1px solid #87938e;border-radius:10px;background:var(--panel);font-weight:600;line-height:1.3}
+.op small{font-size:15px;font-weight:400;color:var(--suave)}.horas span,.dias span{text-align:center;padding-inline:6px;font-variant-numeric:tabular-nums}
+.op input:hover+span{border-color:var(--tinta)}.op input:checked+span{background:var(--acento);border-color:var(--acento);color:#fff}.op input:checked+span small{color:#e5f2ee}.op input:focus-visible+span{outline:3px solid var(--acento);outline-offset:3px}
+.datos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.datos label{display:grid;gap:5px;font-weight:600;align-content:start}
+.datos input{min-height:48px;padding:8px 12px;border:1px solid #87938e;border-radius:8px;background:var(--panel);font-size:16px;font-weight:400;width:100%}.datos input[aria-invalid=true]{border:2px solid #a8271d}
+.error{color:#a8271d;font-size:15px;font-weight:400}.nota{color:var(--suave);font-size:15px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:1px solid transparent;border-radius:8px;background:var(--acento);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}.boton:hover{background:#104b41}
+.otro{background:transparent;color:inherit;border-color:#87938e}.otro:hover{background:#e6eae7}
+aside{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:20px}@media (min-width:900px){aside{position:sticky;top:20px}}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--linea)}dt{color:var(--suave)}dd{font-weight:600;text-align:right}aside .boton{width:100%;margin:16px 0 10px}
+.listo{max-width:620px;padding:32px 0;display:grid;gap:18px}.acciones{display:flex;flex-wrap:wrap;gap:10px}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}.barra p{font-size:21px;font-weight:650;min-width:11em}.barra button{min-width:48px;padding-inline:14px}
+.agenda{display:grid;gap:28px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-items:start}.agenda li{display:grid;grid-template-columns:3.4em 1fr;gap:12px;padding:11px 12px;border-bottom:1px solid var(--linea)}
+.agenda time{font-weight:650;font-variant-numeric:tabular-nums}.agenda small{display:block;font-size:15px;color:var(--suave)}.agenda .libre{color:var(--suave)}.agenda .nuevo{background:var(--claro);border-radius:10px;border-color:transparent}.agenda .nuevo b{color:var(--acento)}
+footer{margin-top:64px;padding:28px 0 48px;border-top:1px solid var(--linea)}footer a{color:inherit;display:inline-block;padding:4px 0}
+</style></head>
+<body><p class="demo">Demostración con datos inventados. No se guarda ni se envía nada.</p>
+<header><p class="marca">Su negocio</p><div class="vistas" role="group" aria-label="Qué ver"><button type="button" data-vista="reservar" aria-pressed="true">Reservar</button><button type="button" data-vista="agenda" aria-pressed="false">Agenda del negocio</button></div></header>
+<main>
+<section id="reservar"><div class="intro"><h1 tabindex="-1">Reserve su turno</h1><p>Elija el servicio, con quién y el horario. Así lo ven sus clientes desde el celular.</p></div>
+<div class="cuerpo"><form id="turno" novalidate>
+<fieldset><legend>Servicio</legend><div class="opciones" id="servicios"></div></fieldset>
+<fieldset><legend>Con quién</legend><div class="opciones" id="personas"></div></fieldset>
+<fieldset><legend>Día</legend><div class="opciones dias" id="dias"></div></fieldset>
+<fieldset><legend>Hora</legend><div class="opciones horas" id="horas"></div><p class="nota" id="sin-horas" hidden>Ese día ya no quedan horarios para este servicio. Elija otro día u otra persona.</p><p class="error" id="e-hora" role="alert"></p></fieldset>
+<fieldset><legend>Sus datos</legend><div class="datos"><label>Nombre<input name="nombre" autocomplete="off" maxlength="40" required aria-invalid="false" aria-describedby="e-nombre"><span class="error" id="e-nombre"></span></label><label>Teléfono<input name="telefono" type="tel" inputmode="tel" autocomplete="off" maxlength="20" required aria-invalid="false" placeholder="0981 123 456" aria-describedby="e-telefono"><span class="error" id="e-telefono"></span></label></div><p class="nota" style="margin-top:12px">Puede poner datos inventados: se borran al cerrar la página.</p></fieldset>
+</form>
+<aside aria-labelledby="r"><h2 id="r">Su turno</h2><dl id="resumen"></dl><button class="boton" form="turno">Reservar turno</button><p class="nota">El pago se hace en el local.</p></aside></div></section>
+<section id="listo" hidden><div class="listo"><h1 tabindex="-1">Turno reservado</h1><dl id="final"></dl><p>El horario ya no aparece libre para otros clientes y el turno está en la agenda del negocio.</p><div class="acciones"><button type="button" class="boton" data-vista="agenda">Ver la agenda del negocio</button><button type="button" class="boton otro" data-vista="reservar">Reservar otro</button></div></div></section>
+<section id="agenda" hidden><div class="intro"><h1 tabindex="-1">Agenda del negocio</h1><p>Esta parte la ve solo usted, con su clave. Los turnos que reservan los clientes aparecen acá.</p></div>
+<div class="barra"><button type="button" class="boton otro" id="antes" aria-label="Día anterior">‹</button><p id="cual" role="status"></p><button type="button" class="boton otro" id="despues" aria-label="Día siguiente">›</button></div><div class="agenda" id="columnas"></div></section>
+</main>
+<footer><p>¿Quiere uno así para su negocio? <a href="https://wa.me/595962229710?text=Hola%2C%20vi%20la%20demostraci%C3%B3n%20de%20turnos%20y%20quiero%20consultar." target="_blank" rel="noopener">Consulte por WhatsApp</a></p><p class="nota">Hecho por <a href="https://osbgx.dev/">osbgx.dev</a></p></footer>
+<script type="module">
+const SERVICIOS = [['Consulta breve', 30, 80000], ['Servicio completo', 60, 150000], ['Servicio especial', 90, 220000]];
+const PERSONAS = ['Persona 1', 'Persona 2', 'Persona 3'], ABRE = 8 * 60, CIERRA = 17 * 60, PASO = 30;
+const CLIENTES = ['Cliente A', 'Cliente B', 'Cliente C', 'Cliente D', 'Cliente E', 'Cliente F'];
+const $ = (s) => document.querySelector(s), form = $('#turno');
+const gs = (n) => 'Gs. ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'), hora = (m) => `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const DIAS = []; for (let d = new Date(), i = 1; DIAS.length < 6; i++) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i); if (x.getDay()) DIAS.push(x); }
+const largo = (d) => d.toLocaleDateString('es-PY', { weekday: 'long', day: 'numeric', month: 'long' }), corto = (d) => d.toLocaleDateString('es-PY', { weekday: 'short' }).replace('.', '');
+// Turnos inventados, siempre los mismos. El almuerzo (12 a 13) no se reserva.
+const turnos = [];
+DIAS.forEach((_, d) => PERSONAS.forEach((_, p) => { for (let m = ABRE, n = d * 7 + p * 5; m < CIERRA; n++) { const s = SERVICIOS[n % 3], fin = m + s[1]; if (m >= 720 && m < 780) { m = 780; continue; } if ((n * 7 + d + p) % 5 < 2 && fin <= CIERRA && !(m < 720 && fin > 720)) { turnos.push({ d, p, m, s: n % 3, quien: CLIENTES[n % 6] }); m = fin; } else m += PASO * (1 + n % 2); } }));
+const libres = (d, p, dura) => { const r = []; for (let m = ABRE; m + dura <= CIERRA; m += PASO) if (!(m < 780 && m + dura > 720) && !turnos.some((t) => t.d === d && t.p === p && m < t.m + SERVICIOS[t.s][1] && m + dura > t.m)) r.push(m); return r; };
+const opcion = (grupo, valor, texto, chico, marcada) => { const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span'); l.className = 'op'; Object.assign(i, { type: 'radio', name: grupo, value: valor, checked: marcada }); s.textContent = texto; if (chico) { const c = document.createElement('small'); c.textContent = chico; s.append(c); } l.append(i, s); return l; };
+const filas = (dl, pares) => dl.replaceChildren(...pares.map(([t, d]) => { const x = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = t; b.textContent = d; x.append(a, b); return x; }));
+$('#servicios').append(...SERVICIOS.map((s, i) => opcion('servicio', i, s[0], `${s[1]} min, ${gs(s[2])}`, !i)));
+$('#personas').append(...PERSONAS.map((p, i) => opcion('persona', i, p, '', !i)));
+$('#dias').append(...DIAS.map((d, i) => opcion('dia', i, corto(d), d.toLocaleDateString('es-PY', { day: 'numeric', month: 'numeric' }), !i)));
+const elegido = () => { const f = new FormData(form); return { s: +f.get('servicio'), p: +f.get('persona'), d: +f.get('dia'), m: f.get('hora') === null ? null : +f.get('hora') }; };
+const detalle = (t) => [['Servicio', SERVICIOS[t.s][0]], ['Con', PERSONAS[t.p]], ['Día', largo(DIAS[t.d])], ['Hora', t.m === null ? 'Sin elegir' : `${hora(t.m)} a ${hora(t.m + SERVICIOS[t.s][1])}`], ['Precio', gs(SERVICIOS[t.s][2])]];
+function horarios() { const t = elegido(), l = libres(t.d, t.p, SERVICIOS[t.s][1]); $('#horas').replaceChildren(...l.map((m) => opcion('hora', m, hora(m), '', m === t.m))); $('#sin-horas').hidden = l.length > 0; }
+form.addEventListener('change', (e) => { if (['servicio', 'persona', 'dia'].includes(e.target.name)) horarios(); if (e.target.name === 'hora') $('#e-hora').textContent = ''; filas($('#resumen'), detalle(elegido())); });
+const REVISA = { nombre: (v) => v.trim().length < 2 && 'Escriba su nombre.', telefono: (v) => !/^\+?\d{9,13}$/.test(v.replace(/[\s()-]/g, '')) && 'Escriba un teléfono completo, por ejemplo 0981 123 456.' };
+const revisar = (k) => { const c = form.elements[k], e = REVISA[k](c.value) || ''; $('#e-' + k).textContent = e; c.setAttribute('aria-invalid', !!e); return !e; };
+for (const k in REVISA) { form.elements[k].addEventListener('blur', () => form.elements[k].value && revisar(k)); form.elements[k].addEventListener('input', () => form.elements[k].getAttribute('aria-invalid') === 'true' && revisar(k)); }
+let dia = 0;
+form.addEventListener('submit', (e) => { e.preventDefault(); const t = elegido(); $('#e-hora').textContent = t.m === null ? 'Elija una hora.' : ''; const mal = Object.keys(REVISA).filter((k) => !revisar(k));
+  if (t.m === null) return ($('#horas input') ?? $('#dias input:checked')).focus(); if (mal.length) return form.elements[mal[0]].focus();
+  turnos.push({ ...t, quien: form.elements.nombre.value.trim(), tel: form.elements.telefono.value.trim(), nuevo: true }); dia = t.d; filas($('#final'), detalle(t)); form.elements.nombre.value = form.elements.telefono.value = ''; horarios(); filas($('#resumen'), detalle(elegido())); ver('listo'); });
+function agenda() { $('#cual').textContent = largo(DIAS[dia]).replace(/^./, (c) => c.toUpperCase()); $('#antes').disabled = !dia; $('#despues').disabled = dia === DIAS.length - 1;
+  $('#columnas').replaceChildren(...PERSONAS.map((p, i) => { const c = document.createElement('div'), h = document.createElement('h2'), u = document.createElement('ul'), l = turnos.filter((t) => t.d === dia && t.p === i).sort((a, b) => a.m - b.m); h.textContent = p;
+    u.append(...l.map((t) => { const li = document.createElement('li'), a = document.createElement('time'), b = document.createElement('div'), q = document.createElement('b'), s = document.createElement('small'); if (t.nuevo) li.className = 'nuevo'; a.textContent = hora(t.m); q.textContent = t.quien; s.textContent = `${SERVICIOS[t.s][0]}, ${SERVICIOS[t.s][1]} min` + (t.nuevo ? `. Tel. ${t.tel}. Reservado recién` : ''); b.append(q, s); li.append(a, b); return li; }));
+    const n = libres(dia, i, PASO).length, f = document.createElement('li'); f.className = 'libre'; f.style.display = 'block'; f.textContent = n ? `${n} ${n === 1 ? 'horario libre' : 'horarios libres'} de 30 min` : 'Día completo'; u.append(f); c.append(h, u); return c; })); }
+$('#antes').onclick = () => { dia--; agenda(); }; $('#despues').onclick = () => { dia++; agenda(); };
+function ver(v) { for (const s of ['reservar', 'listo', 'agenda']) $('#' + s).hidden = s !== v; document.querySelectorAll('.vistas button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.vista === (v === 'listo' ? 'reservar' : v))); if (v === 'agenda') agenda(); scrollTo(0, 0); $(`#${v} h1`).focus({ preventScroll: true }); }
+document.querySelectorAll('[data-vista]').forEach((b) => b.addEventListener('click', () => ver(b.dataset.vista)));
+horarios(); filas($('#resumen'), detalle(elegido()));
+</script></body></html>
