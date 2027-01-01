@@ -37,6 +37,7 @@ export const faqs: readonly FAQ[] = [
   { q: '¿Cuánto tiempo toma una consultoría típica?', a: 'Depende del alcance. Un diagnóstico toma 1 a 2 semanas, una integración chica 4 a 6 semanas, y un proyecto completo de sistemas 2 a 3 meses o más.' },
   { q: '¿Trabajás de forma remota o necesitás estar presente?', a: 'La mayor parte del trabajo lo hago de forma remota. Para diagnósticos, puestas en marcha o implementaciones críticas, voy a tu empresa.' },
   { q: '¿Qué pasa después de que termina la consultoría?', a: 'Entrego documentación completa y 30 días de soporte posterior para resolver cualquier duda.' },
+  { q: '¿Implementás sistemas para clínicas y consultorios?', a: 'Sí. Instalo y configuro sistemas médicos de código abierto, con historia clínica y agenda, y capacito al equipo. Los datos de los pacientes quedan en un equipo o servidor de la clínica, a su nombre y con copias de seguridad. Ya trabajé en la puesta en marcha del sistema de un sanatorio.' },
   { q: '¿Podés trabajar con sistemas antiguos?', a: 'Sí. Tengo experiencia con sistemas heredados, integraciones con ellos y migraciones controladas. Todo depende del caso.' },
 ];
 
