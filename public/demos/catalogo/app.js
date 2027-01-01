@@ -18,6 +18,15 @@ if (form && lista) {
   mirar();
 }
 
+// Las categorías como botones a la vista. Mandan sobre la lista del formulario, que es la que filtra.
+const categorias = document.querySelector('.categorias');
+if (form && categorias) {
+  const lista = form.elements.categoria, marcar = () => categorias.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.categoria === lista.value));
+  categorias.hidden = false; form.classList.add('con-categorias');
+  categorias.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; lista.value = b.dataset.categoria; lista.dispatchEvent(new Event('input', { bubbles: true })); lista.dispatchEvent(new Event('change', { bubbles: true })); marcar(); });
+  form.addEventListener('change', marcar); form.addEventListener('reset', () => setTimeout(marcar)); marcar();
+}
+
 const compartir = document.querySelector('.compartir');
 if (compartir && navigator.share) {
   compartir.hidden = false;
@@ -37,7 +46,12 @@ if (negocio.modo === 'pedido') {
     try { localStorage.setItem(CLAVE, JSON.stringify(pedido)); } catch {}
     const unidades = pedido.reduce((s, p) => s + p.cantidad, 0);
     abrir.hidden = !unidades;
-    abrir.textContent = `Ver pedido (${unidades})`;
+    const llevan = pedido.reduce((s, p) => s + (p.precio ?? 0) * p.cantidad, 0);
+    abrir.replaceChildren(crear('span', { textContent: `Ver pedido (${unidades})` }), crear('b', { textContent: llevan ? gs(llevan) : '' }));
+    document.querySelectorAll('[data-sumar]').forEach((b) => {
+      const p = pedido.find((x) => x.id === b.dataset.sumar);
+      b.classList.toggle('lleva', !!p); b.replaceChildren(p ? `Agregado: ${p.cantidad}` : 'Agregar', crear('span', { className: 'oculto', textContent: p ? `. Agregar otro ${b.dataset.nombre}` : ` ${b.dataset.nombre} al pedido` }));
+    });
     ul.replaceChildren(...pedido.map((p) => {
       const li = crear('li', {}), menos = crear('button', { type: 'button', textContent: '−', className: 'secundario' }), mas = crear('button', { type: 'button', textContent: '+', className: 'secundario' });
       menos.setAttribute('aria-label', `Quitar uno de ${p.nombre}`); mas.setAttribute('aria-label', `Agregar uno de ${p.nombre}`);
