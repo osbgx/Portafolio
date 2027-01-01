@@ -550,7 +550,13 @@ const priceLabel = (amount: number) => (amount > 0 ? `+ ${formatGs(amount)}` : '
 
     let saved: any = null;
     try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null'); } catch { saved = null; }
-    if (saved && siteTypes.some((t) => t.id === saved.type)) {
+    // ?tipo=catalogo abre el cotizador con ese tipo de sitio. Si la persona ya había empezado con ese tipo, sigue donde estaba.
+    const asked = new URLSearchParams(location.search).get('tipo');
+    if (siteTypes.some((t) => t.id === asked) && saved?.type !== asked) {
+      applyChoices({ type: asked! });
+      render();
+      go(1, false);
+    } else if (saved && siteTypes.some((t) => t.id === saved.type)) {
       applyChoices(saved);
       render();
       reached = Math.min(last, Number(saved.reached) || 0);
